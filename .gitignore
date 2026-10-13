@@ -36,6 +36,9 @@ node_modules/
 # Maven
 target/
 dist/
+# Branch-only: the vendored packages ship their builds. Removed before merge.
+!vendor/base/dist/
+!vendor/parser-curly/dist/
 
 # JetBrains IDE
 .idea/
