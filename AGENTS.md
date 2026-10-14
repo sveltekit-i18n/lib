@@ -31,7 +31,7 @@ The end-user package `sveltekit-i18n`: it composes
 and re-exports the core's whole surface along with the parser's build-time
 half, so users install a single package. It also hosts the ecosystem's shared
 issue tracker, docs, and examples for the whole family
-(`base` / `lib` / `parsers` / `extensions`).
+(`base` / `lib` / `parsers` / `extensions` / `typegen` / `sv`).
 
 ## Current state: v3 released from `master`
 
