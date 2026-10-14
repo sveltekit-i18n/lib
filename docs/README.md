@@ -2393,6 +2393,27 @@ spelling of the route it hands the loaders. What to check:
   locale off an instance.
 - `Kit.Pathnames` and `Kit.Domains`, the types of what `translatePathnames()`
   and `localeDomains()` return.
+- **Companion releases.**
+  [`extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)
+  3.0 is new: a `T` component that renders the Markdown a message carries —
+  `**strong**`, `[links](/docs)`, `` `code` `` — as elements and Svelte
+  components, without `{@html}`. An instance takes it or `extension-html`,
+  not both.
+  [`extension-html`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html)
+  3.0.3 throws at construction where another extension added the instance's
+  `T`, renders a tag a layer unmaps with `null` without reporting it, reads an
+  `undefined` entry of the component map as none, so a lower layer's entry
+  applies, and checks a URL's scheme in linear time.
+  [`parser-fluent`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-fluent)
+  3.0 is new: [Fluent](https://projectfluent.org), Mozilla's localization
+  system, for an app built on `@sveltekit-i18n/base`.
+  [`@sveltekit-i18n/sv`](https://github.com/sveltekit-i18n/sv) 1.0 is new: a
+  [Svelte CLI](https://svelte.dev/docs/cli) add-on,
+  `npx sv add @sveltekit-i18n`, that sets sveltekit-i18n up in a SvelteKit 3
+  project — the dependencies, the translations, the `sveltekit-i18n/kit`
+  wiring and, if you want them, typed keys and a demo page. Its next release
+  adds `fluent` to its formats, `markdown` to its extensions and `translated`
+  routing, which sets up translated pathnames.
 
 The core's notes:
 [base — Upgrading from 3.3](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-33).
