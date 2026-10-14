@@ -1742,7 +1742,7 @@ import html from '@sveltekit-i18n/extension-html';
 
 export const { handle, load, use, get } = defineI18n({
   ...config,
-  extensions: [html({ onReport: null })],
+  extensions: [html({ onReport: console.warn })],
 });
 ```
 
@@ -1755,9 +1755,10 @@ export const { handle, load, use, get } = defineI18n({
 ```
 
 `t()` still returns the message with its markup as text, which is what an
-attribute or a `<title>` needs. `onReport` is required; `null` discards the
-reports. The component map, the allowed attributes and the parsers that pass
-markup through — `parser-curly` among them — are in
+attribute or a `<title>` needs. `onReport` is required: `null` discards the
+reports, and [Extension reports](#extension-reports) sends them to the
+instance's logger. The component map, the allowed attributes and the parsers
+that pass markup through — `parser-curly` among them — are in
 [its README](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html#readme).
 
 ### Markdown in a message
@@ -1820,7 +1821,7 @@ extensions: [html({ onReport: (report) => log.warn(JSON.stringify(report)) })],
 ### Pipe order
 
 `extension-stores` returns no instance, so it goes last: `[typedAccess, stores]`
-hands out `$t.home.title()`, and `[html({ onReport: null }), stores]` puts `T`
+hands out `$t.home.title()`, and `[html({ onReport: console.warn }), stores]` puts `T`
 at `instance.T`. Put the other way round, either throws at construction.
 `extension-html` goes after `extension-typed-access`, and adds `T` beside the
 member keys; so does `extension-markdown`, in its place.
