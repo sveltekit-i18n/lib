@@ -145,7 +145,7 @@ renders nothing until [`loadConfig()`](#loadconfigconfig) gives it one.
 
 | Slot | Type | Default | What it does |
 | --- | --- | --- | --- |
-| [`parserOptions`](#parser-options) | `Parser.Options`, with `onReport` optional | `{ onReport: null }` | options for the bundled curly parser |
+| [`parserOptions`](#parser-options) | `Parser.Options`, with `onReport` optional | reports to the [`log`](#log) logger | options for the bundled curly parser |
 | `loaders` | `readonly Loader.LoaderModule[]` | – | how and when translations are fetched |
 | `translations` | `Translations.T` | – | locale-indexed seed data, present before any loader runs |
 | `basePath` | `string` | – | SvelteKit's `paths.base`, stripped from every route handed in |
@@ -360,8 +360,10 @@ Every level method takes the prefixed message; where a thrown value caused the
 report, it follows as a second argument, raw. A custom logger may omit levels
 it does not care about — a missing method is skipped, never called.
 
-This channel carries the **core's** diagnostics. Parser diagnostics are
-separate and silent by default — see [`parserOptions.onReport`](#parseroptionsonreport).
+The core keeps one logger for all its instances, built from the last `log` one
+of them was configured with. The parser's reports go, by default, to a logger
+built from the instance's own `log`, at `warn` — see
+[`parserOptions.onReport`](#parseroptionsonreport).
 
 ### `schema`
 
@@ -391,7 +393,6 @@ const config = {
   parserOptions: {
     modifierDefaults: { number: { maximumFractionDigits: 2 } },
     customModifiers: { upper: ({ value }) => value.toUpperCase() },
-    onReport: (report) => console.warn(report.message, report),
     recognizeWrappers: true,
     onSuspectValue: null,
   },
@@ -536,18 +537,30 @@ i18n.t('score', { value: -10 })
 
 **Type:** `((report: Report) => void) | null`
 
-**Default:** `null`
+**Default:** the logger [`log`](#log) configures, at `warn`
 
 Where parser diagnostics go. The format prescribes no diagnostics channel and
 neither does the parser package, which requires the key to be stated — `null`
 included — so that silence is a decision rather than an omission. **This package
-states it**, so `onReport` is optional here and reports are silent until an
-application passes a channel:
+states it**, so `onReport` is optional here: each report goes, as one line, to
+a logger [`loggerFactory()`](#loggerfactoryoptions) builds from the instance's
+[`log`](#log), at `warn` —
+
+```text
+[i18n]: A placeholder named a modifier this parser does not know. (unknown-modifier in "home.title": {{name:upper;}})
+```
+
+— so a `level` of `'error'` drops them, and a `log` a
+[`loadConfig()`](#loadconfigconfig) leaves out keeps the one before it. A call
+reports each time it meets the problem, so a broken placeholder on a page logs
+on every render of it. A
+channel of your own routes them elsewhere, and `null` discards them:
 
 ```javascript
 const config = {
   parserOptions: {
-    onReport: (report) => logger.warn(report.message, report),
+    onReport: ({ code, id, message }) =>
+      tracker.warn(`${message} (${code}${id === undefined ? '' : ` in ${id}`})`),
   },
 };
 ```
@@ -1317,8 +1330,9 @@ A logger built from [`log`](#log)'s options as the core builds its own: each
 level prefixes its message, a level below `level` is skipped, and so is a
 method the `logger` lacks or one that throws. The logger stands alone —
 building one installs nothing, and the core keeps logging through what `log`
-configured. A [report channel](#parseroptionsonreport) of your own builds one
-to write reports where the core's diagnostics go:
+configured. The default
+[report channel](#parseroptionsonreport) writes through one at `warn`; a
+channel of your own builds one to write reports at another level:
 
 ```javascript
 import { loggerFactory } from 'sveltekit-i18n/utils';
@@ -2391,7 +2405,8 @@ Also worth knowing:
   Deno 2+.** There is no CJS
   entry, and the core's rune
   modules are compiled by your bundler.
-- **Parser reports are silent** unless `parserOptions.onReport` names a channel.
+- **Parser reports go to the logger `log` configures**, at `warn`, unless
+  `parserOptions.onReport` names another channel or `null`.
 
 ## Upgrading from 3.4
 
@@ -2406,6 +2421,10 @@ spelling of the route it hands the loaders. What to check:
   `/caf%C3%A9` and `/a%7Cb` is `/a|b`. A pattern that spells a pathname any
   other way no longer matches it: see base's
   [`routes`](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#routes-optional).
+- **Parser reports reach the logger.** 3.4 discarded them unless
+  [`parserOptions.onReport`](#parseroptionsonreport) named a channel; 3.5
+  writes each to the logger [`log`](#log) configures, at `warn`, as one line.
+  `onReport: null` keeps them silent.
 
 3.5 brings in `@sveltekit-i18n/base` 3.4:
 
