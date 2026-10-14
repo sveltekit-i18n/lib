@@ -351,6 +351,44 @@ importers:
         specifier: ^1.2.8
         version: 1.2.8
 
+  examples/markdown:
+    dependencies:
+      '@sveltekit-i18n/extension-markdown':
+        specifier: ^3.0.0
+        version: 3.0.0(@sveltekit-i18n/base@3.4.1(svelte@5.57.2(@typescript-eslint/types@8.70.0)))(svelte@5.57.2(@typescript-eslint/types@8.70.0))
+      sveltekit-i18n:
+        specifier: ^3.5.0
+        version: link:../..
+    devDependencies:
+      '@sveltejs/adapter-node':
+        specifier: ^6.0.0
+        version: 6.0.6(@sveltejs/kit@3.5.0(@sveltejs/vite-plugin-svelte@7.3.0(svelte@5.57.2(@typescript-eslint/types@8.70.0))(vite@8.4.1(@types/node@26.5.1)(esbuild@0.28.2)))(svelte@5.57.2(@typescript-eslint/types@8.70.0))(typescript@6.0.3)(vite@8.4.1(@types/node@26.5.1)(esbuild@0.28.2)))(vite@8.4.1(@types/node@26.5.1)(esbuild@0.28.2))
+      '@sveltejs/kit':
+        specifier: ^3.0.1
+        version: 3.5.0(@sveltejs/vite-plugin-svelte@7.3.0(svelte@5.57.2(@typescript-eslint/types@8.70.0))(vite@8.4.1(@types/node@26.5.1)(esbuild@0.28.2)))(svelte@5.57.2(@typescript-eslint/types@8.70.0))(typescript@6.0.3)(vite@8.4.1(@types/node@26.5.1)(esbuild@0.28.2))
+      '@sveltejs/vite-plugin-svelte':
+        specifier: ^7.3.0
+        version: 7.3.0(svelte@5.57.2(@typescript-eslint/types@8.70.0))(vite@8.4.1(@types/node@26.5.1)(esbuild@0.28.2))
+      '@sveltekit-i18n/typegen':
+        specifier: ^3.1.1
+        version: 3.1.1(@sveltejs/kit@3.5.0(@sveltejs/vite-plugin-svelte@7.3.0(svelte@5.57.2(@typescript-eslint/types@8.70.0))(vite@8.4.1(@types/node@26.5.1)(esbuild@0.28.2)))(svelte@5.57.2(@typescript-eslint/types@8.70.0))(typescript@6.0.3)(vite@8.4.1(@types/node@26.5.1)(esbuild@0.28.2)))(@sveltekit-i18n/base@3.4.1(svelte@5.57.2(@typescript-eslint/types@8.70.0)))(sveltekit-i18n@)(vite@8.4.1(@types/node@26.5.1)(esbuild@0.28.2))
+      svelte:
+        specifier: ^5.57.2
+        version: 5.57.2(@typescript-eslint/types@8.70.0)
+      svelte-check:
+        specifier: ^4.7.6
+        version: 4.7.6(picomatch@4.0.7)(svelte@5.57.2(@typescript-eslint/types@8.70.0))(typescript@6.0.3)
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^8.2.1
+        version: 8.4.1(@types/node@26.5.1)(esbuild@0.28.2)
+    optionalDependencies:
+      '@rolldown/binding-wasm32-wasi':
+        specifier: ^1.2.8
+        version: 1.3.4
+
   examples/mdsvex:
     dependencies:
       sveltekit-i18n:
@@ -1218,6 +1256,13 @@ packages:
       '@sveltekit-i18n/base': ^3.0.0 || ^3.1.0-next.0
       svelte: '>=5'
 
+  '@sveltekit-i18n/extension-markdown@3.0.0':
+    resolution: {integrity: sha512-8i8x+hDiM4ShrtdtDSLFnwxLEGcgMo6n7HB/vyjXg1HDwp0uQFxrJzgqwWmqL267gR6y3gYfKyUbnDN7Kck13A==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@sveltekit-i18n/base': ^3.0.0 || ^3.1.0-next.0
+      svelte: '>=5'
+
   '@sveltekit-i18n/extension-stores@3.2.1':
     resolution: {integrity: sha512-HHHx1uomtXkv4sLnQZfXFZlw8R7meBUvuZFO1Hk3LaxS4mTkVGNBFnCG6mgjey/EKrA3QoEvJ5VpQ/FK5v1wJQ==}
     engines: {node: '>=22'}
@@ -1607,6 +1652,9 @@ packages:
 
   character-entities-legacy@3.0.0:
     resolution: {integrity: sha512-RpPp0asT/6ufRm//AJVwpViZbGM/MkjQFxJccQRHmISF/22NBtsHqAWmL+/pmkPWoIUJdWyeVleTl1wydHATVQ==}
+
+  character-entities@2.0.2:
+    resolution: {integrity: sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==}
 
   chokidar@4.0.3:
     resolution: {integrity: sha512-Qgzu8kfBvo+cA4962jnP1KkS6Dop5NS6g7R5LFYJr4b8Ub94PPQXUksCw9PvXoeXPRRddRNC5C1JQUR2SMGtnA==}
@@ -3461,6 +3509,12 @@ snapshots:
       parse5: 8.0.1
       svelte: 5.57.2(@typescript-eslint/types@8.70.0)
 
+  '@sveltekit-i18n/extension-markdown@3.0.0(@sveltekit-i18n/base@3.4.1(svelte@5.57.2(@typescript-eslint/types@8.70.0)))(svelte@5.57.2(@typescript-eslint/types@8.70.0))':
+    dependencies:
+      '@sveltekit-i18n/base': 3.4.1(svelte@5.57.2(@typescript-eslint/types@8.70.0))
+      character-entities: 2.0.2
+      svelte: 5.57.2(@typescript-eslint/types@8.70.0)
+
   '@sveltekit-i18n/extension-stores@3.2.1(@sveltekit-i18n/base@3.4.1(svelte@5.57.2(@typescript-eslint/types@8.70.0)))(svelte@5.57.2(@typescript-eslint/types@8.70.0))':
     dependencies:
       '@sveltekit-i18n/base': 3.4.1(svelte@5.57.2(@typescript-eslint/types@8.70.0))
@@ -3845,6 +3899,8 @@ snapshots:
   character-entities-html4@2.1.0: {}
 
   character-entities-legacy@3.0.0: {}
+
+  character-entities@2.0.2: {}
 
   chokidar@4.0.3:
     dependencies:
