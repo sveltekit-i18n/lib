@@ -301,20 +301,21 @@ Use dynamic values in your translations:
 ```
 
 The syntax is the [Curly Message Format](https://curlymessage.dev).
-Its parser options — custom modifiers, modifier defaults, a report channel and
+Its parser options — custom modifiers, modifier defaults, where reports go and
 how payload values are read — go under `config.parserOptions`:
 
 ```javascript
 const config = {
   parserOptions: {
     modifierDefaults: { number: { maximumFractionDigits: 2 } },
-    onReport: (report) => console.warn(report.message, report),
   },
   loaders: [/* … */],
 };
 ```
 
-Reports are silent by default; `onReport` is where you route them.
+A placeholder the parser cannot resolve takes its fallback and is reported to
+the logger `config.log` configures, at `warn`; `parserOptions.onReport` sends
+reports elsewhere, and `null` discards them.
 
 ### Server-side rendering
 
@@ -407,6 +408,10 @@ route it hands the loaders. What to check:
   `/a%7Cb` is `/a|b`. A pattern that spells a pathname any other way no
   longer matches it: see base's
   [`routes`](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#routes-optional).
+- **Parser reports reach the logger.** 3.4 discarded them unless
+  `parserOptions.onReport` named a channel; 3.5 writes each to the logger
+  `config.log` configures, at `warn`, as one line. `onReport: null` keeps
+  them silent.
 
 New:
 
