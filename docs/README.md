@@ -2436,6 +2436,8 @@ spelling of the route it hands the loaders. What to check:
   locales were gone; 3.5 logs the call and keeps the config the instance has.
   So does `loadConfig(null)`, where 3.4 threw a `TypeError` before it returned
   a promise.
+- **`new I18n(null)` builds an instance**, as an absent config does. 3.4
+  threw a `TypeError`.
 
 3.5 brings in `@sveltekit-i18n/base` 3.4:
 
