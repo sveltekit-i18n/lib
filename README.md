@@ -423,6 +423,8 @@ route it hands the loaders. What to check:
   3.5 logs the call and keeps the config the instance has. So does
   `loadConfig(null)`, where 3.4 threw a `TypeError` before it returned a
   promise.
+- **`new I18n(null)` builds an instance**, as an absent config does. 3.4
+  threw a `TypeError`.
 
 New:
 
