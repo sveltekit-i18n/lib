@@ -2425,6 +2425,17 @@ spelling of the route it hands the loaders. What to check:
   [`parserOptions.onReport`](#parseroptionsonreport) named a channel; 3.5
   writes each to the logger [`log`](#log) configures, at `warn`, as one line.
   `onReport: null` keeps them silent.
+- **A [`loadConfig()`](#loadconfigconfig) whose config names no
+  `parserOptions` sends reports to the logger.** As in 3.4, it builds the
+  parser without the options passed before, `onReport: null` included, while
+  the [`log`](#log) options carry over unless it names its own, so reports the
+  instance discarded until then reach the logger. Pass the `parserOptions`
+  with each `loadConfig()` to keep them.
+- **[`loadConfig()`](#loadconfigconfig) without a config keeps the config.**
+  3.4 replaced it with a config of the parser alone, so the loaders and the
+  locales were gone; 3.5 logs the call and keeps the config the instance has.
+  So does `loadConfig(null)`, where 3.4 threw a `TypeError` before it returned
+  a promise.
 
 3.5 brings in `@sveltekit-i18n/base` 3.4:
 
