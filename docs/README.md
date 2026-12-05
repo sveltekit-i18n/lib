@@ -1759,6 +1759,19 @@ reports. The component map, the allowed attributes and the parsers that pass
 markup through — `parser-curly` among them — are in
 [its README](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html#readme).
 
+An extension's reports do not reach the instance's logger on their own: the
+extension is built before the instance, which hands it no logger. To send them
+where the parser's reports go, build a logger from the same
+[`log`](#log) options with [`loggerFactory()`](#loggerfactoryoptions):
+
+```javascript
+import { loggerFactory } from 'sveltekit-i18n/utils';
+
+const log = loggerFactory(config.log);
+
+extensions: [html({ onReport: (report) => log.warn(JSON.stringify(report)) })],
+```
+
 ### Pipe order
 
 `extension-stores` returns no instance, so it goes last: `[typedAccess, stores]`
