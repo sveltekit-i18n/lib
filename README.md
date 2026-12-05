@@ -398,12 +398,22 @@ logger `config.log` describes, for a report channel of your own.
 ## Upgrading from 3.4
 
 A 3.4 config loads in 3.5 as it is, and `sveltekit-i18n/kit` behaves as it
-did until its options state `pathnames` or `domains`. One default changes:
+did until its options state `pathnames` or `domains`. What to check:
 
 - **Parser reports reach the logger.** 3.4 discarded them unless
   `parserOptions.onReport` named a channel; 3.5 writes each to the logger
   `config.log` configures, at `warn`, as one line. `onReport: null` keeps
   them silent.
+- **`parserOptions` are read once, when the parser is built** — at
+  construction and at each `loadConfig()` that names them. An entry changed
+  in place afterwards, in `modifierDefaults` or `customModifiers`, no longer
+  takes effect: pass the new options to `loadConfig()` instead.
+- **parser-curly 3.3 resolves through `@curly-message/parser` 4.** A custom
+  modifier's config read outside that modifier's call answers at most 32 such
+  reads at once, the 33rd the empty string; a payload entry that refuses to
+  list its keys takes its placeholder's fallback chain; and a placeholder that
+  would carry a text past 268 435 440 UTF-16 code units resolves to the empty
+  string and reports `output-limit`.
 
 New:
 
@@ -431,6 +441,11 @@ New:
   [`parser-fluent`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-fluent)
   3.0 is new: [Fluent](https://projectfluent.org), Mozilla's localization
   system, for an app built on `@sveltekit-i18n/base`.
+
+The core's notes:
+[base — Upgrading from 3.3](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-33),
+and the parser's in
+[parser-curly's changelog](https://github.com/sveltekit-i18n/parsers/blob/master/parser-curly/CHANGELOG.md#330).
 
 ## Upgrading from 3.3
 
