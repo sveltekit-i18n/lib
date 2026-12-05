@@ -235,6 +235,15 @@ descriptor; it is removed in the next major. Naming both is a type error.
 flow and where SvelteKit follows it):
 [base — `loaders`](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#loaders).
 
+**Loading at build time.** A static import into [`translations`](#translations)
+lands in the bundle, an `import()` loader in a chunk per file the bundler
+emits, and a loader that calls `fetch` or a remote `query` reads at run time.
+How the three compare, and how each combines with prerendering and the SSR
+hand-off:
+[base — Loading at build time](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#loading-at-build-time).
+The [locale-router-static example](../examples/locale-router-static), which
+prerenders every page, uses the first two.
+
 ### `translations`
 
 Locale-indexed data that is present before any loader runs — language names,
@@ -1745,6 +1754,19 @@ attribute or a `<title>` needs. `onReport` is required; `null` discards the
 reports. The component map, the allowed attributes and the parsers that pass
 markup through — `parser-curly` among them — are in
 [its README](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html#readme).
+
+An extension's reports do not reach the instance's logger on their own: the
+extension is built before the instance, which hands it no logger. To send them
+where the parser's reports go, build a logger from the same
+[`log`](#log) options with [`loggerFactory()`](#loggerfactoryoptions):
+
+```javascript
+import { loggerFactory } from 'sveltekit-i18n/utils';
+
+const log = loggerFactory(config.log);
+
+extensions: [html({ onReport: (report) => log.warn(JSON.stringify(report)) })],
+```
 
 ### Pipe order
 
