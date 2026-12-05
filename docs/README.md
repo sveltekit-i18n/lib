@@ -235,6 +235,15 @@ descriptor; it is removed in the next major. Naming both is a type error.
 flow and where SvelteKit follows it):
 [base — `loaders`](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#loaders).
 
+**Loading at build time.** A static import into [`translations`](#translations)
+lands in the bundle, an `import()` loader in a chunk per file the bundler
+emits, and a loader that calls `fetch` or a remote `query` reads at run time.
+How the three compare, and how each combines with prerendering and the SSR
+hand-off:
+[base — Loading at build time](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#loading-at-build-time).
+The [locale-router-static example](../examples/locale-router-static), which
+prerenders every page, uses the first two.
+
 ### `translations`
 
 Locale-indexed data that is present before any loader runs — language names,
