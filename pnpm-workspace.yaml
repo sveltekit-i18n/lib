@@ -1,6 +1,10 @@
 packages:
   - 'examples/*'
   - 'site'
+  # Branch-only: base and parser-curly master, packed, until they are released.
+  # Removed before merge.
+  - 'vendor/base'
+  - 'vendor/parser-curly'
 
 # The examples pin the published version so a copied-out directory installs on
 # its own; inside the repository that range resolves to the workspace package.
