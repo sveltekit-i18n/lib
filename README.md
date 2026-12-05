@@ -425,6 +425,17 @@ route it hands the loaders. What to check:
   promise.
 - **`new I18n(null)` builds an instance**, as an absent config does. 3.4
   threw a `TypeError`.
+- **`parserOptions` are read once, when the parser is built** — at
+  construction and at each `loadConfig()` that names them. An entry changed
+  in place afterwards, in `modifierDefaults` or `customModifiers`, no longer
+  takes effect: pass the new options to `loadConfig()` instead.
+- **parser-curly 3.3 resolves through `@curly-message/parser` 4.** A custom
+  modifier's config read outside that modifier's call answers at most 32 such
+  reads at once, the 33rd the empty string; a payload entry that refuses to
+  list its keys takes its placeholder's fallback chain; and a placeholder that
+  would carry a text past 268 435 440 UTF-16 code units resolves to the empty
+  string and reports `output-limit`. It also adds about 3.4 kB, minified and
+  gzipped, to a browser bundle.
 
 New:
 
@@ -459,6 +470,11 @@ New:
   wiring and, if you want them, typed keys and a demo page. Its next release
   adds `fluent` to its formats, `markdown` to its extensions and `translated`
   routing, which sets up translated pathnames.
+
+The core's notes:
+[base — Upgrading from 3.3](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-33),
+and the parser's in
+[parser-curly's changelog](https://github.com/sveltekit-i18n/parsers/blob/master/parser-curly/CHANGELOG.md#330).
 
 ## Upgrading from 3.3
 
