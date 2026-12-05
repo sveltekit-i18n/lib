@@ -389,9 +389,10 @@ and the [translated-paths example](https://github.com/sveltekit-i18n/lib/tree/ma
 
 `sveltekit-i18n/utils` publishes the helpers the core uses where application
 code has to match it — `sanitizeLocales`, `toDotNotation`, `resolveLoaders` —
-and two for choosing and writing a locale: `matchLocale` (`Accept-Language`,
+two for choosing and writing a locale: `matchLocale` (`Accept-Language`,
 `navigator.languages` or a cookie against the configured set) and
-`textDirection` (`'ltr'` or `'rtl'`).
+`textDirection` (`'ltr'` or `'rtl'`) — and `loggerFactory`, which builds the
+logger `config.log` describes, for a report channel of your own.
 
 ## Upgrading from 3.4
 
@@ -406,6 +407,8 @@ did until its options state `pathnames` or `domains`. New:
 - **The URL helpers complete the config's locales**, whatever its extensions
   make of the instance: `Kit.T` and `Kit.Options` take the locale as a type
   parameter.
+- **[`loggerFactory()`](#utilities)** from `sveltekit-i18n/utils`: the
+  logger `config.log` describes, for a report channel of your own.
 - **Companion releases.**
   [`extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)
   3.0 is new: a `T` component that renders the Markdown a message carries —

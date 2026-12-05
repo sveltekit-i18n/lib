@@ -1112,7 +1112,7 @@ import type { DotNotation } from 'sveltekit-i18n/utils';
 | `BaseParser` | core, renamed | the core's `Parser` namespace — the parser **contract**: `Parser.T`, `Parser.Parse`, `Parser.ExtractParams`, `Parser.ParamSpec`, … |
 | `Extension` | core | `Extension.T`, `Extension.Operator`, `Extension.Generic`, `Extension.Piped` |
 | `Loader` | core | `Loader.LoaderModule`, `Loader.Route`, `Loader.Props`, `Loader.Params`, `Loader.Resolved`, `Loader.Preloaded` (what [`preload()`](#preloadlocale-route) resolves to), … |
-| `Logger` | core | `Logger.T`, `Logger.Level` |
+| `Logger` | core | `Logger.T`, `Logger.Level`, `Logger.FactoryProps` (what [`loggerFactory()`](#loggerfactoryoptions) takes), … |
 | `Schema` | core | `Schema.Registered`, `Schema.FromConfig`, `Schema.FromInstance`, `Schema.Key`, `Schema.Params`, `Schema.Payload` |
 | `Snapshot` | core | `Snapshot.Envelope` (what `snapshot({ records: true })` returns and `hydrate()` takes), `Snapshot.LoadRecord` |
 | `Translations` | core | `Translations.T`, `Translations.SerializedTranslations`, … |
@@ -1188,16 +1188,16 @@ Like the extractor, it is a separate export because resolution never calls it.
 
 ## Utilities
 
-Five pure helpers are published on a subpath: three the instance uses
-internally, for the cases where application code has to match the library's
-own behavior, and two it never calls, for deciding which locale to ask it for
-and which direction that locale is written in:
+Six helpers are published on a subpath: three the instance uses internally,
+for the cases where application code has to match the library's own behavior,
+two it never calls, for deciding which locale to ask it for and which direction
+that locale is written in, and the factory of the logger it writes through:
 
 ```javascript
-import { matchLocale, resolveLoaders, sanitizeLocales, textDirection, toDotNotation } from 'sveltekit-i18n/utils';
+import { loggerFactory, matchLocale, resolveLoaders, sanitizeLocales, textDirection, toDotNotation } from 'sveltekit-i18n/utils';
 ```
 
-The subpath exports these five plus the `DotNotation` type; the rest of the
+The subpath exports these six plus the `DotNotation` type; the rest of the
 internals stays private.
 
 ### `toDotNotation(input, preserveArrays?)`
@@ -1308,6 +1308,33 @@ script (`ku-Arab`), since engines ship different likely-script data. An
 invalid tag, and `undefined`, are `'ltr'`. With [`/kit`](#sveltekit),
 `<html dir>` needs none of this: `handle` fills `%dir%` and `use()` keeps the
 attribute in sync.
+
+### `loggerFactory(options?)`
+
+**Type:** `(options?: Logger.FactoryProps) => Logger.T`
+
+A logger built from [`log`](#log)'s options as the core builds its own: each
+level prefixes its message, a level below `level` is skipped, and so is a
+method the `logger` lacks or one that throws. The logger stands alone —
+building one installs nothing, and the core keeps logging through what `log`
+configured. A [report channel](#parseroptionsonreport) of your own builds one
+to write reports where the core's diagnostics go:
+
+```javascript
+import { loggerFactory } from 'sveltekit-i18n/utils';
+
+const log = { level: 'error' };
+const logger = loggerFactory(log);
+
+const config = {
+  log,
+  // A report is a defect of the catalogue here: keep it at `error`.
+  parserOptions: { onReport: ({ code, id, message }) => logger.error(`${message} (${code} in ${id})`) },
+};
+```
+
+The second argument of each level is reserved for a thrown value, so a report
+goes into the message.
 
 **📖 Full detail:**
 [base — Utilities](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#utilities).
@@ -2385,6 +2412,8 @@ brings in `@sveltekit-i18n/base` 3.4:
   locale off an instance.
 - `Kit.Pathnames` and `Kit.Domains`, the types of what `translatePathnames()`
   and `localeDomains()` return.
+- [`loggerFactory()`](#loggerfactoryoptions) from `sveltekit-i18n/utils`: the
+  logger `log` describes, for a report channel of your own.
 - **Companion releases.**
   [`extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)
   3.0 is new: a `T` component that renders the Markdown a message carries —
