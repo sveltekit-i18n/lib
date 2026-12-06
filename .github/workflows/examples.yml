@@ -86,6 +86,35 @@ jobs:
           grep -q 'Install the package' examples/mdsvex/build/en/guide.html
           grep -q 'Nainstaluj balíček' examples/mdsvex/build/cs/guide.html
 
+      # The locale and the switcher's links come off the address as the
+      # browser holds it, once the page hydrates, so a browser is asked:
+      # Chrome, which the runner ships, dumps the DOM once the page is idle.
+      - name: Check Hydrated Output
+        run: |
+          (cd examples/locale-router-advanced && exec node_modules/.bin/vite preview --host 127.0.0.1 --port 4174 --strictPort) &
+          pid=$!
+          for _ in $(seq 1 40); do
+            curl -sf -o /dev/null http://127.0.0.1:4174/ && break
+            sleep 0.25
+          done
+          check() {
+            local body
+            body=$(google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=10000 --dump-dom "http://127.0.0.1:4174$1" 2>/dev/null | sed 's/<!--[^>]*-->//g')
+            local where="locale-router-advanced$1"
+            shift
+            for expected in "$@"; do
+              case "$expected" in
+                !*) ! echo "$body" | grep -qF -- "${expected#!}" || { echo "unexpected '${expected#!}' in $where"; exit 1; } ;;
+                *) echo "$body" | grep -qF -- "$expected" || { echo "missing '$expected' in $where"; exit 1; } ;;
+              esac
+            done
+          }
+          # A path that starts with `//` keeps the switcher on the site.
+          check '//evil.com/x' 'href="/evil.com/x" aria-current="page">en</a>' 'href="/cs/evil.com/x">cs</a>' '!href="//'
+          # A locale segment the `locale` matcher decodes is read decoded here too.
+          check '/c%73/about' '<html lang="cs"' 'href="/about">en</a>' 'href="/cs/about" aria-current="page">cs</a>'
+          kill "$pid"
+
       # The server-rendered examples write no HTML at build time, so they are
       # started and asked.
       - name: Check Server-Rendered Output

@@ -5,7 +5,7 @@
 
   import { LOCALES, NPM, REPO, SPONSOR } from '#lib/docs.js';
   import { ICONS } from '#lib/icons.js';
-  import { localeOf, prefixOf } from '#lib/locale.js';
+  import { localeOf, prefixOf, routeOf } from '#lib/locale.js';
   import { use } from '#lib/translations/index.js';
 
   let { data, children } = $props();
@@ -17,8 +17,7 @@
   const current = $derived(localeOf(page.url.pathname));
   const prefix = $derived(prefixOf(current));
 
-  // The path without its locale prefix, so the switcher can re-prefix it.
-  const bare = $derived(page.url.pathname.slice(prefix.length) || '/');
+  const bare = $derived(routeOf(page.url.pathname, current));
 
   const href = (target) => `${prefixOf(target)}${bare === '/' ? '' : bare}` || '/';
 </script>
