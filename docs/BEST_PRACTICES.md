@@ -1433,7 +1433,9 @@ export const localePath = (path, locale) => `/${locale}${path}`;
 ### Language switcher
 
 `l(locale, key)` reads a locale the call names, which is how each language
-renders in its own name:
+renders in its own name. The link drops the first segment however it is
+spelled: `params.lang` arrives decoded, so the locale of `/c%73/about` is
+`cs`, and its links are `/en/about` and `/cs/about`:
 
 ```svelte
 <script>
@@ -1442,7 +1444,7 @@ renders in its own name:
 
   const i18n = get();
 
-  const pathWithout = (path) => path.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/';
+  const pathWithout = (path) => path.replace(/^\/[^/]*/, '') || '/';
 </script>
 
 {#each i18n.locales as loc (loc)}

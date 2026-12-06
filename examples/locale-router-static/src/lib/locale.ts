@@ -9,11 +9,25 @@ export const isLocale = (value: string | undefined): value is Locale => (
 );
 
 /**
+ * The first segment as the `locale` matcher of `params` receives it: decoded,
+ * so `/c%73/about` reads as `cs` here too.
+ */
+const segmentOf = (pathname: string): string => {
+  const [, segment = ''] = pathname.split('/');
+
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+};
+
+/**
  * A URL that matched no route carries no `params`, so the locale has to come
  * off the path itself — that is what the error page renders with.
  */
 export const localeOf = (pathname: string): Locale => {
-  const [segment] = pathname.split('/').slice(1);
+  const segment = segmentOf(pathname);
 
   return isLocale(segment) ? segment : DEFAULT_LOCALE;
 };

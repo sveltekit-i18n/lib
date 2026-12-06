@@ -11,13 +11,32 @@ export const isPrefixed = (value: string): value is Locale => (PREFIXED as reado
 
 export const prefixOf = (locale: string): string => (locale === DEFAULT_LOCALE ? '' : `/${locale}`);
 
-export const localeOf = (pathname: string): Locale =>
-  PREFIXED.find((locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`))
-  ?? DEFAULT_LOCALE;
+/**
+ * The first segment as the `locale` matcher of `params` receives it: decoded,
+ * so `/c%73/about` reads as `cs` here too.
+ */
+const segmentOf = (pathname: string): string => {
+  const [, segment = ''] = pathname.split('/');
 
-/** The path without its locale prefix, which a link puts under another locale. */
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+};
+
+export const localeOf = (pathname: string): Locale => {
+  const segment = segmentOf(pathname);
+
+  return isPrefixed(segment) ? segment : DEFAULT_LOCALE;
+};
+
+/**
+ * The path without its locale prefix, however it is spelled, which a link puts
+ * under another locale. One leading slash: `//host/x` is another site.
+ */
 export const routeOf = (pathname: string, locale: string): string =>
-  pathname.replace(prefixOf(locale), '') || '/';
+  (prefixOf(locale) ? pathname.replace(/^\/[^/]*/, '') : pathname).replace(/^\/+/, '/') || '/';
 
 /** `route` under `locale`'s prefix: `/cs/about`, and `/about` in the default locale. */
 export const pathOf = (route: string, locale: string): string =>
