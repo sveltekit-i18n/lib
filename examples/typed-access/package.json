@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@sveltekit-i18n/extension-typed-access": "^3.0.1",
-    "sveltekit-i18n": "^3.4.0"
+    "sveltekit-i18n": "^3.5.0"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^6.0.0",
