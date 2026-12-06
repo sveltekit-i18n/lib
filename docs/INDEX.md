@@ -389,7 +389,9 @@ current version off npm.
 [parser-curly](https://github.com/sveltekit-i18n/parsers/tree/master/parser-curly)
 
 #### Use a different message format
-→ [Architecture: When to Use Each Package](./ARCHITECTURE.md#when-to-use-each-package)
+→ [Architecture: When to Use Each Package](./ARCHITECTURE.md#when-to-use-each-package);
+the parsers compared by size, time and heap:
+[parsers' BENCH.md](https://github.com/sveltekit-i18n/parsers/blob/master/BENCH.md)
 
 #### Create locale-based URLs
 → [Best Practices: Dynamic Routes](./BEST_PRACTICES.md#dynamic-routes-and-locales)

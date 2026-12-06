@@ -687,7 +687,10 @@ not using this package at all. The same goes for
 (the i18next syntax) and
 [`parser-fluent`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-fluent)
 ([Fluent](https://projectfluent.org), Mozilla's localization system). Learn more about
-[parsers](https://github.com/sveltekit-i18n/parsers).
+[parsers](https://github.com/sveltekit-i18n/parsers); its
+[`BENCH.md`](https://github.com/sveltekit-i18n/parsers/blob/master/BENCH.md)
+measures them beside each other, in one run on one machine: the size each adds
+to a browser bundle, the time of a parse and the heap a parser holds.
 
 ### Extensions
 
