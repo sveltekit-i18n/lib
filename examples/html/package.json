@@ -11,7 +11,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@sveltekit-i18n/extension-html": "^3.0.2",
+    "@sveltekit-i18n/extension-html": "^3.0.3",
     "sveltekit-i18n": "^3.4.0"
   },
   "devDependencies": {
