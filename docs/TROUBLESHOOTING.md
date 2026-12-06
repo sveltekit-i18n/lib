@@ -886,7 +886,7 @@ const pathname = url.pathname.replace(/^\/[a-z]{2}/, '');
 await i18n.loadTranslations(locale, pathname);
 ```
 
-With [`sveltekit-i18n/kit`](./README.md#sveltekit), the wiring hands the instance `url.pathname` as it is, so use option 1 or 2.
+With [`sveltekit-i18n/kit`](./README.md#sveltekit), the wiring hands the instance the URL's pathname, locale segment included, so use option 1 or 2.
 
 #### 4. The app is served under a base path
 
@@ -1810,7 +1810,7 @@ Documented, not fixed — see [above](#i18n-instanceof-i18n-is-false).
 
 ### 7. The hash router is not supported
 
-Loader `routes` match `url.pathname`. Under SvelteKit's `router.type: 'hash'`, the route lives in `url.hash`, so a route-scoped loader never matches.
+Loader `routes` match the URL's pathname. Under SvelteKit's `router.type: 'hash'`, the route lives in `url.hash`, so a route-scoped loader never matches.
 
 ---
 

@@ -7,6 +7,8 @@ import type { Modifier, Parser } from '@sveltekit-i18n/parser-curly';
 import type { Piped } from './curly';
 import type { Config } from './types';
 
+export { localeDomains, translatePathnames } from '@sveltekit-i18n/base/kit';
+
 export type { Kit };
 
 /**

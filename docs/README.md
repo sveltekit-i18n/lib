@@ -1115,7 +1115,7 @@ import type { DotNotation } from 'sveltekit-i18n/utils';
 | `Schema` | core | `Schema.Registered`, `Schema.FromConfig`, `Schema.FromInstance`, `Schema.Key`, `Schema.Params`, `Schema.Payload` |
 | `Snapshot` | core | `Snapshot.Envelope` (what `snapshot({ records: true })` returns and `hydrate()` takes), `Snapshot.LoadRecord` |
 | `Translations` | core | `Translations.T`, `Translations.SerializedTranslations`, … |
-| `Kit` | core, from `sveltekit-i18n/kit` | `Kit.Options` (what `defineI18n` takes), `Kit.T` (what it returns), `Kit.Payload`, `Kit.Event`, `Kit.ParamValue` (a route param as SvelteKit 3 types it), … |
+| `Kit` | core, from `sveltekit-i18n/kit` | `Kit.Options` (what `defineI18n` takes), `Kit.T` (what it returns), `Kit.Payload`, `Kit.Event`, `Kit.ParamValue` (a route param as SvelteKit 3 types it), `Kit.Pathnames` and `Kit.Domains` (what `translatePathnames()` and `localeDomains()` return), `Kit.LocaleOf` (the locale an instance takes), … |
 | `DotNotation` | core, from `sveltekit-i18n/utils` | the types [`toDotNotation`](#todotnotationinput-preservearrays) is described with |
 
 **Why `BaseConfig` and `BaseParser`.** This package publishes a `Config` of its
@@ -1869,7 +1869,7 @@ export const { handle, load, use, get } = defineI18n(config, {
 ```
 
 Loader `routes` then see the locale segment (`/cs/about`), since they match
-`url.pathname`.
+the URL's pathname, [as SvelteKit routes it](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#routes-optional).
 
 Under SvelteKit 3, a param matcher may parse a param, which then reaches
 `preferredLocale` parsed — a number, say — while the event's default type
@@ -1950,8 +1950,8 @@ page render a second instance.
   stays on its locale, and the next navigation with the same answer switches
   again.
 - **Under a base path**, set [`basePath`](#basepath).
-- **The hash router is not supported**: loaders match `url.pathname`, and the
-  route lives in `url.hash`.
+- **The hash router is not supported**: loaders match the URL's pathname, and
+  the route lives in `url.hash`.
 - **In the root layout, a loader's `error()` renders the static
   `src/error.html`**, not your `+error.svelte`; see
   [base — `loader`](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#loader-required)

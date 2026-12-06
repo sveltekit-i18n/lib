@@ -393,7 +393,7 @@ export const config = {
 
 `routes` entries may be exact strings, regular expressions (`[/^\/products/]`)
 or anything with a `test(route)` method. The wiring hands every navigation's
-`url.pathname` to the instance, so nothing else has to change.
+pathname to the instance, so nothing else has to change.
 
 ```svelte
 <!-- src/routes/about/+page.svelte -->
@@ -528,7 +528,7 @@ export const { handle, load, use, get } = defineI18n(config, {
 The locale then comes from the URL — which is also what a prerendered page
 needs, since it has no visitor to read a cookie from. A link to another
 locale's URL switches the tab when the navigation commits. Loader `routes` see
-the locale segment, since they match `url.pathname`: scope them with a pattern
+the locale segment, since they match the URL's pathname: scope them with a pattern
 such as `/^\/[^/]+\/about$/`.
 
 ## Placeholders and Modifiers

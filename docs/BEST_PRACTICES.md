@@ -951,7 +951,8 @@ package's parser surface), plus everything the core publishes — `Extension`,
 `Config` and `Parser` namespaces under the names `BaseConfig` and `BaseParser`
 (the plain names are taken).
 
-From `sveltekit-i18n/kit`: `defineI18n` and the `Kit` types.
+From `sveltekit-i18n/kit`: `defineI18n`, `translatePathnames`, `localeDomains`
+and the `Kit` types.
 
 From `sveltekit-i18n/utils`: `matchLocale`, `resolveLoaders`,
 `sanitizeLocales`, `textDirection`, `toDotNotation` and the `DotNotation` type.
@@ -1405,7 +1406,7 @@ first locale the config serves. A link to another locale's URL switches the tab
 as the navigation commits. Nothing under `[lang]/` has to load translations
 again.
 
-Loader `routes` match `url.pathname`, so they see the locale segment
+Loader `routes` match the URL's pathname, so they see the locale segment
 (`/cs/about`). Match it in the pattern:
 
 ```javascript
