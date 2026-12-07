@@ -11,7 +11,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "sveltekit-i18n": "^3.5.0"
+    "sveltekit-i18n": "^3.5.1"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^6.0.0",
