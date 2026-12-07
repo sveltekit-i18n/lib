@@ -79,7 +79,7 @@ lib/
 
 ### Prerequisites
 
-- **Node.js 22+** (`.nvmrc` pins 22; CI runs 22 and 24 on Linux, macOS and Windows, plus the suite on Bun and on Deno)
+- **Node.js 22+** (`.nvmrc` pins 22; CI runs 22 and 24 on Linux and Windows and 24 on macOS, plus the suite on Bun and on Deno)
 - **pnpm 10** – the lockfile is `pnpm-lock.yaml`; npm and yarn are not supported here
 - Git
 
