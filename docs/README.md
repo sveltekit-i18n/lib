@@ -2521,6 +2521,10 @@ spelling of the route it hands the loaders. What to check:
   would carry a text past 268 435 440 UTF-16 code units resolves to the empty
   string and reports `output-limit`. It also adds about 3.4 kB, minified and
   gzipped, to a browser bundle.
+- **parser-curly 3.3.1 keeps at most 22 MiB of what it read off messages**
+  (3.5.1), counted in bytes — room for some 10 000 typical messages — where
+  3.3.0 kept at most 1 024 messages and 131 072 characters of them. It adds
+  about 0.76 kB, minified and gzipped, to a browser bundle.
 
 3.5 brings in `@sveltekit-i18n/base` 3.4:
 
