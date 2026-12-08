@@ -1,0 +1,23 @@
+{
+  "badge": "Z CMS jednou, při buildu",
+  "title": "CMS se ptá jen build, jednou",
+  "lead": "Každý namespace přichází z CMS přes remote funkci prerender. Build ji zavolá pro každý jazyk a namespace a každou odpověď zapíše jako statický soubor, takže nasazený web na CMS nikdy nesáhne.",
+  "cards": {
+    "build": {
+      "title": "Jeden požadavek na argument",
+      "text": "inputs vyjmenuje každý jazyk a namespace, takže build zapíše soubor pro každý, ať si o něj stránka při prerenderu řekne, nebo ne."
+    },
+    "static": {
+      "title": "V HTML, pak soubor",
+      "text": "Předgenerovaná stránka nese, co načetla, ve svém HTML. Navigace v prohlížeči stáhne soubor, který build zapsal pod /_app/remote/."
+    },
+    "rebuild": {
+      "title": "Změna znamená build",
+      "text": "Co je v CMS, se ukáže po dalším buildu webu, a ten může spustit webhook z CMS."
+    }
+  },
+  "note": {
+    "title": "CMS může zůstat neveřejné",
+    "text": "Na CMS sahá jen build, takže může být v privátní síti nebo za tokenem, který nasazení nikdy nemá."
+  }
+}

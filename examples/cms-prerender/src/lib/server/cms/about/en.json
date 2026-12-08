@@ -1,0 +1,10 @@
+{
+  "badge": "Second route",
+  "title": "This page was written out three times",
+  "lead": "The about namespace came from the CMS during the build, and is already in the HTML you are reading.",
+  "facts": {
+    "locale": "Active locale",
+    "loaded": "Loaded namespaces",
+    "route": "Route the loaders matched"
+  }
+}

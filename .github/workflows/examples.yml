@@ -80,6 +80,9 @@ jobs:
           grep -q 'Die Sprache gehört zur Adresse' examples/locale-router/build/prerendered/de.html
           grep -q 'Every page is a file on disk' examples/locale-router-static/build/en.html
           grep -q 'Každá stránka je soubor na disku' examples/locale-router-static/build/cs.html
+          grep -q '<h1>The CMS is asked once, by the build' examples/cms-prerender/build/en.html
+          grep -q '<p>Jmenný prostor about přišel z CMS' examples/cms-prerender/build/cs/about.html
+          test "$(ls examples/cms-prerender/build/_app/remote/*/messages | wc -l)" -eq 6
           test -f examples/locale-router-advanced/build/404.html
           grep -q 'in English' examples/locale-router-advanced/build/about.html
           grep -q 'dva tvary adresy' examples/locale-router-advanced/build/cs/about.html

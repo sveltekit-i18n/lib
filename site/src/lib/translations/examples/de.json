@@ -44,6 +44,10 @@
       "title": "mdsvex",
       "text": "Eine in Markdown geschriebene Route: t() innerhalb von .svx, routenbezogenes Laden, pro Sprache vorgerendert."
     },
+    "cms-prerender": {
+      "title": "Übersetzungen aus einem CMS",
+      "text": "Jeder Namespace beim Build über eine Remote-Funktion prerender aus einem CMS gelesen und als statische Dateien ausgeliefert; ein Webhook des CMS kann den Neubau starten."
+    },
     "stores": {
       "title": "Stores",
       "text": "Die $t-Store-Oberfläche aus v2 auf einem 3.x-Kern: extension-stores in der Konfiguration für defineI18n() und eine Sprachauswahl, die an $locale gebunden ist."

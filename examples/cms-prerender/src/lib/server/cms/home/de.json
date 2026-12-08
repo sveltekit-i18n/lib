@@ -1,0 +1,23 @@
+{
+  "badge": "Einmal aus dem CMS, beim Build",
+  "title": "Das CMS fragt nur der Build, einmal",
+  "lead": "Jeder Namespace kommt über eine Remote-Funktion prerender aus einem CMS. Der Build ruft sie für jede Sprache und jeden Namespace auf und schreibt jede Antwort als statische Datei, sodass die ausgelieferte Seite das CMS nie erreicht.",
+  "cards": {
+    "build": {
+      "title": "Eine Anfrage pro Argument",
+      "text": "inputs nennt jede Sprache und jeden Namespace, also schreibt der Build für jeden eine Datei, ob eine Seite sie beim Prerendern anfragt oder nicht."
+    },
+    "static": {
+      "title": "Im HTML, dann eine Datei",
+      "text": "Eine vorgerenderte Seite trägt, was sie geladen hat, in ihrem HTML. Eine Navigation im Browser lädt die Datei, die der Build unter /_app/remote/ geschrieben hat."
+    },
+    "rebuild": {
+      "title": "Eine Änderung heißt ein Build",
+      "text": "Was das CMS enthält, zeigt sich nach dem nächsten Build der Seite, den ein Webhook des CMS starten kann."
+    }
+  },
+  "note": {
+    "title": "Das CMS kann privat bleiben",
+    "text": "Nur der Build erreicht das CMS, es kann also in einem privaten Netz oder hinter einem Token liegen, das die Auslieferung nie hat."
+  }
+}

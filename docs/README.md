@@ -237,12 +237,14 @@ flow and where SvelteKit follows it):
 
 **Loading at build time.** A static import into [`translations`](#translations)
 lands in the bundle, an `import()` loader in a chunk per file the bundler
-emits, and a loader that calls `fetch` or a remote `query` reads at run time.
-How the three compare, and how each combines with prerendering and the SSR
-hand-off:
+emits, a loader that calls `fetch` or a remote `query` reads at run time, and
+one that calls a remote `prerender` reads a CMS once, at build time, into a
+static file per argument. How the four compare, and how each combines with
+prerendering and the SSR hand-off:
 [base — Loading at build time](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#loading-at-build-time).
 The [locale-router-static example](../examples/locale-router-static), which
-prerenders every page, uses the first two.
+prerenders every page, uses the first two, and the
+[cms-prerender example](../examples/cms-prerender) the last.
 
 ### `translations`
 

@@ -1,0 +1,10 @@
+{
+  "badge": "Druhá routa",
+  "title": "Tahle stránka se vypsala třikrát",
+  "lead": "Jmenný prostor about přišel z CMS během buildu a je už v HTML, které právě čteš.",
+  "facts": {
+    "locale": "Aktivní jazyk",
+    "loaded": "Načtené jmenné prostory",
+    "route": "Routa, na kterou loadery sedly"
+  }
+}
