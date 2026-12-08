@@ -1,0 +1,10 @@
+{
+  "badge": "Zweite Route",
+  "title": "Diese Seite wurde dreimal geschrieben",
+  "lead": "Der Namespace about kam beim Build aus dem CMS und steht schon im HTML, das du gerade liest.",
+  "facts": {
+    "locale": "Aktive Sprache",
+    "loaded": "Geladene Namensräume",
+    "route": "Route, auf die die Loader passten"
+  }
+}

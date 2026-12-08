@@ -17,6 +17,7 @@ export const EXAMPLES = [
   { name: 'component-scoped-csr', group: 'component', adapter: 'node' },
   { name: 'component-scoped-ssr', group: 'component', adapter: 'node' },
   { name: 'mdsvex', group: 'content', adapter: 'static' },
+  { name: 'cms-prerender', group: 'content', adapter: 'static' },
   { name: 'stores', group: 'extensions', adapter: 'node' },
   { name: 'typed-access', group: 'extensions', adapter: 'node' },
   { name: 'html', group: 'extensions', adapter: 'node' },

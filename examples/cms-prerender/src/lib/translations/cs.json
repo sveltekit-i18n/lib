@@ -1,0 +1,12 @@
+{
+  "example.name": "Překlady z CMS při buildu",
+  "nav.home": "Domů",
+  "nav.about": "O aplikaci",
+  "nav.language": "Jazyk",
+  "footer.source": "Zdrojový kód příkladu",
+  "footer.docs": "Dokumentace",
+  "error.title": "Něco se pokazilo",
+  "error.404": "Tahle stránka neexistuje.",
+  "error.default": "Došlo k neočekávané chybě.",
+  "error.home": "Zpět na úvod"
+}

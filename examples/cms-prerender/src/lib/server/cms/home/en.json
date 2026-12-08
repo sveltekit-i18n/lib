@@ -1,0 +1,23 @@
+{
+  "badge": "Read from a CMS once, at build time",
+  "title": "The CMS is asked once, by the build",
+  "lead": "Each namespace comes from a CMS through a remote prerender function. The build calls it for every locale and namespace and writes each answer as a static file, so the deployed site never reaches the CMS.",
+  "cards": {
+    "build": {
+      "title": "One request per argument",
+      "text": "inputs lists every locale and namespace, so the build writes a file for each, whether or not a page asks for it during the prerender."
+    },
+    "static": {
+      "title": "In the HTML, then a file",
+      "text": "A prerendered page carries what it loaded in its HTML. A client navigation fetches the file the build wrote under /_app/remote/."
+    },
+    "rebuild": {
+      "title": "A change means a build",
+      "text": "What the CMS holds shows once the site is built again, which a webhook of the CMS can start."
+    }
+  },
+  "note": {
+    "title": "The CMS can stay private",
+    "text": "Only the build reaches the CMS, so it may sit on a private network or behind a token the deployment never holds."
+  }
+}

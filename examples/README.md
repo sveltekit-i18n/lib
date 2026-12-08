@@ -10,7 +10,9 @@ reads the locale from.
 They are written in TypeScript, and each generates its schema with
 [`@sveltekit-i18n/typegen`](https://github.com/sveltekit-i18n/typegen), so a
 key that is not in the catalogue is a type error — see
-[`multi-page`](./multi-page#typed-keys).
+[`multi-page`](./multi-page#typed-keys). In
+[`cms-prerender`](./cms-prerender), the namespaces a remote function loads
+are typed open instead.
 
 Everything that is really three lines of configuration lives on the
 [playground](https://sveltekit-i18n.github.io/playground) instead, where a real
@@ -100,6 +102,13 @@ on its own. Drop the entry once rolldown declares it again.
 
 [`mdsvex`](./mdsvex) · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/mdsvex?startScript=dev&file=src/lib/translations/index.ts)
 - a `.svx` route: `t()` in Markdown, route-scoped loading, prerendered per locale
+
+[`cms-prerender`](./cms-prerender) — translations from a CMS, read at build time · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/cms-prerender?startScript=dev&file=src/lib/translations/index.ts)
+- each namespace comes through a remote `prerender` function, which the build
+  calls once per locale and namespace and writes out as a static file
+- the deployment never reaches the CMS, so it can stay private
+- a change in the CMS shows after the next build, which its webhook can start
+- `@sveltejs/adapter-static`
 
 ## Extensions
 

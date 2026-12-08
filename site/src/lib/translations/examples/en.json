@@ -44,6 +44,10 @@
       "title": "mdsvex",
       "text": "A route written in Markdown: t() inside .svx, route-scoped loading, prerendered per locale."
     },
+    "cms-prerender": {
+      "title": "Translations from a CMS",
+      "text": "Each namespace read from a CMS at build time through a remote prerender function, served as static files; a webhook of the CMS can start the rebuild."
+    },
     "stores": {
       "title": "Stores",
       "text": "The $t store surface from v2 on a 3.x core: extension-stores in the config handed to defineI18n(), and a language switcher bound to $locale."

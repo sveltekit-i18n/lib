@@ -44,6 +44,10 @@
       "title": "mdsvex",
       "text": "Routa psaná v Markdownu: t() uvnitř .svx, načítání podle routy, předgenerováno pro každý jazyk."
     },
+    "cms-prerender": {
+      "title": "Překlady z CMS",
+      "text": "Každý namespace načtený z CMS při buildu přes remote funkci prerender a servírovaný jako statické soubory; nové sestavení může spustit webhook z CMS."
+    },
     "stores": {
       "title": "Store",
       "text": "Rozhraní $t se store z verze 2 na jádře 3.x: extension-stores v konfiguraci pro defineI18n() a přepínač jazyka navázaný na $locale."
