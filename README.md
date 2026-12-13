@@ -628,6 +628,14 @@ The whole list is in
 and the format's move in
 [parser-curly's changelog](https://github.com/sveltekit-i18n/parsers/blob/master/parser-curly/CHANGELOG.md#310).
 
+## Upgrading from v2
+
+Version 3 is a new major: one runes-based instance instead of stores, on
+Svelte 5. [Upgrading from v2](https://github.com/sveltekit-i18n/lib/blob/master/docs/TROUBLESHOOTING.md#upgrading-from-v2)
+goes through the errors of the first day, and the
+[migration table](https://github.com/sveltekit-i18n/lib/blob/master/docs/README.md#migrating-from-v2)
+names what replaces each v2 member.
+
 ## Documentation
 
 **🌐 [sveltekit-i18n.github.io](https://sveltekit-i18n.github.io)** – The documentation site, with a live playground
@@ -641,6 +649,7 @@ and the format's move in
 - 📚 [API Documentation](https://github.com/sveltekit-i18n/lib/blob/master/docs/README.md) – Complete reference
 - ✨ [Best Practices](https://github.com/sveltekit-i18n/lib/blob/master/docs/BEST_PRACTICES.md) – Production-ready patterns
 - 🔧 [Troubleshooting](https://github.com/sveltekit-i18n/lib/blob/master/docs/TROUBLESHOOTING.md) – Common issues & FAQ
+- ⬆️ [Upgrading from v2](https://github.com/sveltekit-i18n/lib/blob/master/docs/TROUBLESHOOTING.md#upgrading-from-v2) – The first-day errors, and the [migration table](https://github.com/sveltekit-i18n/lib/blob/master/docs/README.md#migrating-from-v2) of each v2 member
 
 ## Examples
 
