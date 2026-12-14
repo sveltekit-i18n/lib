@@ -140,6 +140,13 @@ issue tracker, docs, and examples for the whole family
   `sveltekit-i18n` to the build by the package's own name;
   `tests/specs/registry.spec.ts` compiles it with `tsc` at
   `skipLibCheck: false`.
+- `tests/types/declarations/` is an app exporting an instance, a program of
+  its own excluded the same way: `tests/specs/declarations.spec.ts` emits its
+  declarations and checks they name `sveltekit-i18n` alone, as an app under
+  pnpm reaches nothing else. This repository installs with pnpm too, so a
+  declaration naming the parser's own dependency fails the emit here as it
+  does in the app; the core and the parser are this package's dependencies,
+  reachable here, so a declaration naming them fails the check instead.
 - Vitest needs `@sveltejs/vite-plugin-svelte` **and** base inlined
   (`test.server.deps.inline`): base ships its rune modules uncompiled for the
   consumer's bundler, and an externalized dependency never reaches the plugin.
