@@ -414,7 +414,10 @@ A 3.5 config loads in 3.6 as it is. What to check:
   module exports now name that package rather than the packages beneath it,
   which an app on pnpm can reach. A program that imports
   `sveltekit-i18n/kit` alone still names them
-  ([#412](https://github.com/sveltekit-i18n/lib/issues/412)). A
+  ([#412](https://github.com/sveltekit-i18n/lib/issues/412)), and so does an
+  instance whose extensions type a member by its payload ahead of another
+  extension, such as `[html(), stores]`
+  ([#415](https://github.com/sveltekit-i18n/lib/issues/415)). A
   module that imports `I18n` and declares a type of the same name, such as
   `type I18n = InstanceType<typeof I18n>`, now fails with TS2440: rename that
   type, or, where it reads no registered schema and no custom payload,
