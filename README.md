@@ -409,9 +409,12 @@ A 3.5 config loads in 3.6 as it is. What to check:
   schema is `never`, so any key passes); unlike it, it holds an instance of
   the default payload only. Spell the parameters,
   `I18n<Parser.PayloadDefault, Modifier.DefaultProps, TranslationSchema>`,
-  where you need them. The declarations TypeScript emits for an instance a
-  module exports beside an import of `sveltekit-i18n` now name that package
-  rather than the packages beneath it, which an app on pnpm can reach. A
+  where you need them. In a program that imports the root entry,
+  `sveltekit-i18n`, the declarations TypeScript emits for an instance a
+  module exports now name that package rather than the packages beneath it,
+  which an app on pnpm can reach. A program that imports
+  `sveltekit-i18n/kit` alone still names them
+  ([#412](https://github.com/sveltekit-i18n/lib/issues/412)). A
   module that imports `I18n` and declares a type of the same name, such as
   `type I18n = InstanceType<typeof I18n>`, now fails with TS2440: rename that
   type, or, where it reads no registered schema and no custom payload,

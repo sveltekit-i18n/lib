@@ -1130,7 +1130,7 @@ import type { DotNotation } from 'sveltekit-i18n/utils';
 
 | Export | Origin | What it holds |
 | --- | --- | --- |
-| `I18n<Payload, Props, TranslationSchema, LocaleUnion>` | this package | the instance type, as `new I18n(config)` builds it before the config's extensions: `BaseI18n` with `loadConfig` taking this package's `Config`; bare, it reads no registered schema, as the core's bare type does, and holds an instance of the default payload only, where the core's bare type holds any; a declaration emitted for an instance names it through this package, which an app depending on it alone (pnpm) can reach |
+| `I18n<Payload, Props, TranslationSchema, LocaleUnion>` | this package | the instance type, as `new I18n(config)` builds it before the config's extensions: `BaseI18n` with `loadConfig` taking this package's `Config`; bare, it reads no registered schema, as the core's bare type does, and holds an instance of the default payload only, where the core's bare type holds any; in a program that imports this package's root entry, a declaration emitted for an instance names it through this package, which an app depending on it alone (pnpm) can reach; a program that imports `sveltekit-i18n/kit` alone does not ([#412](https://github.com/sveltekit-i18n/lib/issues/412)) |
 | `Config<Payload, Props>` | this package | the config above — the core's, minus `parser`, plus `parserOptions` |
 | `Parser` | parser-curly | `Parser.Options`, `Parser.OnReport`, `Parser.OnSuspectValue`, `Parser.Suspect`, `Parser.Params`, `Parser.Payload` |
 | `Modifier` | parser-curly | `Modifier.T`, `Modifier.Props`, `Modifier.Wrapper` |
