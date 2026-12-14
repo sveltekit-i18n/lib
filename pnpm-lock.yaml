@@ -98,10 +98,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/component-scoped-csr:
     dependencies:
@@ -133,10 +129,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/component-scoped-ssr:
     dependencies:
@@ -168,10 +160,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/html:
     dependencies:
@@ -206,10 +194,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/locale-domains:
     dependencies:
@@ -241,10 +225,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/locale-param:
     dependencies:
@@ -276,10 +256,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/locale-router:
     dependencies:
@@ -311,10 +287,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/locale-router-advanced:
     dependencies:
@@ -346,10 +318,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/locale-router-static:
     dependencies:
@@ -381,10 +349,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/markdown:
     dependencies:
@@ -419,10 +383,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/mdsvex:
     dependencies:
@@ -457,10 +417,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/multi-page:
     dependencies:
@@ -492,10 +448,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/stores:
     dependencies:
@@ -530,10 +482,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/translated-paths:
     dependencies:
@@ -565,10 +513,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   examples/typed-access:
     dependencies:
@@ -603,10 +547,6 @@ importers:
       vite:
         specifier: ^8.4.3
         version: 8.4.3(@types/node@26.5.1)(esbuild@0.28.2)
-    optionalDependencies:
-      '@rolldown/binding-wasm32-wasi':
-        specifier: ^1.4.0
-        version: 1.4.0
 
   site:
     dependencies:
