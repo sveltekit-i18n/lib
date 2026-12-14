@@ -1,0 +1,19 @@
+{
+  // An app that exports an instance, as a library or a shared module does.
+  // `sveltekit-i18n` resolves to this package's build by its own name, and
+  // the declarations emitted for the instance have to name what such an app
+  // can reach: under pnpm that is this package alone, not the core or the
+  // parser it depends on.
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": []
+  },
+  "include": ["index.ts"]
+}
