@@ -30,3 +30,9 @@ explicit.t('home.title');
 // `schema: {}` opts out: keys stay plain strings.
 new I18n({ schema: {} }).t('any.key');
 defineI18n({ schema: {} }).get().t('any.key');
+
+// The bare instance type reads no registered schema, as the core's does, and a
+// registry-typed instance is assignable to it.
+const typed: I18n = i18n;
+
+typed.t('home.nope');

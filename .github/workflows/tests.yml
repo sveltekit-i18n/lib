@@ -14,8 +14,8 @@ jobs:
   # Both TypeScript legs build on the lockfile's TypeScript, as tsup's
   # declaration build sets `baseUrl`, which TypeScript 6 refuses. TypeScript 7
   # ships no compiler API, which the export diff calls and the typecheck
-  # compiles, so its leg runs only the program `tsc` compiles: the registry,
-  # against the build.
+  # compiles, so its leg runs only the programs `tsc` compiles against the
+  # build: the registry and the emitted declarations.
   Tests:
     uses: sveltekit-i18n/base/.github/workflows/matrix.yml@master
     with:
@@ -26,7 +26,7 @@ jobs:
       # that rewrites files and passes proves nothing.
       lint: pnpm exec eslint .
       typescript-6: pnpm run typecheck && pnpm exec vitest run
-      typescript-7: pnpm exec vitest run tests/specs/registry.spec.ts
+      typescript-7: pnpm exec vitest run tests/specs/registry.spec.ts tests/specs/declarations.spec.ts
       # `bun x` resolves the binary but runs it on Node; `--bun` is what puts
       # the suite on Bun's own runtime.
       bun: bun --bun x vitest run
