@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import ts from 'typescript';
 import { cst, extractParamsFactory } from '../../src';
-import { matchLocale, resolveLoaders, sanitizeLocales, textDirection, toDotNotation } from '../../src/utils';
+import { matchLoaders, matchLocale, resolveLoaders, sanitizeLocales, textDirection, toDotNotation } from '../../src/utils';
 
 const require = createRequire(import.meta.url);
 
@@ -89,6 +89,16 @@ describe('re-export surface', { timeout: 30_000 }, () => {
     expect(textDirection('ar')).toBe('rtl');
     expect(resolveLoaders([{ namespace: 'common', locale: ['en', 'cs'], loader: () => Promise.resolve({}) }]).map(({ locale }) => locale))
       .toEqual(['en', 'cs']);
+
+    const loader = () => Promise.resolve({});
+    const loaders = [
+      { namespace: 'common', locale: 'en', loader },
+      { namespace: 'article', locale: 'en', routes: [/^\/articles\/(?<slug>[^/]+)$/], loader },
+      { namespace: 'home', locale: 'en', routes: ['/'], loader },
+    ];
+
+    expect(matchLoaders({ loaders }, 'en', '/articles/first').map(({ loader: { namespace }, params }) => [namespace, params]))
+      .toEqual([['common', {}], ['article', { slug: 'first' }]]);
   });
 
   // The parser's build-time half. A generator filling `config.schema` needs it

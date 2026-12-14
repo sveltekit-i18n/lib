@@ -24,7 +24,7 @@ export type { FormatParser } from '@sveltekit-i18n/parser-curly';
 // Everything the core exports, so nothing this package builds on has to be
 // installed beside it. `Config` and `Parser` already name this package's own
 // types, so the core's namespaces of those names carry a `Base` prefix.
-export type { Config as BaseConfig, Parser as BaseParser, Extension, Loader, Logger, Schema, Snapshot, Translations } from '@sveltekit-i18n/base';
+export type { Config as BaseConfig, Parser as BaseParser, Extension, Loader, Logger, Matcher, Schema, Snapshot, Translations } from '@sveltekit-i18n/base';
 
 interface I18nConstructor {
   new <const C extends Config<P, M>, P = Parser.PayloadDefault, M = Modifier.DefaultProps>(

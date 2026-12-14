@@ -389,11 +389,28 @@ and the [translated-paths example](https://github.com/sveltekit-i18n/lib/tree/ma
 ### Utilities
 
 `sveltekit-i18n/utils` publishes the helpers the core uses where application
-code has to match it — `sanitizeLocales`, `toDotNotation`, `resolveLoaders` —
-and two for choosing and writing a locale: `matchLocale` (`Accept-Language`,
-`navigator.languages` or a cookie against the configured set) and
-`textDirection` (`'ltr'` or `'rtl'`). It also publishes `loggerFactory`, which
-builds the logger `config.log` describes, for a report channel of your own.
+code has to match it — `sanitizeLocales`, `toDotNotation`, `resolveLoaders`
+and `matchLoaders`, which names the loaders a load of a locale on a route runs
+and the params their routes yield — and two for choosing and writing a locale:
+`matchLocale` (`Accept-Language`, `navigator.languages` or a cookie against
+the configured set) and `textDirection` (`'ltr'` or `'rtl'`). It also
+publishes `loggerFactory`, which builds the logger `config.log` describes, for
+a report channel of your own.
+
+## Upgrading from 3.5
+
+A 3.5 config loads in 3.6 as it is.
+
+New:
+
+- **[`matchLoaders()`](#utilities)** from `sveltekit-i18n/utils`: the loaders
+  a load of a locale on a route runs and the params their routes yield, with
+  the `Loader.Match` type it returns.
+- **`Matcher`**, the type of a value that decides by a string, a `RegExp` or
+  a predicate, which `Loader.Route` is built from.
+
+The core's notes:
+[base — Upgrading from 3.4](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-34).
 
 ## Upgrading from 3.5
 

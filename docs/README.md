@@ -27,6 +27,7 @@ when a `.ts` file is imported from a `.js` module or a plain `<script>`.
 - [Server-Side Rendering](#server-side-rendering)
 - [Testing components that translate](#testing-components-that-translate)
 - [Migrating from v2](#migrating-from-v2)
+- [Upgrading from 3.5](#upgrading-from-35)
 - [Upgrading from 3.4](#upgrading-from-34)
 - [Upgrading from 3.3](#upgrading-from-33)
 - [Upgrading from 3.2](#upgrading-from-32)
@@ -1123,7 +1124,7 @@ and the [format specification](https://curlymessage.dev).
 
 ```typescript
 import type { Config, Cst, FormatParser, I18n, Modifier, Parser, Report } from 'sveltekit-i18n';
-import type { BaseConfig, BaseI18n, BaseParser, Extension, Loader, Logger, Schema, Snapshot, Translations } from 'sveltekit-i18n';
+import type { BaseConfig, BaseI18n, BaseParser, Extension, Loader, Logger, Matcher, Schema, Snapshot, Translations } from 'sveltekit-i18n';
 import type { Kit } from 'sveltekit-i18n/kit';
 import type { DotNotation } from 'sveltekit-i18n/utils';
 ```
@@ -1141,7 +1142,8 @@ import type { DotNotation } from 'sveltekit-i18n/utils';
 | `BaseI18n<ParserParams, ParserOutput, TranslationSchema, LocaleUnion>` | core, renamed | the core's instance type, whose `loadConfig` takes the core's config |
 | `BaseParser` | core, renamed | the core's `Parser` namespace — the parser **contract**: `Parser.T`, `Parser.Parse`, `Parser.ExtractParams`, `Parser.ParamSpec`, … |
 | `Extension` | core | `Extension.T`, `Extension.Operator`, `Extension.Generic`, `Extension.Piped` |
-| `Loader` | core | `Loader.LoaderModule`, `Loader.Route`, `Loader.Props`, `Loader.Params`, `Loader.Resolved`, `Loader.Preloaded` (what [`preload()`](#preloadlocale-route) resolves to), … |
+| `Loader` | core | `Loader.LoaderModule`, `Loader.Route`, `Loader.Props`, `Loader.Params`, `Loader.Resolved`, `Loader.Match` (what [`matchLoaders()`](#matchloadersconfig-locale-route) returns), `Loader.Preloaded` (what [`preload()`](#preloadlocale-route) resolves to), … |
+| `Matcher` | core | a value that decides by a string, a `RegExp` or a predicate: `Matcher<[route: string]>` is a loader route |
 | `Logger` | core | `Logger.T`, `Logger.Level`, `Logger.FactoryProps` (what [`loggerFactory()`](#loggerfactoryoptions) takes), … |
 | `Schema` | core | `Schema.Registered`, `Schema.FromConfig`, `Schema.FromInstance`, `Schema.Key`, `Schema.Params`, `Schema.Payload` |
 | `Snapshot` | core | `Snapshot.Envelope` (what `snapshot({ records: true })` returns and `hydrate()` takes), `Snapshot.LoadRecord` |
@@ -1219,16 +1221,17 @@ Like the extractor, it is a separate export because resolution never calls it.
 
 ## Utilities
 
-Six helpers are published on a subpath: three the instance uses internally,
+Seven helpers are published on a subpath: three the instance uses internally,
 for the cases where application code has to match the library's own behavior,
-two it never calls, for deciding which locale to ask it for and which direction
+one that names what a load runs through the selection the instance itself
+uses, two it never calls, for deciding which locale to ask it for and which direction
 that locale is written in, and the factory of the logger it writes through:
 
 ```javascript
-import { loggerFactory, matchLocale, resolveLoaders, sanitizeLocales, textDirection, toDotNotation } from 'sveltekit-i18n/utils';
+import { loggerFactory, matchLoaders, matchLocale, resolveLoaders, sanitizeLocales, textDirection, toDotNotation } from 'sveltekit-i18n/utils';
 ```
 
-The subpath exports these six plus the `DotNotation` type; the rest of the
+The subpath exports these seven plus the `DotNotation` type; the rest of the
 internals stays private.
 
 ### `toDotNotation(input, preserveArrays?)`
@@ -1294,6 +1297,32 @@ import { resolveLoaders } from 'sveltekit-i18n/utils';
 resolveLoaders(config.loaders, config.sanitizeLocales);
 // [{ locale: 'en', namespace: 'common', loader, routes, id: '["en","common"]' }, ...]
 ```
+
+### `matchLoaders(config, locale, route)`
+
+**Type:** `(config: Pick<BaseConfig.T, 'loaders' | 'sanitizeLocales' | 'defaultLocale' | 'fallbackLocale' | 'translations'>, locale: string, route: string) => Loader.Match[]`
+
+Names the loaders a load of `locale` on `route` runs, each with the params its
+[`routes`](#loaders) yield there, for code that has to know before any
+instance loads — a prefetch of the catalogues a URL needs, a build step that
+lists what each page loads, a debug view:
+
+```javascript
+import { matchLoaders } from 'sveltekit-i18n/utils';
+
+matchLoaders(config, 'cs', '/articles/first');
+// [{ loader: { locale: 'cs', namespace: 'article', id, ... }, params: { slug: 'first' } }, ...]
+```
+
+It reads the config as an instance built from it does on its first load:
+`locale` is sanitized, and one the config does not serve selects what
+`defaultLocale` or, without it, `fallbackLocale` gives it; the loaders are those of the
+selected locale and of its fallbacks, in `loaders` order, as
+[`resolveLoaders()`](#resolveloadersloaders-sanitizelocales) returns them,
+each with the params of its first matching route. `route` is the path without
+[`basePath`](#basepath), as a loader receives it. It calls no loader and knows
+nothing of what an instance has loaded already. The full rules are in
+[base's reference](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#matchloadersconfig-locale-route).
 
 ### `matchLocale(requested, available)`
 
@@ -2485,6 +2514,23 @@ Also worth knowing:
   modules are compiled by your bundler.
 - **Parser reports go to the logger `log` configures**, at `warn`, unless
   `parserOptions.onReport` names another channel or `null`.
+
+## Upgrading from 3.5
+
+A 3.5 config loads in 3.6 as it is.
+
+3.6 brings in `@sveltekit-i18n/base` 3.5:
+
+- [`matchLoaders()`](#matchloadersconfig-locale-route) from
+  `sveltekit-i18n/utils`: the loaders a load of a locale on a route runs and
+  the params their routes yield, with the `Loader.Match` type it returns.
+- [`Matcher`](#exported-types), the type of a value that decides by a string,
+  a `RegExp` or a predicate, which `Loader.Route` is built from.
+
+The core's notes:
+[base — Upgrading from 3.4](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-34).
+
+---
 
 ## Upgrading from 3.4
 
