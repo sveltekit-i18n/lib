@@ -14,7 +14,7 @@ export const LOCALES = ['en', 'cs', 'de'] as const;
 export const config = {
   // A negotiation candidate after the cookie and `Accept-Language`, so a
   // visitor who matches neither still gets a page in a language.
-  initLocale: 'en',
+  defaultLocale: 'en',
   // The shell strings are inline: the error page renders without any `load`
   // having run.
   translations: { en, cs, de },

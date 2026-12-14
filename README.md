@@ -80,7 +80,7 @@ import { defineI18n } from 'sveltekit-i18n/kit';
 
 /** @satisfies {import('sveltekit-i18n').Config} */
 export const config = {
-  initLocale: 'en',
+  defaultLocale: 'en',
   loaders: [
     {
       locale: ['en', 'cs'],
@@ -137,8 +137,8 @@ export { load } from '#lib/i18n.js';
 
 The server negotiates the locale on every request — the locale of a
 [translated pathname](#translated-pathnames-and-domains), then
-`preferredLocale`, then `Accept-Language`, then `initLocale`, `fallbackLocale`
-and the first locale the config serves — loads it into an instance of its own
+`preferredLocale`, then `Accept-Language`, then `defaultLocale` and the first
+locale the config serves — loads it into an instance of its own
 and hands its state to the browser, which keeps one instance per tab and does
 not fetch again what the server loaded. `handle` fills `%lang%` and `%dir%`.
 
@@ -399,10 +399,30 @@ a report channel of your own.
 
 ## Upgrading from 3.5
 
-A 3.5 config loads in 3.6 as it is.
+A 3.5 config loads in 3.6 as it is. What to check:
+
+- **`initLocale` is deprecated: state `defaultLocale` instead.** It is more
+  than a rename. A config that states `defaultLocale` selects by it alone, in
+  place of `fallbackLocale`: a `setLocale()` of a locale nothing serves
+  activates a served `defaultLocale`, whatever `fallbackLocale` says, and
+  `sveltekit-i18n/kit` follows a `defaultLocale` nothing serves with the first
+  locale served, where it followed `initLocale` with `fallbackLocale`. With
+  `new I18n(config)`, where `initLocale` also starts a load in the
+  constructor, add that load yourself: `i18n.loadTranslations(locale)`, or
+  the `loadTranslations(locale, route)` your `load` calls. It is removed in
+  the next major.
 
 New:
 
+- **`defaultLocale`**, the locale used when the requested one is served by
+  nothing, the same with `sveltekit-i18n/kit` and without it. It loads
+  nothing. It takes a locale, or a map that selects per requested locale
+  (`{ sk: 'cs', '*': 'en' }`).
+- **`fallbackLocale` takes a map** that names the fallbacks per locale, one
+  locale or an ordered list (`{ sk: ['cs', 'en'], '*': 'en' }`). A load then
+  loads the active locale with its own list alone. `BaseConfig.FallbackLocale`
+  is a locale or such a map now, so code that reads a config's
+  `fallbackLocale` as a string has to tell the two apart.
 - **[`matchLoaders()`](#utilities)** from `sveltekit-i18n/utils`: the loaders
   a load of a locale on a route runs and the params their routes yield, with
   the `Loader.Match` type it returns.

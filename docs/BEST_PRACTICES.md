@@ -64,7 +64,7 @@ failure is load-dependent: a single-user dev session never shows it.
 import { defineI18n } from 'sveltekit-i18n/kit';
 
 export const config = {
-  initLocale: 'en',
+  defaultLocale: 'en',
   loaders: [/* … */],
 };
 
@@ -293,13 +293,14 @@ export const { handle, load, use, get } = defineI18n(config, {
 });
 ```
 
-The wiring tries that first, then `Accept-Language`, then `initLocale` and
-`fallbackLocale`, and matches each against the configured locales with
+The wiring tries that first, then `Accept-Language`, then `defaultLocale`
+(without it, `initLocale` and `fallbackLocale`), and matches each against the
+configured locales with
 [`matchLocale`](./README.md#matchlocalerequested-available): a visitor sending
 `en-GB` gets `en`, and a region-tagged configured locale is matched as it is
 spelled. When none matches, the first locale the config serves is taken — set
-`initLocale` to choose the locale such a visitor gets, rather than leave it to
-the order of the loaders.
+`defaultLocale` to choose the locale such a visitor gets, rather than leave it
+to the order of the loaders.
 `preferredLocale` runs on every navigation and every preload, so it only reads
 the event.
 
@@ -321,7 +322,7 @@ preferredLocale: (event) => event.params.lang ?? 'en',
 ```
 
 A default for visitors whose cookie or header names no locale belongs in
-`initLocale` instead: one returned from `preferredLocale` says the URL names
+`defaultLocale` instead: one returned from `preferredLocale` says the URL names
 that locale.
 
 ## Translation File Organization
@@ -771,8 +772,8 @@ the literal straight to the constructor, or keep the literal type with
 import { I18n, type Config } from 'sveltekit-i18n';
 
 export const config = {
-  initLocale: 'en',
-  loaders: [{ locale: 'cs', namespace: 'common', loader: async () => ({}) }],
+  defaultLocale: 'en',
+  loaders: [{ locale: ['en', 'cs'], namespace: 'common', loader: async () => ({}) }],
 } as const satisfies Config;
 
 const i18n = new I18n(config);
@@ -1440,8 +1441,8 @@ export const { handle, load, use, get } = defineI18n(config, {
 The root wiring from [SSR and CSR
 Considerations](#ssr-and-csr-considerations) is unchanged: the locale now comes
 from the path instead of a cookie, and a value no configured locale matches
-falls through to `Accept-Language`, `initLocale`, `fallbackLocale` and the
-first locale the config serves. A link to another locale's URL switches the tab
+falls through to `Accept-Language`, `defaultLocale` and the first locale the
+config serves. A link to another locale's URL switches the tab
 as the navigation commits. Nothing under `[lang]/` has to load translations
 again.
 
@@ -1638,7 +1639,8 @@ trigger a load. Only that namespace refetches.
 ### Use a real instance
 
 An instance built from `translations` alone is cheap and **synchronous** — no
-loader runs, so there is nothing to await. A component that reads it through
+loader runs, so its first load activates the locale before it returns and
+there is nothing to await. A component that reads it through
 `get()` finds it where `use()` put it, which a test renders without, so hand
 the component a real instance through your module's `get`:
 
@@ -1650,9 +1652,11 @@ import Greeting from '#lib/components/Greeting.svelte';
 vi.mock('#lib/i18n.js', async () => {
   const { I18n } = await import('sveltekit-i18n');
   const i18n = new I18n({
-    initLocale: 'en',
+    defaultLocale: 'en',
     translations: { en: { 'common.greeting': 'Hello, {{name}}!' } },
   });
+
+  i18n.loadTranslations('en');
 
   return { get: () => i18n };
 });

@@ -180,7 +180,7 @@ import { defineI18n } from 'sveltekit-i18n/kit';
 
 /** @satisfies {import('sveltekit-i18n').Config} */
 export const config = {
-  initLocale: 'en',
+  defaultLocale: 'en',
   // Available immediately, in every locale — the language switcher renders
   // each language in its own name from these.
   translations: {
@@ -210,8 +210,8 @@ module exports the config and the four functions that do that.
 
 **Which locale.** Each request takes the first of these that matches a locale
 the config serves: `preferredLocale(event)` (here the `lang` cookie the
-switcher below writes), the `Accept-Language` header, `initLocale`,
-`fallbackLocale`, then the first locale the config serves. A visitor asking for
+switcher below writes), the `Accept-Language` header, `defaultLocale`, then
+the first locale the config serves. A visitor asking for
 `en-GB` gets `en`.
 
 There is **no `parser` slot**: this package fills it with the Curly Message
@@ -373,7 +373,7 @@ src/lib/translations/
 const fromFile = async ({ locale, namespace }) => (await import(`./translations/${locale}/${namespace}.json`)).default;
 
 export const config = {
-  initLocale: 'en',
+  defaultLocale: 'en',
   translations: {
     en: { 'lang.en': 'English', 'lang.cs': 'Czech' },
     cs: { 'lang.en': 'Angličtina', 'lang.cs': 'Čeština' },
@@ -754,15 +754,18 @@ use instead. This is documented, not fixed.
 ## Testing Components That Translate
 
 A real instance is cheap and synchronous: `translations` are available before
-any loader runs, so a test needs no loader, no `await` and no mock.
+any loader runs, so its first load activates the locale before it returns, and
+a test needs no loader, no `await` and no mock.
 
 ```javascript
 import { I18n } from 'sveltekit-i18n';
 
 const i18n = new I18n({
-  initLocale: 'en',
+  defaultLocale: 'en',
   translations: { en: { 'common.greeting': 'Hello, {{name}}!' } },
 });
+
+i18n.loadTranslations('en');
 
 i18n.t('common.greeting', { name: 'Alice' }); // → "Hello, Alice!"
 ```
@@ -779,9 +782,11 @@ import Greeting from '#lib/components/Greeting.svelte';
 vi.mock('#lib/i18n.js', async () => {
   const { I18n } = await import('sveltekit-i18n');
   const i18n = new I18n({
-    initLocale: 'en',
+    defaultLocale: 'en',
     translations: { en: { 'common.greeting': 'Hello, {{name}}!' } },
   });
+
+  i18n.loadTranslations('en');
 
   return { get: () => i18n };
 });

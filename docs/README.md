@@ -151,8 +151,9 @@ renders nothing until [`loadConfig()`](#loadconfigconfig) gives it one.
 | `loaders` | `readonly Loader.LoaderModule[]` | – | how and when translations are fetched |
 | `translations` | `Translations.T` | – | locale-indexed seed data, present before any loader runs |
 | `basePath` | `string` | – | SvelteKit's `paths.base`, stripped from every route handed in |
-| `initLocale` | `string` | – | load and activate this locale on construction |
-| `fallbackLocale` | `string` | – | locale read when a key is missing in the active one |
+| `defaultLocale` | `string \| { [locale]: string \| string[] }` | – | the locale used when the requested one is served by nothing |
+| `initLocale` | `string` | – | deprecated: load and activate this locale on construction |
+| `fallbackLocale` | `string \| { [locale]: string \| string[] }` | – | locale read when a key is missing in the active one |
 | `fallbackValue` | `any` | the key itself | what `t`/`l` return for a missing key |
 | `preprocess` | `'full' \| 'preserveArrays' \| 'none' \| fn` | `'full'` | how loaded data is transformed before it is stored |
 | `sanitizeLocales` | `boolean \| (locale) => string` | `true` | how locale identifiers are normalized |
@@ -268,15 +269,83 @@ its triggers and merges over it. To hand a server's state to the client, use
 [`hydrate()`](#hydrateenvelope), or let [`sveltekit-i18n/kit`](#sveltekit) do
 it.
 
-### `initLocale` and `fallbackLocale`
+### `defaultLocale`
+
+The locale used when the requested one is served by nothing, the same with
+[`sveltekit-i18n/kit`](#sveltekit) and with `new I18n(config)`. It never starts
+a load.
+
+```javascript
+const config = {
+  defaultLocale: 'en',
+  loaders: [/* ... */],
+};
+```
+
+With `sveltekit-i18n/kit` it is the locale a visitor gets when nothing they
+prefer is served (see [Which locale](#which-locale)). With `new I18n(config)`
+a request for a locale no loader and no `translations` serve activates it
+instead: `loadTranslations('de')` on a config serving only `en` and `cs`
+makes [`locale`](#locale) `'en'`. The constructor loads nothing for it, so the
+first load is yours to start, as the `load` of a SvelteKit app does anyway.
+
+As a map it selects per requested locale: a key names a locale to select for,
+`'*'` every locale no key names, and a value the locale to use, or a list of
+them, of which the first one served is taken —
+`{ sk: 'cs', '*': 'en' }` gives a visitor asking for Slovak Czech, anyone else
+English. A locale the config serves is never redirected.
+
+A config that states `defaultLocale` selects by it alone: `fallbackLocale`
+then only supplies missing translations, so a request for a locale nothing
+serves no longer activates it, and `sveltekit-i18n/kit` tries neither it nor
+`initLocale`. A config without `defaultLocale` selects as it did before the
+key existed.
+
+**📖 Full detail** (how a map's keys are matched, with `sveltekit-i18n/kit`
+and without it):
+[base — `defaultLocale`](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#defaultlocale).
+
+### `initLocale`
+
+**Deprecated:** state [`defaultLocale`](#defaultlocale) instead. Without
+`sveltekit-i18n/kit`, also start the first load yourself:
+`i18n.loadTranslations(locale)` is the load the constructor started.
 
 `initLocale` starts a load on construction and activates that locale once it
-resolves. With [`sveltekit-i18n/kit`](#sveltekit) it is a negotiation candidate
-instead: the locale a visitor gets when nothing they prefer is served, loaded
-only when negotiation picks it (see [Which locale](#which-locale)).
-`fallbackLocale` is read whenever a key is missing in the active locale — its
-translations are loaded alongside, which roughly doubles what a page fetches,
-so use it deliberately.
+resolves, beside a `defaultLocale` too. With
+[`sveltekit-i18n/kit`](#sveltekit) it is a negotiation candidate instead, in a
+config without `defaultLocale`: the locale a visitor gets when nothing they
+prefer is served, loaded only when negotiation picks it (see
+[Which locale](#which-locale)).
+
+### `fallbackLocale`
+
+Read whenever a key is missing in the active locale. Its translations are
+loaded alongside, which roughly doubles what a page fetches, so use it
+deliberately.
+
+A map names the fallbacks per locale, one locale or a list in the order a
+missing key is read in:
+
+```javascript
+const config = {
+  fallbackLocale: { sk: ['cs', 'en'], '*': 'en' },
+  loaders: [/* ... */],
+};
+```
+
+The active locale reads its own key, then the key of the nearest range above
+it (`sk-SK` reads `sk`), then `'*'`. The lists do not chain, a locale is no
+fallback of itself, and a key with an empty list (`sk: []`) leaves its locale
+without one. A load of a locale loads its own list with it, and no locale the
+list does not name.
+
+In a config without [`defaultLocale`](#defaultlocale), a request for a locale
+nothing serves activates `fallbackLocale` instead (a map: the first locale it
+lists under `'*'` that the config serves).
+
+**📖 Full detail:**
+[base — `fallbackLocale`](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#fallbacklocale).
 
 ### `fallbackValue`
 
@@ -335,8 +404,9 @@ keeps locales exactly as authored. A function normalizes them your way and
 runs on lookups too, so keep it cheap and pure.
 
 Whatever it is, it applies to every locale the instance handles: loader
-locales, `initLocale`, `fallbackLocale`, the keys of `translations` and every
-locale passed to `l()`, `setLocale()`, `loadTranslations()` or `invalidate()`.
+locales, `defaultLocale`, `initLocale`, `fallbackLocale`, the keys of
+`translations` and every locale passed to `l()`, `setLocale()`,
+`loadTranslations()` or `invalidate()`.
 [`sanitizeLocales()`](#utilities) is exported so application code can normalize
 a value the same way before comparing it against `locale`.
 
@@ -895,7 +965,7 @@ async function openEditor() {
 ```
 
 - It selects the loaders of that namespace **whatever their `routes` say**, for
-  the locale and the `fallbackLocale`.
+  the locale and its [`fallbackLocale`](#fallbacklocale).
 - It honours the load records: calling it on every interaction fetches once.
 - What it loads stays loaded across routes, and reaches `snapshot()`.
 - It is warm: the locale does not change and `loading` stays `false`, so track
@@ -910,10 +980,11 @@ async function openEditor() {
 
 Requests a locale. If a route is already set the load starts immediately;
 otherwise it fires when the route arrives. A locale nothing serves — no loader,
-no `translations` entry, no `fallbackLocale` match — resolves without changing
-anything. A loader's `redirect()` or `error()` below 500 rejects the call and
-undoes it: the requested locale and the route go back to what it replaced,
-unless a later call that has not failed came in the meantime.
+no `translations` entry, no [`defaultLocale`](#defaultlocale) match, or without
+one no `fallbackLocale` match — resolves without changing anything. A loader's
+`redirect()` or `error()` below 500 rejects the call and undoes it: the
+requested locale and the route go back to what it replaced, unless a later call
+that has not failed came in the meantime.
 
 #### `setRoute(route, options?)`
 
@@ -998,7 +1069,7 @@ serves.
 **Type:** `(options?: { records?: boolean }) => Record<string, any> | Snapshot.Envelope`
 
 Serializes what the instance holds for the **active locale** and the
-**`fallbackLocale`** — the server half of the
+**[`fallbackLocale`](#fallbacklocale)** — the server half of the
 [SSR hand-off](#server-side-rendering). Two forms:
 
 - **`snapshot({ records: true })`** returns an envelope for
@@ -1633,7 +1704,9 @@ const truncate: Modifier.T<{ maxLength?: number }> = ({ value, props }) => {
 
 The constructor reads the locales the config **names** — each loader's `locale`,
 `initLocale`, `fallbackLocale` and the keys of `translations` — and completes
-them on the instance:
+them on the instance. `defaultLocale` feeds none, neither the locales it
+selects nor the keys of its map: it selects only among the locales the loaders
+and `translations` serve. A `fallbackLocale` map feeds none either.
 
 ```typescript
 const i18n = new I18n({
@@ -1961,8 +2034,9 @@ export { load } from '#lib/i18n.js';
 
 With [`extensions`](#extensions), `data.i18n`, `use()` and `get()` hand out what
 they make of the instance. A [`schema`](#typing-keys-and-payloads-with-schema)
-in the config types all three. `initLocale` is not loaded on construction
-here: it is a negotiation candidate.
+in the config types all three. `defaultLocale` is a negotiation candidate,
+and so is the deprecated `initLocale`, which is not loaded on construction
+here.
 
 A re-export (`export { load } from '#lib/i18n.js'`) makes SvelteKit's static
 analysis of page options give up on that file and, in the root layout, on
@@ -1982,23 +2056,30 @@ matches, [`en-GB` falling back to `en`](#matchlocalerequested-available):
 2. `preferredLocale(event)`, the visitor's choice: a cookie, a route param, a
    profile in `locals`;
 3. the `Accept-Language` header; in an app without a server `load`, the
-   browser's `navigator.languages`;
-4. `initLocale`;
-5. `fallbackLocale`;
+   browser's `navigator.languages`. In this step and the one before, the keys
+   of a [`defaultLocale`](#defaultlocale) map are matched beside the locales
+   served, each standing for the locale listed for it, so the range the
+   visitor prefers most decides;
+4. `defaultLocale`, and nothing else of this step where the config states it:
+   the locale itself, or what a map lists under `'*'`, served as spelled;
+   otherwise `initLocale`;
+5. `fallbackLocale`, or what its map lists under `'*'`, in a config without
+   `defaultLocale`;
 6. the first locale the config serves: the loaders' locales in the order the
    config lists them, then the keys of `translations`.
 
 On a host [`domains`](#domains) lists, the pass negotiates against the
-locales of that host instead, takes the same first three candidates, and
-falls back to the host's first locale in place of 4–6.
+locales of that host instead, takes the same first three candidates, reading
+no `defaultLocale` map, and falls back to the host's first locale in place of
+4–6.
 
 The defaults (4–6) do not read the header, so a range the visitor refused
 (`q=0`) does not keep one of them out. A config that serves at least one locale
 therefore always settles on one; only a config that serves none renders the
-page with no active locale. Set `initLocale` to choose the locale a visitor
+page with no active locale. Set `defaultLocale` to choose the locale a visitor
 gets when nothing they prefer is served, rather than leaving it to the order of
 the loaders. A `*` range in the header is a preference of its own: it takes the
-first locale served before `initLocale` is tried.
+first locale served before `defaultLocale` is tried.
 
 `preferredLocale` runs on every navigation and every preload, and in an app
 without a server `load` in the universal one, whose event has no `cookies`
@@ -2196,13 +2277,13 @@ page render a second instance.
   locale in the URL, or add the server `load`.
 - **A prerendered page has no visitor.** It renders the locale of its
   [translated pathname](#translated-pathnames), or the one `preferredLocale`
-  finds in the URL, or else the default (`initLocale`, `fallbackLocale`, the
-  first locale served). A client navigation to one takes the locale its
-  pathname or `preferredLocale` gave at build time, and otherwise keeps the
-  tab's, so a cookie-first `preferredLocale` that falls back to the URL follows
-  the URL there. A query string (`?lang=`) does not reach a prerendered page
-  and the build's hostname is not the visitor's, so a locale read from either
-  is not supported on one.
+  finds in the URL, or else the default (`defaultLocale`, or without it
+  `initLocale` and `fallbackLocale`, then the first locale served). A client
+  navigation to one takes the locale its pathname or `preferredLocale` gave at
+  build time, and otherwise keeps the tab's, so a cookie-first
+  `preferredLocale` that falls back to the URL follows the URL there. A query
+  string (`?lang=`) does not reach a prerendered page and the build's hostname
+  is not the visitor's, so a locale read from either is not supported on one.
 - **A negotiated response varies by visitor**, and `/kit` sets no `Vary`
   header. Before caching such a response in a shared cache, add `Vary` for what
   it depends on (`Accept-Language`, `Cookie`), or cache only pages whose locale
@@ -2434,17 +2515,20 @@ there is nothing to await and nothing to mock:
 import { I18n } from 'sveltekit-i18n';
 
 const i18n = new I18n({
-  initLocale: 'en',
+  defaultLocale: 'en',
   translations: {
     en: { 'common.greeting': 'Hello, {{name}}!' },
   },
 });
 
+i18n.loadTranslations('en');
+
 i18n.t('common.greeting', { name: 'Alice' }); // → "Hello, Alice!"
 ```
 
 `config.translations` is applied during construction and no loader matches, so
-the locale is active before the constructor returns. Pass the instance to a
+`loadTranslations('en')` has nothing to fetch and the locale is active before
+it returns. Pass the instance to a
 component that takes it as a prop. One that reads it with `get()` from your
 `#lib/i18n.js` finds it where `use()` put it, which a test renders without —
 mock your module's `get` to return it:
@@ -2452,7 +2536,9 @@ mock your module's `get` to return it:
 ```javascript
 vi.mock('#lib/i18n.js', async () => {
   const { I18n } = await import('sveltekit-i18n');
-  const i18n = new I18n({ initLocale: 'en', translations: { en: { 'common.greeting': 'Hello, {{name}}!' } } });
+  const i18n = new I18n({ defaultLocale: 'en', translations: { en: { 'common.greeting': 'Hello, {{name}}!' } } });
+
+  i18n.loadTranslations('en');
 
   return { get: () => i18n };
 });
@@ -2517,10 +2603,31 @@ Also worth knowing:
 
 ## Upgrading from 3.5
 
-A 3.5 config loads in 3.6 as it is.
+A 3.5 config loads in 3.6 as it is. What to check:
+
+- **[`initLocale`](#initlocale) is deprecated: state
+  [`defaultLocale`](#defaultlocale) instead.** It is more than a rename. A
+  config that states `defaultLocale` selects by it alone, in place of
+  [`fallbackLocale`](#fallbacklocale): a [`setLocale()`](#setlocalelocale) of
+  a locale nothing serves activates a served `defaultLocale`, whatever
+  `fallbackLocale` says, and [`sveltekit-i18n/kit`](#sveltekit) follows a
+  `defaultLocale` nothing serves with the first locale served, where it
+  followed `initLocale` with `fallbackLocale`. With `new I18n(config)`, where
+  `initLocale` also starts a load in the constructor, add that load yourself:
+  `i18n.loadTranslations(locale)`, or the `loadTranslations(locale, route)`
+  your `load` calls. It is removed in the next major.
 
 3.6 brings in `@sveltekit-i18n/base` 3.5:
 
+- [`defaultLocale`](#defaultlocale), the locale used when the requested one is
+  served by nothing, the same with `sveltekit-i18n/kit` and without it. It
+  loads nothing. It takes a locale, or a map that selects per requested
+  locale (`{ sk: 'cs', '*': 'en' }`).
+- [`fallbackLocale`](#fallbacklocale) takes a map that names the fallbacks per
+  locale, one locale or an ordered list (`{ sk: ['cs', 'en'], '*': 'en' }`).
+  A load then loads the active locale with its own list alone.
+  `BaseConfig.FallbackLocale` is a locale or such a map now, so code that
+  reads a config's `fallbackLocale` as a string has to tell the two apart.
 - [`matchLoaders()`](#matchloadersconfig-locale-route) from
   `sveltekit-i18n/utils`: the loaders a load of a locale on a route runs and
   the params their routes yield, with the `Loader.Match` type it returns.

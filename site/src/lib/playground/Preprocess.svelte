@@ -19,7 +19,7 @@
 
     if (error) return { error };
 
-    const instance = new I18n({ initLocale: 'en', preprocess: mode });
+    const instance = new I18n({ defaultLocale: 'en', preprocess: mode });
 
     instance.addTranslations({ en: value ?? {} });
 

@@ -59,8 +59,12 @@
     const translations = { [locale]: { [KEY]: message } };
 
     const instance = flavour === 'curly'
-      ? new I18n({ initLocale: locale, translations, parserOptions: { onReport } })
-      : new Core({ initLocale: locale, translations, parser: flavours[flavour].parser({ onReport }) });
+      ? new I18n({ defaultLocale: locale, translations, parserOptions: { onReport } })
+      : new Core({ defaultLocale: locale, translations, parser: flavours[flavour].parser({ onReport }) });
+
+    // Seeded data has nothing to fetch, so the load activates the locale before
+    // it returns.
+    instance.loadTranslations(locale);
 
     return { text: instance.t(KEY, value), reports };
   });

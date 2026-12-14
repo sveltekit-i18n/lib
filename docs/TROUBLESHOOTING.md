@@ -549,7 +549,7 @@ What each order hands out is in [the pipe order](./README.md#pipe-order).
 
 #### 1. Nothing ever started a load
 
-An instance loads when you tell it to: `config.initLocale`, `loadTranslations()`, `setLocale()` or `setRoute()`. With [`sveltekit-i18n/kit`](./README.md#sveltekit), the root layout's `load` does it — check that both `+layout.server.js` and `+layout.js` export it, and that `+layout.svelte` calls `use(() => data)`.
+An instance loads when you tell it to: `loadTranslations()`, `setLocale()` or `setRoute()`, or the deprecated `config.initLocale`. With [`sveltekit-i18n/kit`](./README.md#sveltekit), the root layout's `load` does it — check that both `+layout.server.js` and `+layout.js` export it, and that `+layout.svelte` calls `use(() => data)`.
 
 **Problem:**
 
@@ -962,7 +962,7 @@ A loader backed by a remote `query` or an SWR layer should run on every trigger 
 
 #### 1. Nothing to load for that locale
 
-`setLocale()` for a locale with no loaders, no `translations` entry and no `fallbackLocale` match resolves without changing anything.
+`setLocale()` for a locale with no loaders, no `translations` entry and no `defaultLocale` match (without `defaultLocale`, no `fallbackLocale` match) resolves without changing anything.
 
 ```javascript
 const config = {
@@ -1117,7 +1117,7 @@ When SvelteKit renders the error page **without a server `load`** — on a stati
 
 **Solution:**
 
-[`sveltekit-i18n/kit`](./README.md#sveltekit) handles a `null` `data`: its universal `load` negotiates on its own — from `preferredLocale`, then `navigator.languages` in the browser, then `initLocale`, `fallbackLocale` and the first locale the config serves — and `+error.svelte` reads the instance with `get()` like any page.
+[`sveltekit-i18n/kit`](./README.md#sveltekit) handles a `null` `data`: its universal `load` negotiates on its own — from `preferredLocale`, then `navigator.languages` in the browser, then `defaultLocale` (without it, `initLocale` and `fallbackLocale`) and the first locale the config serves — and `+error.svelte` reads the instance with `get()` like any page.
 
 Wired by hand, read the server payload optionally and fall back for the locale, in the `+layout.js` of the [manual recipe](./README.md#3-build-the-instance-the-application-renders-with):
 
@@ -1200,7 +1200,7 @@ Common findings:
 import type { Config } from 'sveltekit-i18n';
 
 const config: Config = {
-  initLocale: 'en',
+  defaultLocale: 'en',
   parser: myParser,  // ❌ TS2353: 'parser' does not exist in type 'Config'
 };
 ```
@@ -1209,7 +1209,7 @@ const config: Config = {
 
 ```typescript
 const config: Config = {
-  initLocale: 'en',
+  defaultLocale: 'en',
   parserOptions: {
     modifierDefaults: { number: { maximumFractionDigits: 2 } },
     customModifiers: { upper: ({ value }) => value.toUpperCase() },
@@ -1301,7 +1301,7 @@ Without a cast, the instance is typed through the `SvelteKitI18n.Register` regis
 
 ```typescript
 // ❌ the annotation, not the literal, is what the constructor sees
-const config: Config = { initLocale: 'en', translations: { cs: {} } };
+const config: Config = { translations: { en: {}, cs: {} } };
 
 const i18n = new I18n(config);
 i18n.locale;  // string | undefined
@@ -1309,7 +1309,7 @@ i18n.locale;  // string | undefined
 
 ```typescript
 // ✅ a literal reaching the constructor keeps its locales
-const i18n = new I18n({ initLocale: 'en', translations: { cs: {} } });
+const i18n = new I18n({ translations: { en: {}, cs: {} } });
 
 i18n.locale;  // 'en' | 'cs' | (string & {}) | undefined
 ```
@@ -1383,24 +1383,26 @@ vi.mock('#lib/i18n.js', () => ({ t: readable((key) => key) }));
 import { I18n } from 'sveltekit-i18n';
 
 const i18n = new I18n({
-  initLocale: 'en',
+  defaultLocale: 'en',
   translations: {
     en: { 'common.greeting': 'Hello, {{name}}!' },
   },
 });
+i18n.loadTranslations('en');
 
 i18n.t('common.greeting', { name: 'Alice' }); // → "Hello, Alice!"
 ```
 
-`config.translations` is applied during construction and no loader matches, so the locale is active before the constructor returns — nothing to await. A component that takes the instance as a prop gets it directly. One that reads it with `get()` from your `#lib/i18n.js` finds it where `use()` put it, which a test renders without — mock your module's `get` to return the real instance:
+`config.translations` is applied during construction and no loader matches, so `loadTranslations('en')` has nothing to fetch and the locale is active before it returns — nothing to await. A component that takes the instance as a prop gets it directly. One that reads it with `get()` from your `#lib/i18n.js` finds it where `use()` put it, which a test renders without — mock your module's `get` to return the real instance:
 
 ```javascript
 vi.mock('#lib/i18n.js', async () => {
   const { I18n } = await import('sveltekit-i18n');
   const i18n = new I18n({
-    initLocale: 'en',
+    defaultLocale: 'en',
     translations: { en: { 'common.greeting': 'Hello, {{name}}!' } },
   });
+  i18n.loadTranslations('en');
 
   return { get: () => i18n };
 });
@@ -1748,7 +1750,7 @@ In production, `fallbackValue: ''` hides the misses instead.
 
 ### How do I detect the visitor's language?
 
-[`sveltekit-i18n/kit`](./README.md#sveltekit) negotiates it on every request: `preferredLocale(event)` first (a cookie, a route param, a profile in `locals`), then the `Accept-Language` header — `navigator.languages` in an app without a server `load` — then `initLocale` and `fallbackLocale`, each matched against the locales the config serves, and last the first of those locales:
+[`sveltekit-i18n/kit`](./README.md#sveltekit) negotiates it on every request: `preferredLocale(event)` first (a cookie, a route param, a profile in `locals`), then the `Accept-Language` header — `navigator.languages` in an app without a server `load` — then `defaultLocale` (without it, `initLocale` and `fallbackLocale`), each matched against the locales the config serves, and last the first of those locales:
 
 ```javascript
 export const { handle, load, use, get } = defineI18n(config, {
@@ -1829,7 +1831,7 @@ By default `sanitizeLocales` resolves locales through `Intl`, so `'en-us'` becom
 
 ### 4. Locale detection needs the SvelteKit wiring
 
-The instance itself never reads the URL, a cookie or a header. [`sveltekit-i18n/kit`](./README.md#sveltekit) does: it negotiates from `preferredLocale`, `Accept-Language`, `initLocale`, `fallbackLocale` and the first locale the config serves. An app that builds its instances by hand resolves the locale itself, with [`matchLocale()`](./README.md#matchlocalerequested-available).
+The instance itself never reads the URL, a cookie or a header. [`sveltekit-i18n/kit`](./README.md#sveltekit) does: it negotiates from `preferredLocale`, `Accept-Language`, `defaultLocale` (without it, `initLocale` and `fallbackLocale`) and the first locale the config serves. An app that builds its instances by hand resolves the locale itself, with [`matchLocale()`](./README.md#matchlocalerequested-available).
 
 ### 5. `i18n instanceof I18n` is `false`
 

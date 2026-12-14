@@ -68,30 +68,34 @@ export const SOURCE = {
     curly: `import { I18n } from 'sveltekit-i18n';
 
 const i18n = new I18n({
-  initLocale: locale,
+  defaultLocale: locale,
   translations: { [locale]: { ${KEY}: message } },
   parserOptions: { onReport: (report) => reports.push(report) },
 });
+
+i18n.loadTranslations(locale);
 
 i18n.t('${KEY}', payload);`,
     ...Object.fromEntries(FLAVOURS.filter((name) => name !== 'curly').map((name) => [name, `import { I18n } from '@sveltekit-i18n/base';
 import parser from '@sveltekit-i18n/parser-${name}';
 
 const i18n = new I18n({
-  initLocale: locale,
+  defaultLocale: locale,
   translations: { [locale]: { ${KEY}: message } },
   parser: parser({ onReport: (report) => reports.push(report) }),
 });
 
+i18n.loadTranslations(locale);
+
 i18n.t('${KEY}', payload);`])),
   },
-  preprocess: Object.fromEntries(PREPROCESS_MODES.map((mode) => [mode, `const i18n = new I18n({ initLocale: 'en', preprocess: '${mode}' });
+  preprocess: Object.fromEntries(PREPROCESS_MODES.map((mode) => [mode, `const i18n = new I18n({ defaultLocale: 'en', preprocess: '${mode}' });
 
 i18n.addTranslations({ en: input });
 
 i18n.translations.en;`])),
   loaders: `const i18n = new I18n({
-  initLocale: 'en',
+  defaultLocale: 'en',
   loaders: [
     // No routes: every route, so it loads once and never again.
     { locale: ['en', 'cs'], namespace: 'common', loader },
@@ -104,10 +108,12 @@ i18n.translations.en;`])),
 
 await i18n.loadTranslations(locale, route);`,
   fallback: `const i18n = new I18n({
-  initLocale: 'cs',
+  defaultLocale: 'cs',
   fallbackLocale: 'en',
   translations: { en: complete, cs: partial },
 });
+
+i18n.loadTranslations('cs');
 
 i18n.t('subtitle'); // the English text: 'cs' has no such key`,
 };

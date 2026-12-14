@@ -75,8 +75,8 @@ Perfect for: understanding internals, making architecture decisions
 - [Installation and packaging](./README.md#installation-and-packaging) – ESM-only,
   one install, bundler requirements
 - [Configuration](./README.md#configuration) – `loaders`, `translations`,
-  `basePath`, `initLocale`, `fallbackLocale`, `fallbackValue`, `preprocess`,
-  `sanitizeLocales`, `cache`, `log`, `schema`, `extensions`
+  `basePath`, `defaultLocale`, `initLocale`, `fallbackLocale`, `fallbackValue`,
+  `preprocess`, `sanitizeLocales`, `cache`, `log`, `schema`, `extensions`
 - [Parser options](./README.md#parser-options) – `modifierDefaults`,
   `customModifiers`, `onReport`, `recognizeWrappers`, `onSuspectValue`
 - [The instance](./README.md#the-instance) – reactive properties, reactive

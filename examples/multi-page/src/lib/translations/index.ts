@@ -24,7 +24,7 @@ export const NAMESPACES = [
 export const config = {
   // A negotiation candidate after the cookie and `Accept-Language`, so a
   // visitor who matches neither still gets a page in a language.
-  initLocale: 'en',
+  defaultLocale: 'en',
   translations: { en, cs, de, ar },
   loaders: NAMESPACES.map(({ namespace, routes }) => ({
     locale: LOCALES,

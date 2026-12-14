@@ -2,7 +2,7 @@
 
 Several routes, no locale in the URL. `sveltekit-i18n/kit` negotiates the
 locale per request: the `lang` cookie the language switcher writes, then
-`Accept-Language`, then `initLocale`.
+`Accept-Language`, then `defaultLocale`.
 
 Runs on `@sveltejs/adapter-node`, because that negotiation needs a server.
 

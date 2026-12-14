@@ -272,9 +272,10 @@ describe('parser wiring', () => {
   it('interpolates without the consumer supplying a parser', () => {
     // Arrange - inline translations need no loader, so nothing is awaited
     const i18n = new I18n({
-      initLocale: 'en',
+      defaultLocale: 'en',
       translations: { en: { greeting: 'Hello, {{name}}!' } },
     });
+    i18n.loadTranslations('en');
 
     // Act - execute the code
     const greeting = i18n.t('greeting', { name: 'Jarda' });

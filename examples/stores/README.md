@@ -7,7 +7,7 @@ sits in the config handed to `defineI18n()`, and `use()` and `get()` hand out
 
 One page, on `@sveltejs/adapter-node`, because the locale is negotiated per
 request: the `lang` cookie the language switcher writes, then
-`Accept-Language`, then `initLocale`.
+`Accept-Language`, then `defaultLocale`.
 
 [Run this example in StackBlitz](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/stores?startScript=dev&file=src/lib/translations/index.ts) — Node and the dev server boot inside
 the browser tab, with nothing installed locally.
@@ -51,7 +51,7 @@ stores.
 loaded. `fallbackLocale: 'en'` loads English next to the active locale, so the
 page can show the same message in both, and a key the active locale lacks falls
 back to it. That is a second load on every page in another locale, there only
-for `$l`: an app that does not read another locale gets by with `initLocale`.
+for `$l`: an app that does not read another locale gets by with `defaultLocale`.
 
 ## Typed keys
 
