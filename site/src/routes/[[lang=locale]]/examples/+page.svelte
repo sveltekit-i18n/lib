@@ -1,14 +1,12 @@
 <script>
   import { EXAMPLES, GROUPS, runHref, sourceHref } from '#lib/examples.js';
+  import Head from '#lib/Head.svelte';
   import { get } from '#lib/translations/index.js';
 
   const i18n = get();
 </script>
 
-<svelte:head>
-  <title>{i18n.t('examples.title')} · sveltekit-i18n</title>
-  <meta name="description" content={i18n.t('examples.lead')} />
-</svelte:head>
+<Head title="{i18n.t('examples.title')} · sveltekit-i18n" description={i18n.t('examples.lead')} />
 
 <section class="examples">
   <h1>{i18n.t('examples.title')}</h1>
