@@ -79,7 +79,7 @@ lib/
 
 ### Prerequisites
 
-- **Node.js 22+** (`.nvmrc` pins 22; CI runs the family's matrix, base's reusable `matrix.yml`: 22, 24 and 26 on Linux, 24 on macOS and 26 on Windows, plus the suite on Bun and on Deno and on TypeScript 6 and 7 (7, without a compiler API, compiles only the registry program, on Linux and on Windows))
+- **Node.js 22+** (`.nvmrc` pins 22; CI runs the family's matrix, base's reusable `matrix.yml`: 22, 24 and 26 on Linux, 24 on macOS and 26 on Windows, plus the suite on Bun and on Deno and on TypeScript 6 and 7 (7, without a compiler API, compiles only the registry program and the emitted declarations, on Linux and on Windows))
 - **pnpm 10** – the lockfile is `pnpm-lock.yaml`; npm and yarn are not supported here
 - Git
 
