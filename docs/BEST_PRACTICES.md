@@ -945,11 +945,12 @@ i18n.t('greeting', { name: 'Jarda' }, { truncate: { maxLength: 20 } });
 
 ### The exported types
 
-From the package root: `Config`, `Parser`, `Modifier`, `Report` and `Cst` (this
-package's parser surface), plus everything the core publishes — `Extension`,
-`Loader`, `Logger`, `Schema`, `Snapshot`, `Translations`, and the core's own
-`Config` and `Parser` namespaces under the names `BaseConfig` and `BaseParser`
-(the plain names are taken).
+From the package root: the `I18n` instance type (beside the class of that
+name), `Config`, `Parser`, `Modifier`, `Report` and `Cst` (this package's
+parser surface), plus everything the core publishes — `Extension`, `Loader`,
+`Logger`, `Schema`, `Snapshot`, `Translations`, and the core's own `Config`
+and `Parser` namespaces and instance type under the names `BaseConfig`,
+`BaseParser` and `BaseI18n` (the plain names are taken).
 
 From `sveltekit-i18n/kit`: `defineI18n`, `translatePathnames`, `localeDomains`
 and the `Kit` types.

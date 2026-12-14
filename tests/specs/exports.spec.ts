@@ -11,6 +11,7 @@ const require = createRequire(import.meta.url);
 const RENAMED: Record<string, string> = {
   Config: 'BaseConfig',
   Parser: 'BaseParser',
+  I18n: 'BaseI18n',
 };
 
 // The parser's exports this package deliberately does not carry: `default` is

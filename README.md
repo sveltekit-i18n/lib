@@ -395,6 +395,28 @@ and two for choosing and writing a locale: `matchLocale` (`Accept-Language`,
 `textDirection` (`'ltr'` or `'rtl'`). It also publishes `loggerFactory`, which
 builds the logger `config.log` describes, for a report channel of your own.
 
+## Upgrading from 3.5
+
+A 3.5 config loads in 3.6 as it is. What to check:
+
+- **`I18n` is a type as well as the class.** It is the instance type, as
+  `new I18n(config)` builds it before the config's extensions:
+  `const i18n: I18n = new I18n(config)` holds for a config whose extensions
+  keep the instance, and `(i18n: I18n) => i18n.loadConfig(config)` takes the
+  config this package accepts. Its parameters are those of `Config` (the
+  payload and the modifiers' props) and then the schema and the locales.
+  Like the core's bare type, the bare `I18n` reads no registered schema (its
+  schema is `never`, so any key passes); unlike it, it holds an instance of
+  the default payload only. Spell the parameters,
+  `I18n<Parser.PayloadDefault, Modifier.DefaultProps, TranslationSchema>`,
+  where you need them. The declarations TypeScript emits for an instance a
+  module exports beside an import of `sveltekit-i18n` now name that package
+  rather than the packages beneath it, which an app on pnpm can reach. A
+  module that imports `I18n` and declares a type of the same name, such as
+  `type I18n = InstanceType<typeof I18n>`, now fails with TS2440: rename that
+  type, or, where it reads no registered schema and no custom payload,
+  delete it. The core's own instance type is `BaseI18n`.
+
 ## Upgrading from 3.4
 
 A 3.4 config loads in 3.5 as it is. Until its options state `pathnames` or

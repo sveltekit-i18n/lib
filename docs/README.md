@@ -53,7 +53,8 @@ What follows from that:
   for the full detail.
 - **Every name the core publishes is reachable from here.** `Config` and
   `Parser` already name this package's own types, so the core's namespaces of
-  those names are re-exported as [`BaseConfig` and `BaseParser`](#exported-types).
+  those names are re-exported as [`BaseConfig` and `BaseParser`](#exported-types),
+  and the core's instance type as `BaseI18n`, since `I18n` types this package's.
 - **Three entry points, like the core's.** `sveltekit-i18n` carries the
   instance and the types, [`sveltekit-i18n/kit`](#sveltekit) the SvelteKit
   wiring, and [`sveltekit-i18n/utils`](#utilities) the helpers. Every instance
@@ -1121,20 +1122,22 @@ and the [format specification](https://curlymessage.dev).
 ## Exported types
 
 ```typescript
-import type { Config, Cst, Modifier, Parser, Report } from 'sveltekit-i18n';
-import type { BaseConfig, BaseParser, Extension, Loader, Logger, Schema, Snapshot, Translations } from 'sveltekit-i18n';
+import type { Config, Cst, I18n, Modifier, Parser, Report } from 'sveltekit-i18n';
+import type { BaseConfig, BaseI18n, BaseParser, Extension, Loader, Logger, Schema, Snapshot, Translations } from 'sveltekit-i18n';
 import type { Kit } from 'sveltekit-i18n/kit';
 import type { DotNotation } from 'sveltekit-i18n/utils';
 ```
 
 | Export | Origin | What it holds |
 | --- | --- | --- |
+| `I18n<Payload, Props, TranslationSchema, LocaleUnion>` | this package | the instance type, as `new I18n(config)` builds it before the config's extensions: `BaseI18n` with `loadConfig` taking this package's `Config`; bare, it reads no registered schema, as the core's bare type does, and holds an instance of the default payload only, where the core's bare type holds any; a declaration emitted for an instance names it through this package, which an app depending on it alone (pnpm) can reach |
 | `Config<Payload, Props>` | this package | the config above — the core's, minus `parser`, plus `parserOptions` |
 | `Parser` | parser-curly | `Parser.Options`, `Parser.OnReport`, `Parser.OnSuspectValue`, `Parser.Suspect`, `Parser.Params`, `Parser.Payload` |
 | `Modifier` | parser-curly | `Modifier.T`, `Modifier.Props`, `Modifier.Wrapper` |
 | `Report` | parser-curly | what [`onReport`](#parseroptionsonreport) receives |
 | `Cst` | parser-curly | the node types [`cst`](#cst) returns: `Cst.Message`, `Cst.Placeholder`, `Cst.Node`, … |
 | `BaseConfig` | core, renamed | the core's `Config` namespace: `Config.T`, `Config.LocaleInput`, `Config.LocalesFromConfig`, … |
+| `BaseI18n<ParserParams, ParserOutput, TranslationSchema, LocaleUnion>` | core, renamed | the core's instance type, whose `loadConfig` takes the core's config |
 | `BaseParser` | core, renamed | the core's `Parser` namespace — the parser **contract**: `Parser.T`, `Parser.Parse`, `Parser.ExtractParams`, `Parser.ParamSpec`, … |
 | `Extension` | core | `Extension.T`, `Extension.Operator`, `Extension.Generic`, `Extension.Piped` |
 | `Loader` | core | `Loader.LoaderModule`, `Loader.Route`, `Loader.Props`, `Loader.Params`, `Loader.Resolved`, `Loader.Preloaded` (what [`preload()`](#preloadlocale-route) resolves to), … |
@@ -1145,10 +1148,11 @@ import type { DotNotation } from 'sveltekit-i18n/utils';
 | `Kit` | core, from `sveltekit-i18n/kit` | `Kit.Options` (what `defineI18n` takes), `Kit.T` (what it returns), `Kit.Payload`, `Kit.Event`, `Kit.ParamValue` (a route param as SvelteKit 3 types it), `Kit.Pathnames` and `Kit.Domains` (what `translatePathnames()` and `localeDomains()` return), `Kit.LocaleOf` (the locale an instance takes), … |
 | `DotNotation` | core, from `sveltekit-i18n/utils` | the types [`toDotNotation`](#todotnotationinput-preservearrays) is described with |
 
-**Why `BaseConfig` and `BaseParser`.** This package publishes a `Config` of its
-own (the parser-less one) and re-exports parser-curly's `Parser`, so the core's
-namespaces of those two names cannot keep them. Everything else the core
-exports keeps its name. The rename is the only difference between the core's
+**Why `BaseConfig`, `BaseParser` and `BaseI18n`.** This package publishes a
+`Config` of its own (the parser-less one), re-exports parser-curly's `Parser`
+and types its own instance as `I18n`, so the core's types of those three names
+cannot keep them. Everything else the core
+exports keeps its name. The renames are the only difference between the core's
 entry and this one — a consumer never needs to install the core to reach a type.
 
 The parser factory is **not** re-exported: it is wired internally and there is
@@ -1670,9 +1674,9 @@ the additions an extension declares arrive at the call site without an
 annotation there. One caveat: an extension whose input is spelled as the bare
 instance type erases what the config narrowed — the
 [`schema`](#typing-keys-and-payloads-with-schema) and the locale union are gone
-from the result, and making the function generic does not help. (This package
-exports `I18n` as a value only; the bare instance type is spelled
-`InstanceType<typeof I18n>`.) Declare the dependency as an
+from the result, and making the function generic does not help. (The bare
+instance type is [`I18n`](#exported-types), which this package exports beside
+the class of that name.) Declare the dependency as an
 `Extension.Operator` instead:
 
 ```typescript

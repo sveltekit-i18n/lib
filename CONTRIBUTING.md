@@ -242,7 +242,7 @@ The suite proves **the wiring this package adds** – nothing more:
 - **The report channel** writes to the logger `config.log` configures by default, keeps that `log` through a reconfiguration that names none, and routes to `parserOptions.onReport` when the application passes one.
 - **The extension pipe** runs the consumer's extensions over a configured instance whose `loadConfig` already carries the parser.
 - **The `/kit` wiring** (`tests/specs/kit.spec.ts`) – every instance the core's `defineI18n` builds through this package carries the parser, and the server half runs in the server compile only.
-- **The re-export surface** (`tests/specs/exports.spec.ts`) – every name the core publishes must be reachable from here, with the core's `Config` and `Parser` namespaces carried as `BaseConfig` and `BaseParser`. A new export in the core fails this test until this package carries it; extend the rename map in that spec rather than letting the surface drift.
+- **The re-export surface** (`tests/specs/exports.spec.ts`) – every name the core publishes must be reachable from here, with the core's `Config` and `Parser` namespaces and its `I18n` type carried as `BaseConfig`, `BaseParser` and `BaseI18n`. A new export in the core fails this test until this package carries it; extend the rename map in that spec rather than letting the surface drift.
 - **The typing** (`tests/specs/types.spec.ts`) – the assertion *is* the compilation. Its closures are never invoked; a `@ts-expect-error` that stops being an error fails the run.
 
 It deliberately does **not**:
