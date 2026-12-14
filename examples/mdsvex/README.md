@@ -13,20 +13,13 @@ the browser tab, with nothing installed locally.
 
 | File | Why |
 |---|---|
-| [`vite.config.ts`](./vite.config.ts) | `.svx` has to be a page extension, and `smartypants` has to be off |
+| [`vite.config.ts`](./vite.config.ts) | the `mdsvex` plugin, which also makes `.svx` a page extension |
 | [`src/routes/[lang=locale]/guide/+page.svx`](./src/routes/%5Blang%3Dlocale%5D/guide/+page.svx) | `get()` and `t()` in Markdown |
 | [`src/lib/translations/index.ts`](./src/lib/translations/index.ts) | `guide` is route-scoped like any other namespace; `preferredLocale` reads the locale off the path |
 
-## Three things that are not obvious
+## Nothing else is special
 
-**`.svx` must be in `extensions`.** `preprocess` alone is not enough — the
-router only looks at files whose extension it knows.
-
-**Turn `smartypants` off.** It rewrites quotes in the Markdown body, and a
-`{i18n.t('key')}` inside a `#` heading *is* Markdown body. With smart quotes on,
-that expression reaches the compiler as `{i18n.t(‘key’)}` and fails to parse.
-
-**Nothing else is special.** `/cs/guide` matches a route-scoped loader the same
+`/cs/guide` matches a route-scoped loader the same
 way any path does — loaders see the whole pathname, locale segment included —
 and the `entries` under `[lang]` cover it, so after a build the guide exists in
 all three locales.
