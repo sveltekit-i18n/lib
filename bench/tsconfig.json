@@ -8,7 +8,10 @@
     // Node strips the types of every project, so only syntax it can strip
     // compiles, and a type is imported as one.
     "verbatimModuleSyntax": true,
-    "erasableSyntaxOnly": true
+    "erasableSyntaxOnly": true,
+    // It reaches src/ beside it: TypeScript 6 roots a program at its
+    // tsconfig's directory unless told otherwise.
+    "rootDir": ".."
   },
   "include": ["."],
   // The probe resolves the package to the tree it measures, and the bundles
