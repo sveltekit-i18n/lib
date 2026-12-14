@@ -79,7 +79,7 @@ lib/
 
 ### Prerequisites
 
-- **Node.js 22+** (`.nvmrc` pins 22; CI runs 22 and 24 on Linux and Windows and 24 on macOS, plus the suite on Bun and on Deno)
+- **Node.js 22+** (`.nvmrc` pins 22; CI runs 22, 24 and 26 on Linux and Windows and 24 on macOS, plus the suite on Bun and on Deno and on TypeScript 6 and 7 (7, without a compiler API, compiles only the registry program))
 - **pnpm 10** – the lockfile is `pnpm-lock.yaml`; npm and yarn are not supported here
 - Git
 
@@ -258,7 +258,7 @@ A fix for either of those belongs in that repository, together with its test.
 - Use **Vitest** with TypeScript – import `describe`, `it` and `expect` from `vitest`
 - Drive behaviour through the public API: `new I18n(config)`, reactive properties, awaited method returns
 - A real instance is cheap. Inline `config.translations` need no loader, so there is nothing to await and nothing to mock
-- Where a test does need a load, await the method that started it – never a wall-clock sleep. The CI matrix has six legs and timing-based tests flake on the slow ones
+- Where a test does need a load, await the method that started it – never a wall-clock sleep. The CI matrix has many legs and timing-based tests flake on the slow ones
 
 The test setup needs `@sveltejs/vite-plugin-svelte` **and** the core inlined (`test.server.deps.inline` in `vitest.config.ts`): the core ships its rune modules uncompiled for the consumer's bundler, and an externalized dependency never reaches the plugin. Every spec runs twice, as the `server` and the `client` project: the core compiled for the server, and compiled for the browser and resolved with the `browser` condition, where `svelte` is the runtime that runs effects.
 
