@@ -4,165 +4,31 @@ on:
   workflow_call:
   workflow_dispatch:
   pull_request:
-    types: [opened,reopened,synchronize]
+    types: [opened,reopened,synchronize,ready_for_review]
   push:
     branches:
       - master
 
 jobs:
+  # The legs are the family's matrix, described once in base's `matrix.yml`.
+  # Both TypeScript legs build on the lockfile's TypeScript, as tsup's
+  # declaration build sets `baseUrl`, which TypeScript 6 refuses. TypeScript 7
+  # ships no compiler API, which the export diff calls and the typecheck
+  # compiles, so its leg runs only the program `tsc` compiles: the registry,
+  # against the build.
   Tests:
-    runs-on: ${{ matrix.os }}
-    strategy:
-      # A cancelled leg, as a busy macOS runner pool leaves one, must not
-      # cancel the rest.
-      fail-fast: false
-      matrix:
-        # The maintained LTS lines; engines declares >=22.
-        node-version: [22, 24, 26]
-        os: [ubuntu-latest, windows-latest, macOS-latest]
-        # macOS guards the platform, so one Node line covers it: the
-        # organization runs few macOS jobs at once.
-        exclude:
-          - os: macOS-latest
-            node-version: 22
-          - os: macOS-latest
-            node-version: 26
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 10
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: 'pnpm'
-
-      - name: Install Dependencies
-        run: pnpm install
-
-      - run: pnpm run test
-        env:
-          tests: true
-
-  Lint:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 10
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: 'pnpm'
-
-      - name: Install Dependencies
-        run: pnpm install
-
+    uses: sveltekit-i18n/base/.github/workflows/matrix.yml@master
+    with:
+      package-manager: pnpm
+      build: pnpm run build
+      test: pnpm run test
       # `eslint` rather than the package's `lint`, which fixes in place: a job
       # that rewrites files and passes proves nothing.
-      - name: Lint
-        run: pnpm exec eslint .
-
-  # The TypeScript an app compiles the shipped declarations with: SvelteKit 3
-  # asks for ^6.0.0 || ^7.1.0, while the lockfile holds what the tools need.
-  # Both legs build on the lockfile's TypeScript, as tsup's declaration build
-  # sets `baseUrl`, which TypeScript 6 refuses. TypeScript 7 ships no compiler
-  # API, which the export diff calls and the typecheck compiles, so its leg
-  # runs only the program `tsc` compiles: the registry, against the build.
-  # `pnpm add` edits the manifest and the lockfile of this checkout alone.
-  TypeScript:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        typescript: [6, 7]
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 10
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: 'pnpm'
-
-      - name: Install Dependencies
-        run: pnpm install
-
-      - name: Build
-        run: pnpm run build
-
-      - name: Install TypeScript ${{ matrix.typescript }}
-        run: pnpm add -D -w typescript@^${{ matrix.typescript }}
-
-      - name: Test
-        if: matrix.typescript == 6
-        run: pnpm run typecheck && pnpm exec vitest run
-        env:
-          tests: true
-
-      - name: Compile the type program
-        if: matrix.typescript == 7
-        run: pnpm exec vitest run tests/specs/registry.spec.ts
-        env:
-          tests: true
-
-  # The package declares no runtime API of its own, so these legs exist to keep
-  # that true. Dependencies still install through pnpm: the alternative runtimes
-  # run the suite, they do not manage the tree.
-  Runtimes:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        include:
-          # `bun x` resolves the binary but runs it on Node; `--bun` is what
-          # puts the suite on Bun's own runtime.
-          - runtime: bun
-            test: bun --bun x vitest run
-          # Deno reaches an npm binary by path, not through `node_modules/.bin`.
-          - runtime: deno
-            test: deno run -A node_modules/vitest/vitest.mjs run
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: pnpm/action-setup@v6
-        with:
-          version: 10
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: 'pnpm'
-
-      # `latest`, not the floor `engines` declares: Vitest needs a newer Bun
-      # than the package itself does.
-      - uses: oven-sh/setup-bun@v2
-        if: matrix.runtime == 'bun'
-        with:
-          bun-version: latest
-
-      - uses: denoland/setup-deno@v2
-        if: matrix.runtime == 'deno'
-        with:
-          deno-version: v2.x
-
-      - name: Install Dependencies
-        run: pnpm install
-
-      - name: Build
-        run: pnpm run build
-
-      - run: ${{ matrix.test }}
-        env:
-          tests: true
+      lint: pnpm exec eslint .
+      typescript-6: pnpm run typecheck && pnpm exec vitest run
+      typescript-7: pnpm exec vitest run tests/specs/registry.spec.ts
+      # `bun x` resolves the binary but runs it on Node; `--bun` is what puts
+      # the suite on Bun's own runtime.
+      bun: bun --bun x vitest run
+      # Deno reaches an npm binary by path, not through `node_modules/.bin`.
+      deno: deno run -A node_modules/vitest/vitest.mjs run

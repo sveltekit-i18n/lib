@@ -45,7 +45,7 @@ The **Curly Message Format** – the `{{ … }}` syntax `parser-curly` resolves 
 lib/
 ├── .github/
 │   ├── ISSUE_TEMPLATE/   # bug report, feature request, documentation
-│   └── workflows/        # tests.yml (CI matrix), publish.yml (release), bench.yml + bench-label.yml (benchmark)
+│   └── workflows/        # tests.yml (CI, through base's shared matrix.yml), publish.yml (release), bench.yml + bench-label.yml (benchmark)
 ├── bench/                # the benchmark, `pnpm run bench`
 ├── docs/                 # user documentation
 │   ├── INDEX.md
@@ -79,7 +79,7 @@ lib/
 
 ### Prerequisites
 
-- **Node.js 22+** (`.nvmrc` pins 22; CI runs 22, 24 and 26 on Linux and Windows and 24 on macOS, plus the suite on Bun and on Deno and on TypeScript 6 and 7 (7, without a compiler API, compiles only the registry program))
+- **Node.js 22+** (`.nvmrc` pins 22; CI runs the family's matrix, base's reusable `matrix.yml`: 22, 24 and 26 on Linux, 24 on macOS and 26 on Windows, plus the suite on Bun and on Deno and on TypeScript 6 and 7 (7, without a compiler API, compiles only the registry program, on Linux and on Windows))
 - **pnpm 10** – the lockfile is `pnpm-lock.yaml`; npm and yarn are not supported here
 - Git
 
