@@ -472,7 +472,7 @@ One install is the whole install:
 npm install sveltekit-i18n
 ```
 
-Every name the core publishes is re-exported here, and with it the parser's build-time half — its types, `extractParamsFactory` and `cst` — so there is never a reason to add them. Base's `Config` and `Parser` namespaces arrive under the names [`BaseConfig` and `BaseParser`](./README.md#exported-types), because `Config` and `Parser` already name this package's own types.
+Every name the core publishes is re-exported here, and with it the parser's build-time half — its types, `extractParamsFactory` and `cst` — so there is never a reason to add them. Base's `Config` and `Parser` namespaces and its instance type arrive under the names [`BaseConfig`, `BaseParser` and `BaseI18n`](./README.md#exported-types), because `Config`, `Parser` and `I18n` already name this package's own types.
 
 ---
 

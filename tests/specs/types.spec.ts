@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import i18n from '../../src';
 import { defineI18n, localeDomains, translatePathnames } from '../../src/kit';
 
-import type { Config, Extension, Schema } from '../../src';
+import type { I18n as CoreI18n } from '@sveltekit-i18n/base';
+import type { BaseI18n, Config, Extension, I18n, Modifier, Parser, Schema } from '../../src';
 import type { Kit } from '../../src/kit';
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
@@ -131,6 +132,40 @@ describe('locale typing', () => {
 
       return instance.locale;
     });
+  });
+});
+
+describe('the instance type', () => {
+  it('is what the constructor builds', () => {
+    const build = () => new i18n({ translations: TRANSLATIONS });
+    const same: Equal<ReturnType<typeof build>, I18n<Parser.PayloadDefault, Modifier.DefaultProps, never, 'en' | 'cs'>> = true;
+
+    compiles(() => [build, same]);
+  });
+
+  it('holds an instance, the config\'s narrowing included, and stays a core instance', () => {
+    compiles(() => {
+      const instance: I18n = new i18n({ translations: TRANSLATIONS });
+      const narrowed: I18n<Parser.PayloadDefault, Modifier.DefaultProps, never, 'en' | 'cs'> = new i18n({ translations: TRANSLATIONS });
+      const core: BaseI18n = instance;
+
+      return [narrowed, core];
+    });
+  });
+
+  it('names the core\'s instance type `BaseI18n`', () => {
+    const same: [Equal<BaseI18n, CoreI18n>, Equal<BaseI18n<never, string, { a: never }, 'en'>, CoreI18n<never, string, { a: never }, 'en'>>] = [true, true];
+
+    compiles(() => same);
+  });
+
+  it('takes the parser-less config in `loadConfig`', () => {
+    const reconfigure = (instance: I18n) => [
+      instance.loadConfig({ initLocale: 'en', translations: TRANSLATIONS }),
+      instance.loadConfig({ translations: TRANSLATIONS, parserOptions: { onReport: null } }),
+    ];
+
+    compiles(() => reconfigure);
   });
 });
 

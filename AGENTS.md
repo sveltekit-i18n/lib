@@ -100,7 +100,15 @@ issue tracker, docs, and examples for the whole family
 - **The re-export surface is the point of this package** (#228). Every name
   base publishes is reachable from here — `Config` and `Parser` already name
   this package's own types, so base's namespaces of those names are re-exported
-  as `BaseConfig` and `BaseParser`. From the parser it carries the types and
+  as `BaseConfig` and `BaseParser`, and `I18n` types this package's instance
+  (base's, with the retyped `loadConfig`), so base's instance type is
+  `BaseI18n`. A declaration an app emits for an instance must name this
+  package, which the app can reach under pnpm, where base may not be:
+  `BaseI18n` is therefore a re-export, so a type an extension spells as
+  base's reads through this package, while `I18n` is declared here, as the
+  intersection, and `Piped` names it directly, since an alias of a module's
+  own that the package does not export makes TypeScript spell the type out
+  down to base's. From the parser it carries the types and
   the two values no render reaches: `extractParamsFactory`, which a schema
   generator needs beside the instance it types, and `cst`, which an editor
   describes a message with. The parser factory stays internal: this package

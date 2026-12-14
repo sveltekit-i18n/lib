@@ -3,19 +3,13 @@ import { loggerFactory } from '@sveltekit-i18n/base/utils';
 
 import type { Config as BaseConfig, Extension, I18n as Base, Logger, Schema } from '@sveltekit-i18n/base';
 import type { Parser, Report } from '@sveltekit-i18n/parser-curly';
+import type { I18n } from './index';
 import type { Config } from './types';
 
-/**
- * The base instance, with `loadConfig` also taking the parser-less config this
- * package accepts. An intersection, not an `Omit` rewrite: the instance type
- * carries private fields, so only an intersection stays assignable to it and
- * keeps `Extension.Operator` extensions resolving against it.
- */
-export type Instance<C, P, M> =
-  Base<Parser.Params<P, M>, string, Schema.FromConfig<C>, BaseConfig.LocalesFromConfig<C>>
-  & { loadConfig: (config: Config<P, M>) => Promise<void> };
-
-export type Piped<C, P, M> = Extension.Piped<Instance<C, P, M>, Extension.FromConfig<C>>;
+// `I18n` is named here rather than through an alias of this module's own, so a
+// declaration emitted for an instance names the exported type.
+export type Piped<C, P, M> =
+  Extension.Piped<I18n<P, M, Schema.FromConfig<C>, BaseConfig.LocalesFromConfig<C>>, Extension.FromConfig<C>>;
 
 // The key is quoted as JSON, U+2028 and U+2029 escaped as well, so no line
 // terminator in it can forge a line; `message` and `text` come escaped from the
