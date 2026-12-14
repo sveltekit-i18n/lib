@@ -9,7 +9,7 @@ Svelte creates every element, from an allowlist — there is no `{@html}`.
 
 One page, on `@sveltejs/adapter-node`, because the locale is negotiated per
 request: the `lang` cookie the language switcher writes, then
-`Accept-Language`, then `initLocale`.
+`Accept-Language`, then `defaultLocale`.
 
 [Run this example in StackBlitz](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/html?startScript=dev&file=src/lib/translations/index.ts) — Node and the dev server boot inside
 the browser tab, with nothing installed locally.

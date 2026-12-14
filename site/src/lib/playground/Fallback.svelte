@@ -13,10 +13,14 @@
 
   const rows = $derived.by(() => {
     const instance = new I18n({
-      initLocale: 'cs',
+      defaultLocale: 'cs',
       fallbackLocale: fallback ? 'en' : undefined,
       translations: FALLBACK,
     });
+
+    // Seeded data has nothing to fetch, so the load activates the locale before
+    // it returns.
+    instance.loadTranslations('cs');
 
     return FALLBACK_KEYS.map((key) => ({
       key,

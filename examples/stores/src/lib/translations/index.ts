@@ -13,7 +13,7 @@ export const LOCALES = ['en', 'cs', 'de'] as const;
 export const config = {
   // A negotiation candidate after the cookie and `Accept-Language`, so a
   // visitor who matches neither still gets a page in a language.
-  initLocale: 'en',
+  defaultLocale: 'en',
   // Loaded next to the active locale, so a missing key falls back to it and
   // `$l('en', …)` has English to read.
   fallbackLocale: 'en',

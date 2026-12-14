@@ -17,7 +17,7 @@ export const NAMESPACES = [
 // `as const` keeps the locales literal, so `setLocale()` and `locale` complete
 // them; `satisfies Config` alone would widen them to `string`.
 export const config = {
-  initLocale: DEFAULT_LOCALE,
+  defaultLocale: DEFAULT_LOCALE,
   translations: { en, cs, de },
   loaders: NAMESPACES.map(({ namespace, routes }) => ({
     locale: LOCALES,
@@ -35,7 +35,7 @@ export const config = {
  * page rather than whatever `Accept-Language` asks for: the same address should
  * not render differently per visitor. A value outside the configured set
  * matches nothing, so `Accept-Language` decides instead, and the default
- * locale (`initLocale`) when that matches nothing either.
+ * locale (`defaultLocale`) when that matches nothing either.
  */
 export const { handle, load, use, get } = defineI18n(config, {
   preferredLocale: (event) => event.url.searchParams.get('lang') ?? DEFAULT_LOCALE,
