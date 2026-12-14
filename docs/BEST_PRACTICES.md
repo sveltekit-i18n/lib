@@ -948,15 +948,16 @@ i18n.t('greeting', { name: 'Jarda' }, { truncate: { maxLength: 20 } });
 From the package root: the `I18n` instance type (beside the class of that
 name), `Config`, `Parser`, `Modifier`, `Report` and `Cst` (this package's
 parser surface), plus everything the core publishes — `Extension`, `Loader`,
-`Logger`, `Schema`, `Snapshot`, `Translations`, and the core's own `Config`
-and `Parser` namespaces and instance type under the names `BaseConfig`,
-`BaseParser` and `BaseI18n` (the plain names are taken).
+`Logger`, `Matcher`, `Schema`, `Snapshot`, `Translations`, and the core's own
+`Config` and `Parser` namespaces and instance type under the names
+`BaseConfig`, `BaseParser` and `BaseI18n` (the plain names are taken).
 
 From `sveltekit-i18n/kit`: `defineI18n`, `translatePathnames`, `localeDomains`
 and the `Kit` types.
 
-From `sveltekit-i18n/utils`: `loggerFactory`, `matchLocale`, `resolveLoaders`,
-`sanitizeLocales`, `textDirection`, `toDotNotation` and the `DotNotation` type.
+From `sveltekit-i18n/utils`: `loggerFactory`, `matchLoaders`, `matchLocale`,
+`resolveLoaders`, `sanitizeLocales`, `textDirection`, `toDotNotation` and the
+`DotNotation` type.
 
 The instance is typed by the config it was constructed from, or, when that
 config states no schema, by the schema registered in `SvelteKitI18n.Register`,
