@@ -1,4 +1,5 @@
 <script>
+  import Head from '#lib/Head.svelte';
   import Fallback from '#lib/playground/Fallback.svelte';
   import Loaders from '#lib/playground/Loaders.svelte';
   import Parser from '#lib/playground/Parser.svelte';
@@ -10,10 +11,7 @@
   let { data } = $props();
 </script>
 
-<svelte:head>
-  <title>{i18n.t('playground.title')} – sveltekit-i18n</title>
-  <meta name="description" content={i18n.t('playground.lead')} />
-</svelte:head>
+<Head title="{i18n.t('playground.title')} – sveltekit-i18n" description={i18n.t('playground.lead')} />
 
 <div class="playground">
   <h1>{i18n.t('playground.title')}</h1>

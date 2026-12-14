@@ -1,5 +1,6 @@
 <script>
   import { REPO } from '#lib/docs.js';
+  import Head from '#lib/Head.svelte';
   import { get } from '#lib/translations/index.js';
 
   const i18n = get();
@@ -7,9 +8,7 @@
   let { html, title, headings, file } = $props();
 </script>
 
-<svelte:head>
-  <title>{title} · sveltekit-i18n</title>
-</svelte:head>
+<Head title="{title} · sveltekit-i18n" />
 
 <div class="doc">
   <article class="prose">

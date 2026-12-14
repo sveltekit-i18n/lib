@@ -3,6 +3,7 @@
 
   import { FEATURES } from '#lib/landing.js';
   import { REPO } from '#lib/docs.js';
+  import Head from '#lib/Head.svelte';
   import { localeOf, prefixOf } from '#lib/locale.js';
   import { get } from '#lib/translations/index.js';
 
@@ -13,10 +14,7 @@
   const prefix = $derived(prefixOf(localeOf(page.url.pathname)));
 </script>
 
-<svelte:head>
-  <title>sveltekit-i18n</title>
-  <meta name="description" content={i18n.t('site.tagline')} />
-</svelte:head>
+<Head title="sveltekit-i18n" />
 
 <section class="hero">
   <h1>sveltekit-i18n</h1>

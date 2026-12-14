@@ -3,7 +3,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
-  import { LOCALES, NPM, REPO, SPONSOR } from '#lib/docs.js';
+  import { LOCALES, NPM, REPO, SITE, SPONSOR } from '#lib/docs.js';
   import { ICONS } from '#lib/icons.js';
   import { localeOf, prefixOf, routeOf } from '#lib/locale.js';
   import { use } from '#lib/translations/index.js';
@@ -21,6 +21,17 @@
 
   const href = (target) => `${prefixOf(target)}${bare === '/' ? '' : bare}` || '/';
 </script>
+
+<svelte:head>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="sveltekit-i18n" />
+  <meta property="og:url" content="{SITE}{page.url.pathname}" />
+  <meta property="og:image" content="{SITE}/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="sveltekit-i18n: {i18n.t('site.tagline')}" />
+  <meta name="twitter:card" content="summary_large_image" />
+</svelte:head>
 
 <a class="skip" href="#main">Skip to content</a>
 

@@ -19,6 +19,9 @@ export const ROUTE_OF_FILE = {
   ...Object.fromEntries(Object.entries(PAGES).map(([slug, file]) => [file, `/docs/${slug}`])),
 };
 
+/** Where the site is served: a link preview takes absolute URLs only. */
+export const SITE = 'https://sveltekit-i18n.github.io';
+
 export const REPO = 'https://github.com/sveltekit-i18n/lib';
 
 export const NPM = 'https://www.npmjs.com/package/sveltekit-i18n';
