@@ -23,7 +23,8 @@
     "./*.js",
     "./*.ts"
   ],
-  // Programs of their own, which `tests/specs/registry.spec.ts` compiles: a
-  // registration there would type every instance of this one.
+  // Programs of their own, which `tests/specs/registry.spec.ts` and
+  // `tests/specs/declarations.spec.ts` compile: a registration there would
+  // type every instance of this one.
   "exclude": ["./tests/types"]
 }
