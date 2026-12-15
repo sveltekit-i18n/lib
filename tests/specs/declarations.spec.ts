@@ -11,7 +11,7 @@ import { compile, ROOT } from '../utils/tsc';
  * does: from a directory of its own, whose `node_modules` holds this package
  * alone, linked. `tsc` follows the link to this repository, whose own
  * dependencies pnpm installed, so the core and the parser resolve where an
- * app can name neither, and the parser's dependency is not hoisted at all.
+ * app can name neither, and the parser's dependency is not publicly hoisted.
  */
 const emit = async (fixture: string) => {
   const app = await mkdtemp(join(tmpdir(), 'declarations-'));
