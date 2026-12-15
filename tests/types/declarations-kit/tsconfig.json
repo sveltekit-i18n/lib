@@ -1,0 +1,18 @@
+{
+  // An app that wires SvelteKit through `sveltekit-i18n/kit` alone and exports
+  // the wiring, as a library or a shared module does: nothing else of this
+  // package is imported, and the declarations emitted for the wiring still
+  // have to name this package alone.
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": []
+  },
+  "include": ["index.ts"]
+}

@@ -83,6 +83,11 @@ issue tracker, docs, and examples for the whole family
   the parser. The core resolves its server half by the `browser` condition
   from its own `imports` map; this package adds no map of its own, and tsup
   keeps base external so the consumer's bundler does that resolution.
+- **Every declaration file imports the root entry** (tsup's `dts.banner`).
+  The shared declarations live in a chunk that `exports` does not list, and
+  TypeScript names a type through `sveltekit-i18n` only while the root entry
+  is in the program, so a program that imports `/kit` alone would otherwise
+  emit declarations an app on pnpm cannot resolve.
 - **`loadConfig` is retyped by intersection, never by an `Omit` rewrite.** The
   emitted instance type carries `#private`, so an `Omit`-based rewrite stops
   being assignable to the core instance and every `Extension.Operator`
@@ -140,13 +145,14 @@ issue tracker, docs, and examples for the whole family
   `sveltekit-i18n` to the build by the package's own name;
   `tests/specs/registry.spec.ts` compiles it with `tsc` at
   `skipLibCheck: false`.
-- `tests/types/declarations/` is an app exporting an instance, a program of
-  its own excluded the same way: `tests/specs/declarations.spec.ts` emits its
-  declarations and checks they name `sveltekit-i18n` alone, as an app under
-  pnpm reaches nothing else. This repository installs with pnpm too, so a
-  declaration naming the parser's own dependency fails the emit here as it
-  does in the app; the core and the parser are this package's dependencies,
-  reachable here, so a declaration naming them fails the check instead.
+- `tests/types/declarations/` is an app exporting an instance, and
+  `tests/types/declarations-kit/` one exporting the `/kit` wiring and
+  importing nothing else, programs of their own excluded the same way:
+  `tests/specs/declarations.spec.ts` copies each into a directory of its own
+  whose `node_modules` links this package alone, compiles it with
+  `preserveSymlinks`, as pnpm lays an app out, and checks that the emitted
+  declarations name `sveltekit-i18n` alone; a declaration naming the core,
+  the parser or the shared chunk fails the emit there.
 - Vitest needs `@sveltejs/vite-plugin-svelte` **and** base inlined
   (`test.server.deps.inline`): base ships its rune modules uncompiled for the
   consumer's bundler, and an externalized dependency never reaches the plugin.
