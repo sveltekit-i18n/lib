@@ -108,6 +108,7 @@ Everything lives on one reactive object:
 | --- | --- |
 | `t(key, payload?, props?)` | translates for the active locale |
 | `l(locale, key, payload?, props?)` | translates for a locale the call names |
+| `fallbackLocales(locale?)` | the locales a key the locale lacks is read from, in order |
 | `locale` | the active locale; assigning it is a fire-and-forget `setLocale()` |
 | `locales` | the locales the config knows |
 | `loading` | `true` while any activating load is in flight |
@@ -836,7 +837,9 @@ cases — the same property that makes per-request instances right on the server
   [`@sveltekit-i18n/extension-html`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html)
   and [`@sveltekit-i18n/extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)
   render the markup or the Markdown a message carries as elements, without
-  `{@html}` (see [Extensions](./README.md#extensions)).
+  `{@html}`, as `extension-slate`, `extension-portable-text`,
+  `extension-prosemirror` and `extension-contentful` render the rich-text
+  documents a CMS delivers (see [Extensions](./README.md#extensions)).
 - **A different message format** – this package fills the parser slot itself, so
   another format means building on
   [`@sveltekit-i18n/base`](https://github.com/sveltekit-i18n/base) directly.

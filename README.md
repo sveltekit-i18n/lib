@@ -214,6 +214,7 @@ Everything lives on one reactive instance:
 | --- | --- |
 | `t(key, ...params)` | translates for the active locale |
 | `l(locale, key, ...params)` | translates for a locale the call names |
+| `fallbackLocales(locale?)` | the locales a key the locale lacks is read from, in order |
 | `locale` | the active locale; assigning it is a fire-and-forget `setLocale()` |
 | `locales` | the locales the config knows |
 | `loading` | `true` while any activating load is in flight |
@@ -411,31 +412,6 @@ A 3.5 config loads in 3.6 as it is. What to check:
   constructor, add that load yourself: `i18n.loadTranslations(locale)`, or
   the `loadTranslations(locale, route)` your `load` calls. It is removed in
   the next major.
-
-New:
-
-- **`defaultLocale`**, the locale used when the requested one is served by
-  nothing, the same with `sveltekit-i18n/kit` and without it. It loads
-  nothing. It takes a locale, or a map that selects per requested locale
-  (`{ sk: 'cs', '*': 'en' }`).
-- **`fallbackLocale` takes a map** that names the fallbacks per locale, one
-  locale or an ordered list (`{ sk: ['cs', 'en'], '*': 'en' }`). A load then
-  loads the active locale with its own list alone. `BaseConfig.FallbackLocale`
-  is a locale or such a map now, so code that reads a config's
-  `fallbackLocale` as a string has to tell the two apart.
-- **[`matchLoaders()`](#utilities)** from `sveltekit-i18n/utils`: the loaders
-  a load of a locale on a route runs and the params their routes yield, with
-  the `Loader.Match` type it returns.
-- **`Matcher`**, the type of a value that decides by a string, a `RegExp` or
-  a predicate, which `Loader.Route` is built from.
-
-The core's notes:
-[base — Upgrading from 3.4](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-34).
-
-## Upgrading from 3.5
-
-A 3.5 config loads in 3.6 as it is. What to check:
-
 - **`I18n` is a type as well as the class.** It is the instance type, as
   `new I18n(config)` builds it before the config's extensions:
   `const i18n: I18n = new I18n(config)` holds for a config whose extensions
@@ -454,13 +430,95 @@ A 3.5 config loads in 3.6 as it is. What to check:
   by its payload ahead of another extension, such as
   `[markdown({ onReport: null }), stores]`: those name the format's types
   through `FormatParser`, which this package now re-exports from
-  parser-curly 3.3.3. extension-html 3.0.3 still fails the same shape on
-  its own `Layer` type
+  parser-curly 3.3.3. extension-html 3.0.3 fails the same shape on its own
+  `Layer` type; 3.1.0 exports it, so update extension-html to 3.1.0
   ([#413](https://github.com/sveltekit-i18n/lib/issues/413)). A
   module that imports `I18n` and declares a type of the same name, such as
   `type I18n = InstanceType<typeof I18n>`, now fails with TS2440: rename that
   type, or, where it reads no registered schema and no custom payload,
   delete it. The core's own instance type is `BaseI18n`.
+- **A default respects a refusal.** Under `sveltekit-i18n/kit`,
+  `defaultLocale`, `initLocale`, `fallbackLocale` and the first locale served,
+  and on a host `domains` lists the host's first locale, are passed over for a
+  visitor who refused them (`Accept-Language: en;q=0`, or the same in what
+  `preferredLocale` returns) while the visitor did not refuse every locale the
+  pass negotiates against: 3.5 answered with the default whatever the visitor
+  refused. A refusal in one of the two also keeps the other's `*` and its
+  `defaultLocale` keys from the locale. See
+  [Which locale](./docs/README.md#which-locale).
+- **`Loader.Route` takes a function.** A loader route may now be a predicate,
+  so code that reads the routes of a loader off its types and calls `test` on
+  every route that is neither a string nor a `RegExp` no longer compiles: it
+  has to handle a function first.
+- **The `debug` lines of a missing key read differently.** With a
+  `fallbackLocale` that is a locale they no longer name it (`Trying its
+  fallback.`); with a map they name the locales it lists. A custom logger that
+  matches on the text has to follow.
+- **A `fallbackLocale` map needs `@sveltekit-i18n/typegen` 3.2.** 3.1 reads
+  the map as a locale and generates no keys.
+- **`@sveltekit-i18n/typegen` 3.1 reads no `defaultLocale`.** An app that
+  moves its `initLocale` there and stays on typegen 3.1 derives the schema
+  from its `fallbackLocale`, else from the first locale the config names,
+  which may be another one: set `referenceLocale`, or update typegen to 3.2.
+
+New:
+
+- **`defaultLocale`**, the locale used when the requested one is served by
+  nothing, the same with `sveltekit-i18n/kit` and without it. It loads
+  nothing. It takes a locale, or a map that selects per requested locale
+  (`{ sk: 'cs', '*': 'en' }`).
+- **`fallbackLocale` takes a map** that names the fallbacks per locale, one
+  locale or an ordered list (`{ sk: ['cs', 'en'], '*': 'en' }`). A load then
+  loads the active locale with its own list alone. `BaseConfig.FallbackLocale`
+  is a locale or such a map now, so code that reads a config's
+  `fallbackLocale` as a string has to tell the two apart.
+- **[`matchLoaders()`](#utilities)** from `sveltekit-i18n/utils`: the loaders
+  a load of a locale on a route runs and the params their routes yield, with
+  the `Loader.Match` type it returns.
+- **`Matcher`**, the type of a value that decides by a string, a `RegExp` or
+  a predicate, which `Loader.Route` is built from.
+- **A predicate in a loader's `routes`**, given the route path:
+  `routes: [(route) => route.startsWith('/docs')]`.
+- **`fallbackLocales(locale?)`** on the instance: the
+  locales a key missing from a locale is read in, for code that reads the
+  tables itself.
+- **`Extension.Documents`, `Extension.DocumentsFactory` and
+  `Extension.DocumentsContext`**, the types of the
+  [detector](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#document-detection) a rich-text extension ships for a
+  schema generator.
+
+Deprecated:
+
+- **`Loader.RouteMatcher`**, the object with a `test` method in `routes`:
+  pass a predicate instead. It is removed in the next major.
+
+Released beside it:
+
+- [`@sveltekit-i18n/extension-slate`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate) 3.0 is new: a
+  `T` component that renders the Slate rich-text documents a catalogue holds,
+  Strapi's Blocks field included, with the detector that tells typegen which
+  keys hold one.
+- [`@sveltekit-i18n/extension-portable-text`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text),
+  [`@sveltekit-i18n/extension-prosemirror`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror) and
+  [`@sveltekit-i18n/extension-contentful`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful) 3.0 are
+  new: the same for Portable Text (Sanity), ProseMirror and Tiptap JSON
+  (Storyblok), and Contentful's rich text.
+- [`@sveltekit-i18n/extension-html`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html) and
+  [`@sveltekit-i18n/extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown) 3.1 share
+  one `T`: an instance takes both, and the rich-text extensions beside them,
+  and `match` says which messages a format renders.
+- [`@sveltekit-i18n/extension-stores`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-stores) 3.3 passes
+  `fallbackLocales` through.
+- [`@sveltekit-i18n/typegen`](https://github.com/sveltekit-i18n/typegen) 3.2
+  reads a `fallbackLocale` map and `defaultLocale`, and registers the keys a
+  detector says hold a document as `SvelteKitI18n.Register['documents']`.
+
+The new extensions and `extension-html` and `extension-markdown` 3.1 need
+base 3.5, which this release carries: on `sveltekit-i18n` 3.5, npm refuses
+to install them beside its pinned core.
+
+The core's notes:
+[base — Upgrading from 3.4](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-34).
 
 ## Upgrading from 3.4
 
@@ -791,14 +849,24 @@ The official extensions, each installed on its own:
 - [`@sveltekit-i18n/extension-typed-access`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-typed-access) – keys as members of `t`, `t.home.title()` beside `t('home.title')`, typed from the schema
 - [`@sveltekit-i18n/extension-html`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html) – a `T` component that renders the markup a message carries as elements and Svelte components, without `{@html}`
 - [`@sveltekit-i18n/extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown) – the same `T` for the Markdown a message carries: `**strong**`, `[links](/docs)`, `` `code` ``
+- [`@sveltekit-i18n/extension-slate`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate) – a `T` for the Slate rich-text documents a catalogue holds, such as the Blocks fields Strapi delivers
+- [`@sveltekit-i18n/extension-portable-text`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text) – a `T` for Portable Text, the rich text Sanity delivers
+- [`@sveltekit-i18n/extension-prosemirror`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror) – a `T` for ProseMirror documents: the JSON Tiptap returns and the rich text Storyblok delivers
+- [`@sveltekit-i18n/extension-contentful`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful) – a `T` for Contentful's Rich Text documents
 
 The order matters. `extension-stores` returns no instance, so it goes after
 the others: `[typedAccess, stores]` hands out `$t.home.title()`, and
 `[html({ onReport: console.warn }), stores]` puts `T` at `instance.T`.
 `extension-html` goes after `extension-typed-access`, and adds `T` beside the
-member keys. `extension-markdown` takes the place of `extension-html`: each
-renders a whole message, so an instance takes one of them, and the second
-throws at construction (`extension-html` checks from 3.0.3).
+member keys. The formats compose into one `T`, which asks the format applied
+last first whether it takes a message, and renders every message no other one
+takes with the format applied first: `[typedAccess, html(…), markdown({ …,
+match: [/^docs\./] }), stores]` renders the `docs.` keys as Markdown and the
+rest as markup. The rich-text formats go anywhere among them, and without
+`match` each takes the keys whose value is a document of its own shape. A
+format without `match` takes every message, so it goes first. `extension-html`
+and `extension-markdown` compose from 3.1; an earlier one throws at
+construction beside another format.
 
 ## TypeScript Support
 
@@ -949,6 +1017,7 @@ See [Releases](https://github.com/sveltekit-i18n/lib/releases) for version histo
 - [@sveltekit-i18n/extension-typed-access](https://github.com/sveltekit-i18n/extensions/tree/master/extension-typed-access) – keys as members of `t`, typed from the schema
 - [@sveltekit-i18n/extension-html](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html) – renders the markup a translation carries as elements and Svelte components
 - [@sveltekit-i18n/extension-markdown](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown) – renders the Markdown a translation carries as elements and Svelte components
+- [@sveltekit-i18n/extension-slate](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate), [extension-portable-text](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text), [extension-prosemirror](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror) and [extension-contentful](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful) – render the rich-text documents a CMS delivers as elements and Svelte components
 - [@sveltekit-i18n/typegen](https://github.com/sveltekit-i18n/typegen) – generates the `schema` type from your translations
 - [@sveltekit-i18n/sv](https://github.com/sveltekit-i18n/sv) – the Svelte CLI add-on that sets sveltekit-i18n up in a SvelteKit project
 

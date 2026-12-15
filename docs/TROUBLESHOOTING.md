@@ -509,12 +509,14 @@ Node `>=22` and Svelte `>=5` are required; the Svelte peer dependency is not opt
 - ``TypeError: [i18n]: `typedAccess` takes an instance: put it before any extension whose output is no instance, such as `stores`.``
 - ``TypeError: html() needs the instance itself: put it before any extension whose output is no instance, such as `stores`.``
 - ``TypeError: html is a factory of the options: put `html({ onReport })` in `extensions`.``
-- the same two from `markdown()`, with `markdown` in `html`'s place
-- ``TypeError: markdown() adds `T` to an instance that has one from another extension: extension-html and extension-markdown each render a whole message, so use one.`` (or `html()` adding to `markdown`'s, from `extension-html` 3.0.3)
+- the same two from `markdown()`, `slate()`, `portableText()`, `prosemirror()` and `contentful()`, with its name in `html`'s place
+- ``TypeError: markdown() without `match` takes every message, so the formats before it would render none: put it first in the pipe, or give it a `match`.`` (or `html()`)
+- ``TypeError: markdown() adds `T` to an instance whose `T` it cannot render with: another extension added it, or a version of extension-html or extension-markdown that does not compose. Update both packages to versions that compose.`` (or `html()`)
+- ``TypeError: markdown() adds `T` to an instance that has one from another extension: extension-html and extension-markdown each render a whole message, so use one.``, from a version before 3.1
 
 **Cause:**
 
-The pipe runs left to right, and each extension receives what the one before it returned. `extension-stores` returns stores, not an instance, so an extension after it has nothing to wrap. `extension-html` and `extension-markdown` are factories of their options: `extensions: [html]` hands one the instance where it expects them. Each of the two adds `T`, so an instance takes one of them: the second refuses the first's `T` rather than replace it.
+The pipe runs left to right, and each extension receives what the one before it returned. `extension-stores` returns stores, not an instance, so an extension after it has nothing to wrap. `extension-html` and `extension-markdown` are factories of their options: `extensions: [html]` hands one the instance where it expects them. The formats compose into one `T` from `extension-html` and `extension-markdown` 3.1: the format applied first renders every message no other one takes, so one without `match` after it would leave it none. A version before 3.1 refuses another format's `T` rather than compose with it.
 
 **Solution:**
 
@@ -522,7 +524,7 @@ The pipe runs left to right, and each extension receives what the one before it 
 // ❌
 extensions: [stores, typedAccess, html]
 
-// ❌
+// ❌ markdown takes every message, so html renders none
 extensions: [html({ onReport: console.warn }), markdown({ onReport: console.warn })]
 
 // ✅
@@ -530,6 +532,15 @@ extensions: [typedAccess, html({ onReport: console.warn }), stores]
 
 // ✅ Markdown instead of markup
 extensions: [typedAccess, markdown({ onReport: console.warn }), stores]
+
+// ✅ markup, Markdown under docs., and the Slate documents
+extensions: [
+  typedAccess,
+  html({ onReport: console.warn }),
+  markdown({ onReport: console.warn, match: [/^docs\./] }),
+  slate({ onReport: console.warn }),
+  stores,
+]
 ```
 
 What each order hands out is in [the pipe order](./README.md#pipe-order).
@@ -1624,7 +1635,7 @@ The parser has to pass the tags through. With `parser-icu`, a message with tags 
 
 ### Can I use Markdown in translations?
 
-Yes, with [`@sveltekit-i18n/extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown) in `config.extensions` in place of `extension-html`: its `T` component renders CommonMark's inline syntax — emphasis, code, links, images and line breaks — as elements and Svelte components, with URLs gated by scheme and the payload rendered as text, without `{@html}`:
+Yes, with [`@sveltekit-i18n/extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown) in `config.extensions`, alone or beside `extension-html` (see [the pipe order](./README.md#pipe-order)): its `T` component renders CommonMark's inline syntax — emphasis, code, links, images and line breaks — as elements and Svelte components, with URLs gated by scheme and the payload rendered as text, without `{@html}`:
 
 ```json
 { "intro": "Hi **{{name}}**, read [the docs](/docs)." }

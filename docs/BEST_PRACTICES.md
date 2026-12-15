@@ -1076,9 +1076,11 @@ export const { handle, load, use, get } = defineI18n({
 { "intro": "Hi **{{name}}**, read [the docs](/docs)." }
 ```
 
-- **One of the two.** `extension-html` and `extension-markdown` each add `T`,
-  so an instance takes one of them; the second in a pipe throws at
-  construction (`extension-html` checks from 3.0.3).
+- **One `T` for every format.** From 3.1, `extension-markdown` composes with
+  `extension-html`: the format applied first renders every message, and the
+  one after it those its `match` takes,
+  `[html(…), markdown({ …, match: [/^docs\./] })]`. An earlier version of
+  either throws at construction beside the other.
 - **The payload brings no Markdown.** A `*` or a `[` in a value renders as
   itself, so a name never turns into emphasis or a link.
 - **`image` and `paragraph` are off by default.** An image would let a

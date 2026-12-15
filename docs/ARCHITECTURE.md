@@ -208,6 +208,10 @@ sveltekit-i18n
 └── parse5
 @sveltekit-i18n/extension-markdown      (peers: base, svelte)
 └── character-entities
+@sveltekit-i18n/extension-slate         (no runtime dependencies; peers: base, svelte)
+@sveltekit-i18n/extension-portable-text (no runtime dependencies; peers: base, svelte)
+@sveltekit-i18n/extension-prosemirror   (no runtime dependencies; peers: base, svelte)
+@sveltekit-i18n/extension-contentful    (no runtime dependencies; peers: base, svelte)
 
 @sveltekit-i18n/typegen           (build time; peer: vite; optional: base or sveltekit-i18n, @sveltejs/kit)
 ```
@@ -261,7 +265,9 @@ reads keys as members of `t`, and
 [`@sveltekit-i18n/extension-html`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html)
 and [`@sveltekit-i18n/extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)
 each add a `T` component that renders the markup or the Markdown a message
-carries.
+carries, as `extension-slate`, `extension-portable-text`,
+`extension-prosemirror` and `extension-contentful` do for the rich-text
+documents a CMS delivers.
 
 ### The rune modules ship uncompiled
 
@@ -783,13 +789,20 @@ app has:
   – when a message carries markup to render as elements; with `parser-icu`,
   pass its `ignoreTag: true`
 - [`@sveltekit-i18n/extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)
-  – when a message carries Markdown to render as elements, in place of
+  – when a message carries Markdown to render as elements, alone or beside
   `extension-html`; with `parser-icu`, pass its `ignoreTag: true` for an
   autolink
+- [`@sveltekit-i18n/extension-slate`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate),
+  [`extension-portable-text`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text),
+  [`extension-prosemirror`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror) and
+  [`extension-contentful`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful)
+  – when a catalogue holds the rich-text documents a CMS delivers (Strapi's
+  Blocks, Sanity, Tiptap and Storyblok, Contentful)
 
 `extension-stores` returns no instance, so it goes after the others in
-`config.extensions`, and an instance takes `extension-html` or
-`extension-markdown`, not both (see [the pipe order](./README.md#pipe-order)).
+`config.extensions`, and the formats compose into one `T`: the one applied
+first renders every message no later one's `match` takes (see
+[the pipe order](./README.md#pipe-order)).
 
 ## Performance Considerations
 
