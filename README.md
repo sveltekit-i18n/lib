@@ -793,6 +793,7 @@ application-shaped — an adapter, a `vite.config.ts`, a route tree:
 - [Typed access](https://github.com/sveltekit-i18n/lib/tree/master/examples/typed-access) – keys as members of `t`, through `extension-typed-access`
 - [HTML](https://github.com/sveltekit-i18n/lib/tree/master/examples/html) – markup in a message rendered as elements, through `extension-html`
 - [Markdown](https://github.com/sveltekit-i18n/lib/tree/master/examples/markdown) – Markdown in a message rendered as elements, through `extension-markdown`
+- [Slate](https://github.com/sveltekit-i18n/lib/tree/master/examples/slate) – a rich-text document as a CMS delivers it, rendered as elements, through `extension-slate`
 - [Translations from a CMS](https://github.com/sveltekit-i18n/lib/tree/master/examples/cms-prerender) – namespaces read from a CMS at build time through a remote `prerender` function, static
 - [All examples](https://github.com/sveltekit-i18n/lib/tree/master/examples) – complete list
 

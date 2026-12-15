@@ -63,6 +63,10 @@
     "markdown": {
       "title": "Markdown",
       "text": "Markdown ve zprávě vykreslený jako elementy: komponenta T z extension-markdown, payload vykreslený jako text, odkaz namapovaný na komponentu, odstavce pro jedno použití a co zůstane textem."
+    },
+    "slate": {
+      "title": "Slate",
+      "text": "Dokument s formátovaným textem, jak ho posílá CMS, vykreslený jako elementy: komponenta T z extension-slate, payload v každém textovém listu, odkaz namapovaný na komponentu, dokument, který jazyk nemá, vykreslený ze záložního jazyka, a co se nikdy nevykreslí."
     }
   },
   "group": {

@@ -254,8 +254,8 @@ per-request negotiation from a cookie and `Accept-Language`, component-scoped
 translations rendered on the client, and on the server handed over through
 `snapshot()` and `hydrate()`, `t()` inside Markdown routes, the `$t` store
 surface of `extension-stores`, the member keys of `extension-typed-access`,
-the markup `extension-html` renders, and the Markdown `extension-markdown`
-renders.
+the markup `extension-html` renders, the Markdown `extension-markdown`
+renders, and the Slate documents `extension-slate` renders.
 
 ---
 

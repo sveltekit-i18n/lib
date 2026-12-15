@@ -63,6 +63,10 @@
     "markdown": {
       "title": "Markdown",
       "text": "Markdown in einer Nachricht als Elemente: die T-Komponente von extension-markdown, ein Payload als Text, ein Link als Komponente, Absätze pro Verwendung und was Text bleibt."
+    },
+    "slate": {
+      "title": "Slate",
+      "text": "Ein Rich-Text-Dokument, wie es ein CMS liefert, als Elemente: die T-Komponente von extension-slate, ein Payload in jedem Textblatt, ein Link als Komponente, ein Dokument, das der Sprache fehlt, aus der Ersatzsprache gerendert, und was nie gerendert wird."
     }
   },
   "group": {

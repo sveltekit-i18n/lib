@@ -1,0 +1,167 @@
+{
+  "badge": "@sveltekit-i18n/extension-slate",
+  "title": "A rich-text document in a catalogue",
+  "lead": "A headless CMS such as Strapi delivers a rich-text field as a tree of nodes. <i18n.T> renders that tree as elements Svelte creates, from a map the app controls, with no @html anywhere.",
+  "document": {
+    "title": "A document",
+    "label": "Your name",
+    "note": "Each piece of text in the tree is a message of its own: the payload reaches every one, and what you type stays text.",
+    "article": [
+      {
+        "type": "heading",
+        "level": 3,
+        "children": [
+          {
+            "type": "text",
+            "text": "Welcome, {{name}}"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "This field came from the editor as a "
+          },
+          {
+            "type": "text",
+            "text": "tree",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": ", not as markup. Its links lead to the "
+          },
+          {
+            "type": "link",
+            "url": "https://sveltekit-i18n.github.io/docs",
+            "children": [
+              {
+                "type": "text",
+                "text": "documentation"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " and to a "
+          },
+          {
+            "type": "link",
+            "url": "/",
+            "children": [
+              {
+                "type": "text",
+                "text": "page of this site"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "format": "unordered",
+        "children": [
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "Headings, paragraphs and lists render as their elements."
+              }
+            ]
+          },
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "Marks such as "
+              },
+              {
+                "type": "text",
+                "text": "italic",
+                "italic": true
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "text",
+                "text": "code",
+                "code": true
+              },
+              {
+                "type": "text",
+                "text": " render as theirs."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fallback": {
+    "title": "A document the locale lacks",
+    "note": "German holds no document under this key, so it renders whole from the fallback locale, English, never mixed with German text.",
+    "document": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "This document exists in English and Czech only."
+          }
+        ]
+      }
+    ]
+  },
+  "blocked": {
+    "title": "What never renders",
+    "document": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "This "
+          },
+          {
+            "type": "link",
+            "url": "javascript:alert(1)",
+            "children": [
+              {
+                "type": "text",
+                "text": "link"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " has no address, and the embed that follows renders as its text alone: "
+          },
+          {
+            "type": "embed",
+            "children": [
+              {
+                "type": "text",
+                "text": "an embedded video"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "The blocked address and the unmapped node are reported through onReport: in the server's log, and in the browser's console."
+  },
+  "string": {
+    "title": "A document is no message",
+    "text": "A document is no message: t() does not take its key, which is a type error, and each of its text leaves is a key of its own."
+  }
+}
