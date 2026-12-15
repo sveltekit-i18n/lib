@@ -1,0 +1,11 @@
+{
+  "badge": "Druhá routa",
+  "title": "Táto stránka si priniesla vlastný menný priestor",
+  "facts": {
+    "locale": "Aktívny jazyk",
+    "loaded": "Načítané menné priestory",
+    "route": "Aktuálna routa",
+    "fallbacks": "Záložné jazyky",
+    "loaders": "Loadery tejto routy"
+  }
+}

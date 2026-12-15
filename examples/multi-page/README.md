@@ -18,18 +18,35 @@ the browser tab, with nothing installed locally.
 | [`src/routes/+layout.server.ts`](./src/routes/+layout.server.ts) and [`+layout.ts`](./src/routes/+layout.ts) | the same `export { load }`: one instance per request, handed to the browser as `snapshot({ records: true })` and applied with `hydrate()`, so no loader runs twice |
 | [`src/routes/+layout.svelte`](./src/routes/+layout.svelte) | `use(() => data)`, and a switcher that writes the cookie and calls `setLocale()` |
 | [`src/routes/+error.svelte`](./src/routes/+error.svelte) | `get()` — the error page has no `load` of its own |
+| [`src/routes/about/+page.svelte`](./src/routes/about/+page.svelte) | `fallbackLocales()` and `matchLoaders()` from `sveltekit-i18n/utils`, read out in the page's panel |
 | [`vite.config.ts`](./vite.config.ts) | `@sveltekit-i18n/typegen`, which writes `src/i18n-schema.d.ts` on `vite dev` and `vite build` |
 
 ## Route-scoped loading
 
 `home` and `about` each have their own loader and their own `routes`. Open
 `/about` and the `about` loader runs; come back and nothing runs, because a
-loader runs once per freshness window and route params.
+loader runs once per freshness window and route params. `about` matches its
+routes with a predicate, `(route) => route === '/about' ||
+route.startsWith('/about/')`, so a page added under `/about/` loads it too.
+The `/about` panel lists what a load of the active locale on that route runs,
+through `matchLoaders(config, locale, route)` from `sveltekit-i18n/utils`,
+which reads the config alone and calls no loader.
 
 The strings the shell itself needs — navigation, language names, the error page
 — are inline in `config.translations`. They have to be: the error page renders
 when no route matched, so nothing that sits behind a loader is guaranteed to be
 there.
+
+## Fallbacks
+
+Slovak is the fifth locale, and it is translated in part: the `about` lead is
+missing from its catalogue. `fallbackLocale: 'en'` reads a key the active
+locale lacks in English, and a load of Slovak loads English with it, so the
+English lead is there on the first render. The `/about` panel shows the list
+`i18n.fallbackLocales()` returns for the active locale: `en` for every locale
+but English, which is no fallback of itself. `defaultLocale` still decides
+which locale a visitor gets; `fallbackLocale` only supplies missing keys. The
+typegen plugin reports the missing key as a warning.
 
 ## Right to left
 
@@ -58,7 +75,8 @@ and registers it in `SvelteKitI18n.Register`, so the instance needs no cast: a
 key that is not in the English catalogue, or a payload its message does not
 take, is a type error in every component. The config is
 `as const satisfies Config`: `satisfies` checks it, and `as const` keeps its
-locales literal, so `setLocale()` and `locale` complete `en`, `cs`, `de` and `ar`.
+locales literal, so `setLocale()` and `locale` complete `en`, `cs`, `de`, `ar`
+and `sk`.
 The generated file is reproducible, so it is in `.gitignore`; run `vite dev` or
 `vite build` once before `npm run check`, which otherwise sees plain string
 keys and misses those errors. An editor already open when the file first
