@@ -17,6 +17,10 @@ jobs:
   # compiles, so its leg runs only the programs `tsc` compiles against the
   # build: the registry and the emitted declarations.
   Tests:
+    # The automation app pushes nothing here but the release commit of
+    # `publish.yml`, which changes only the version and BENCH.md, on the
+    # commit its `tests` job ran this on.
+    if: github.event_name != 'push' || github.actor != 'automation-for-actions[bot]'
     uses: sveltekit-i18n/base/.github/workflows/matrix.yml@master
     with:
       package-manager: pnpm
