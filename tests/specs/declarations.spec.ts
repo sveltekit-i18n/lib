@@ -9,7 +9,9 @@ import { compile, ROOT } from '../utils/tsc';
  * The module specifiers the declarations emitted for the program in
  * `fixture` name, compiled as an app that installs this package with pnpm
  * does: from a directory of its own, whose `node_modules` holds this package
- * alone, linked, so the core and the parser are reachable only inside it.
+ * alone, linked. `tsc` follows the link to this repository, whose own
+ * dependencies pnpm installed, so the core and the parser resolve where an
+ * app can name neither, and the parser's dependency is not hoisted at all.
  */
 const emit = async (fixture: string) => {
   const app = await mkdtemp(join(tmpdir(), 'declarations-'));
@@ -21,9 +23,7 @@ const emit = async (fixture: string) => {
     await copyFile(join(ROOT, fixture, 'index.ts'), join(app, 'index.ts'));
     await copyFile(join(ROOT, fixture, 'tsconfig.json'), join(app, 'tsconfig.json'));
 
-    // `preserveSymlinks` keeps the path through the link, as pnpm's layout
-    // does: the package's dependencies then lie inside its own directory.
-    expect(await compile(join(app, 'tsconfig.json'), '--preserveSymlinks', '--outDir', join(app, 'out'))).toBe('');
+    expect(await compile(join(app, 'tsconfig.json'), '--outDir', join(app, 'out'))).toBe('');
 
     const emitted = await readFile(join(app, 'out/index.d.ts'), 'utf8');
 
@@ -39,9 +39,10 @@ describe('the declarations an app emits', () => {
   }, 60_000);
 
   it('name this package alone for the wiring of a program that imports `/kit` alone', async () => {
-    const named = await emit('tests/types/declarations-kit');
+    expect(await emit('tests/types/declarations-kit')).toEqual(new Set(['sveltekit-i18n', 'sveltekit-i18n/kit']));
+  }, 60_000);
 
-    expect(named.size).toBeGreaterThan(0);
-    expect([...named].filter((specifier) => specifier !== 'sveltekit-i18n' && specifier !== 'sveltekit-i18n/kit')).toEqual([]);
+  it('name this package alone for a helper of a program that imports `/utils` alone', async () => {
+    expect(await emit('tests/types/declarations-utils')).toEqual(new Set(['sveltekit-i18n']));
   }, 60_000);
 });

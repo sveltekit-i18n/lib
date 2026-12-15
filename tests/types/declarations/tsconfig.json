@@ -1,6 +1,6 @@
 {
   // An app that exports an instance, as a library or a shared module does.
-  // `declarations.spec.ts` compiles it as pnpm lays the app out, and the
+  // `declarations.spec.ts` compiles it as an app on pnpm compiles it, and the
   // declarations emitted for the instance have to name what such an app can
   // reach: this package alone, not the core or the parser it depends on.
   "compilerOptions": {

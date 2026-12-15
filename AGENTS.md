@@ -145,14 +145,17 @@ issue tracker, docs, and examples for the whole family
   `sveltekit-i18n` to the build by the package's own name;
   `tests/specs/registry.spec.ts` compiles it with `tsc` at
   `skipLibCheck: false`.
-- `tests/types/declarations/` is an app exporting an instance, and
+- `tests/types/declarations/` is an app exporting an instance,
   `tests/types/declarations-kit/` one exporting the `/kit` wiring and
-  importing nothing else, programs of their own excluded the same way:
-  `tests/specs/declarations.spec.ts` copies each into a directory of its own
-  whose `node_modules` links this package alone, compiles it with
-  `preserveSymlinks`, as pnpm lays an app out, and checks that the emitted
-  declarations name `sveltekit-i18n` alone; a declaration naming the core,
-  the parser or the shared chunk fails the emit there.
+  `tests/types/declarations-utils/` one exporting a `/utils` helper, each
+  importing nothing else of this package, programs of their own excluded the
+  same way: `tests/specs/declarations.spec.ts` copies each into a directory
+  of its own whose `node_modules` links this package alone and checks that
+  the emitted declarations name this package's entries alone. `tsc` follows
+  the link into this repository, installed with pnpm, as it follows an app's
+  link into `.pnpm`, so a declaration naming the parser's own dependency or
+  the shared chunk fails the emit, and one naming the core or the parser
+  fails the check.
 - Vitest needs `@sveltejs/vite-plugin-svelte` **and** base inlined
   (`test.server.deps.inline`): base ships its rune modules uncompiled for the
   consumer's bundler, and an externalized dependency never reaches the plugin.
