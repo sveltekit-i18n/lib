@@ -5,6 +5,8 @@
   "facts": {
     "locale": "Aktivní jazyk",
     "loaded": "Načtené jmenné prostory",
-    "route": "Aktuální routa"
+    "route": "Aktuální routa",
+    "fallbacks": "Záložní jazyky",
+    "loaders": "Loadery této routy"
   }
 }

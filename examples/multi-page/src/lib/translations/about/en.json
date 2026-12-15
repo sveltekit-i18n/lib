@@ -5,6 +5,8 @@
   "facts": {
     "locale": "Active locale",
     "loaded": "Loaded namespaces",
-    "route": "Current route"
+    "route": "Current route",
+    "fallbacks": "Fallback locales",
+    "loaders": "Loaders this route runs"
   }
 }

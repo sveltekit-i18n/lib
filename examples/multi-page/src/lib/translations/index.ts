@@ -5,9 +5,11 @@ import ar from './ar.json';
 import cs from './cs.json';
 import de from './de.json';
 import en from './en.json';
+import sk from './sk.json';
 
 // Arabic is written right to left: `%dir%` in `app.html` and `use()` follow it.
-export const LOCALES = ['en', 'cs', 'de', 'ar'] as const;
+// Slovak is translated in part: `fallbackLocale` below fills in the rest.
+export const LOCALES = ['en', 'cs', 'de', 'ar', 'sk'] as const;
 
 /**
  * The shell strings are inline rather than loaded — the error page renders
@@ -16,7 +18,8 @@ export const LOCALES = ['en', 'cs', 'de', 'ar'] as const;
  */
 export const NAMESPACES = [
   { namespace: 'home', routes: ['/'] },
-  { namespace: 'about', routes: ['/about'] },
+  // A predicate: the about section, and any page that is ever added below it.
+  { namespace: 'about', routes: [(route: string) => route === '/about' || route.startsWith('/about/')] },
 ];
 
 // `as const` keeps the locales literal, so `setLocale()` and `locale` complete
@@ -25,7 +28,9 @@ export const config = {
   // A negotiation candidate after the cookie and `Accept-Language`, so a
   // visitor who matches neither still gets a page in a language.
   defaultLocale: 'en',
-  translations: { en, cs, de, ar },
+  // Where a key the active locale lacks is read.
+  fallbackLocale: 'en',
+  translations: { en, cs, de, ar, sk },
   loaders: NAMESPACES.map(({ namespace, routes }) => ({
     locale: LOCALES,
     namespace,

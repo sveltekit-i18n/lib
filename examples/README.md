@@ -33,6 +33,9 @@ nothing is deployed that could drift from what is in this repository.
 - `preferredLocale` reads a `lang` cookie; `Accept-Language` comes next
 - one namespace per route, and a translated error page
 - Arabic as a right-to-left locale: `dir` follows the locale
+- Slovak translated in part: `fallbackLocale` reads what it lacks in English,
+  and the about page lists `fallbackLocales()` and what `matchLoaders()` says
+  the route loads, for a namespace whose route is a predicate
 - `@sveltejs/adapter-node`
 
 [`locale-param`](./locale-param) — the locale in the query string · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/locale-param?startScript=dev&file=src/lib/translations/index.ts)

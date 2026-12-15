@@ -5,6 +5,8 @@
   "facts": {
     "locale": "Aktive Sprache",
     "loaded": "Geladene Namensräume",
-    "route": "Aktuelle Route"
+    "route": "Aktuelle Route",
+    "fallbacks": "Ausweichsprachen",
+    "loaders": "Loader dieser Route"
   }
 }

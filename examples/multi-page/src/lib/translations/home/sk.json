@@ -1,0 +1,23 @@
+{
+  "badge": "Načítanie podľa routy",
+  "title": "Preklady, ktoré prídu s routou",
+  "lead": "Vopred sa nenačítava nič. Texty kostry sú súčasťou konfigurácie a každá stránka má vlastný loader, ktorý sa spustí, keď na tú routu prvýkrát prídeš.",
+  "cards": {
+    "locale": {
+      "title": "Voľba jazyka",
+      "text": "Server prečíta cookie, potom Accept-Language a nakoniec siahne po predvolenom jazyku."
+    },
+    "route": {
+      "title": "Menný priestor na routu",
+      "text": "Otvorenie /about spustí loader about. Návrat späť už nespustí nič — loader beží raz za okno platnosti."
+    },
+    "ssr": {
+      "title": "Inštancia na požiadavku",
+      "text": "Server si stavia vlastnú inštanciu a výsledok odovzdá prehliadaču, takže nikto neuvidí cudzí jazyk."
+    }
+  },
+  "counter": {
+    "title": "Interpolácia",
+    "text": "Máš {{count}} {{count:plural; one:neprečítanú správu; few:neprečítané správy; many:neprečítanej správy; other:neprečítaných správ;}}."
+  }
+}

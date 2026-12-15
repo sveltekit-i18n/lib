@@ -1,0 +1,17 @@
+{
+  "example.name": "Viac stránok",
+  "nav.home": "Domov",
+  "nav.about": "O aplikácii",
+  "nav.language": "Jazyk",
+  "lang.en": "English",
+  "lang.cs": "Čeština",
+  "lang.de": "Deutsch",
+  "lang.ar": "العربية",
+  "lang.sk": "Slovenčina",
+  "footer.source": "Zdrojový kód príkladu",
+  "footer.docs": "Dokumentácia",
+  "error.title": "Niečo sa pokazilo",
+  "error.404": "Táto stránka neexistuje.",
+  "error.default": "Nastala neočakávaná chyba.",
+  "error.home": "Späť na úvod"
+}

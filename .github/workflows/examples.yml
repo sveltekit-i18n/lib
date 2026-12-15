@@ -153,6 +153,9 @@ jobs:
           check multi-page cs / 'Překlady, které dorazí s routou'
           check multi-page de /about 'Diese Seite hat ihren eigenen Namensraum'
           check multi-page ar / 'ترجمات تصل مع المسار' '<html lang="ar" dir="rtl">'
+          # Slovak lacks the lead, read in English, its fallback: the
+          # payload carries the English text too, but not inside a `<p>`.
+          check multi-page sk /about '<h1>Táto stránka si priniesla' '<p>The about loader ran' '<code>en</code>' '<code>en/about, sk/about</code>'
           check locale-param en '/?lang=cs' 'Jazyk je parametr v query'
           check component-scoped-csr en / 'A component with its own lexicon'
           # The rendered plural, not the title: the serialized payload carries
