@@ -85,7 +85,7 @@
   },
   "dependencies": {
     "@sveltekit-i18n/base": "3.4.1",
-    "@sveltekit-i18n/parser-curly": "3.3.2"
+    "@sveltekit-i18n/parser-curly": "3.3.3"
   },
   "svelte": "./dist/index.js",
   "simple-git-hooks": {

@@ -1,0 +1,18 @@
+{
+  // An app that exports an instance, as a library or a shared module does.
+  // `declarations.spec.ts` compiles it as an app on pnpm compiles it, and the
+  // declarations emitted for the instance have to name what such an app can
+  // reach: this package alone, not the core or the parser it depends on.
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": []
+  },
+  "include": ["index.ts"]
+}

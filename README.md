@@ -413,10 +413,10 @@ A 3.5 config loads in 3.6 as it is. What to check:
   TypeScript emits for an instance, the `/kit` wiring or a `/utils` helper a
   module exports now name `sveltekit-i18n` rather than the packages beneath
   it, which an app on pnpm can reach, whichever of its entries the program
-  imports. An instance whose extensions type a member by
-  its payload ahead of another extension, such as `[html(), stores]`, still
-  names the parser's dependency
-  ([#415](https://github.com/sveltekit-i18n/lib/issues/415)). A
+  imports, also for an instance whose extensions type a member
+  by its payload ahead of another extension, such as `[html(), stores]`:
+  those name the format's types through `FormatParser`, which this package
+  now re-exports from parser-curly 3.3.3. A
   module that imports `I18n` and declares a type of the same name, such as
   `type I18n = InstanceType<typeof I18n>`, now fails with TS2440: rename that
   type, or, where it reads no registered schema and no custom payload,

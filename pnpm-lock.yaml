@@ -16,8 +16,8 @@ importers:
         specifier: 3.4.1
         version: 3.4.1(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       '@sveltekit-i18n/parser-curly':
-        specifier: 3.3.2
-        version: 3.3.2(@sveltekit-i18n/base@3.4.1(svelte@5.61.0(@typescript-eslint/types@8.70.0)))
+        specifier: 3.3.3
+        version: 3.3.3(@sveltekit-i18n/base@3.4.1(svelte@5.61.0(@typescript-eslint/types@8.70.0)))
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -1382,8 +1382,8 @@ packages:
       '@sveltekit-i18n/base': ^3.1.0-next.0
       svelte: '>=5'
 
-  '@sveltekit-i18n/parser-curly@3.3.2':
-    resolution: {integrity: sha512-EvqkGPXWNLEPlQ+fHLNtA8WkJ7fD1H5jkLCUUTsqRgI8OZz1VTNG3SsqE0EBZaw5/K0sFw8x9Z1IIaobldIC+g==}
+  '@sveltekit-i18n/parser-curly@3.3.3':
+    resolution: {integrity: sha512-SXM6n+Qn1HD+CWIZbx9Y4EBAglnZveApfxJaiRmJuiDHagheD3LyUR9WJstuMw9q99VeXw8FMNQc91/Rmm0QGg==}
     engines: {bun: '>=1.2', deno: '>=2', node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.0.0 || ^3.1.0-next.0
@@ -3833,7 +3833,7 @@ snapshots:
       '@sveltekit-i18n/base': 3.4.1(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       svelte: 5.61.0(@typescript-eslint/types@8.70.0)
 
-  '@sveltekit-i18n/parser-curly@3.3.2(@sveltekit-i18n/base@3.4.1(svelte@5.61.0(@typescript-eslint/types@8.70.0)))':
+  '@sveltekit-i18n/parser-curly@3.3.3(@sveltekit-i18n/base@3.4.1(svelte@5.61.0(@typescript-eslint/types@8.70.0)))':
     dependencies:
       '@curly-message/parser': 4.1.0
       '@sveltekit-i18n/base': 3.4.1(svelte@5.61.0(@typescript-eslint/types@8.70.0))
