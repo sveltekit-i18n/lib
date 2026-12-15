@@ -412,7 +412,7 @@ A 3.5 config loads in 3.6 as it is. What to check:
   where you need them. The declarations TypeScript emits for an instance or
   the `/kit` wiring a module exports now name `sveltekit-i18n` rather than
   the packages beneath it, which an app on pnpm can reach, whichever of its
-  entries the program imports. An instance whose extensions type a member by
+  entries the program imports (TypeScript 5.4 or newer). An instance whose extensions type a member by
   its payload ahead of another extension, such as `[html(), stores]`, still
   names the parser's dependency
   ([#415](https://github.com/sveltekit-i18n/lib/issues/415)). A
