@@ -1,0 +1,17 @@
+{
+  // An app exporting an instance whose extensions spell its payload again,
+  // as `[markdown(options), stores]` does: the declarations emitted for the
+  // instance have to name this package alone, not the parser's dependency.
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": []
+  },
+  "include": ["index.ts"]
+}

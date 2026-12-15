@@ -151,9 +151,12 @@ issue tracker, docs, and examples for the whole family
   `skipLibCheck: false`.
 - `tests/types/declarations/` is an app exporting an instance,
   `tests/types/declarations-kit/` one exporting the `/kit` wiring and
-  `tests/types/declarations-utils/` one exporting a `/utils` helper, each
-  importing nothing else of this package, programs of their own excluded the
-  same way: `tests/specs/declarations.spec.ts` copies each into a directory
+  `tests/types/declarations-utils/` one exporting a `/utils` helper;
+  `tests/types/declarations-extensions/` and
+  `tests/types/declarations-kit-extensions/` export an instance and the
+  `/kit` wiring whose extensions spell the payload again, as
+  `[markdown(options), stores]` does. Each imports nothing else of this
+  package and is a program of its own, excluded the same way: `tests/specs/declarations.spec.ts` copies each into a directory
   of its own whose `node_modules` links this package alone and checks that
   the emitted declarations name this package's entries alone. `tsc` follows
   the link into this repository, installed with pnpm, as it follows an app's

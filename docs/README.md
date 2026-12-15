@@ -108,7 +108,7 @@ components reading the other. Every name the core publishes is reachable from
 here — [`tests/specs/exports.spec.ts`](../tests/specs/exports.spec.ts) fails if
 one stops being — so nothing this package builds on has to be installed beside
 it. Of the parser this package re-exports its types (`Parser`, `Modifier`,
-`Report`, `Cst`) and its build-time [`extractParamsFactory`](#extractparamsfactory)
+`Report`, `Cst`, `FormatParser`) and its build-time [`extractParamsFactory`](#extractparamsfactory)
 and [`cst`](#cst); the parser factory itself is wired internally, so there is
 nothing to construct.
 
@@ -1122,7 +1122,7 @@ and the [format specification](https://curlymessage.dev).
 ## Exported types
 
 ```typescript
-import type { Config, Cst, I18n, Modifier, Parser, Report } from 'sveltekit-i18n';
+import type { Config, Cst, FormatParser, I18n, Modifier, Parser, Report } from 'sveltekit-i18n';
 import type { BaseConfig, BaseI18n, BaseParser, Extension, Loader, Logger, Schema, Snapshot, Translations } from 'sveltekit-i18n';
 import type { Kit } from 'sveltekit-i18n/kit';
 import type { DotNotation } from 'sveltekit-i18n/utils';
@@ -1130,12 +1130,13 @@ import type { DotNotation } from 'sveltekit-i18n/utils';
 
 | Export | Origin | What it holds |
 | --- | --- | --- |
-| `I18n<Payload, Props, TranslationSchema, LocaleUnion>` | this package | the instance type, as `new I18n(config)` builds it before the config's extensions: `BaseI18n` with `loadConfig` taking this package's `Config`; bare, it reads no registered schema, as the core's bare type does, and holds an instance of the default payload only, where the core's bare type holds any; with TypeScript 5.4 or newer, a declaration emitted for an instance or the `/kit` wiring names it through this package, whichever entry the program imports, which an app depending on it alone (pnpm) can reach; an instance whose extensions type a member by its payload ahead of another extension, such as `[html(), stores]`, still names the parser's dependency ([#415](https://github.com/sveltekit-i18n/lib/issues/415)) |
+| `I18n<Payload, Props, TranslationSchema, LocaleUnion>` | this package | the instance type, as `new I18n(config)` builds it before the config's extensions: `BaseI18n` with `loadConfig` taking this package's `Config`; bare, it reads no registered schema, as the core's bare type does, and holds an instance of the default payload only, where the core's bare type holds any; with TypeScript 5.4 or newer, a declaration emitted for an instance or the `/kit` wiring names it through this package, whichever entry the program imports, which an app depending on it alone (pnpm) can reach, also for an instance whose extensions type a member by its payload ahead of another extension, such as `[markdown({ onReport: null }), stores]` (extension-html 3.0.3 still fails that shape on its own `Layer` type, [#413](https://github.com/sveltekit-i18n/lib/issues/413)) |
 | `Config<Payload, Props>` | this package | the config above — the core's, minus `parser`, plus `parserOptions` |
 | `Parser` | parser-curly | `Parser.Options`, `Parser.OnReport`, `Parser.OnSuspectValue`, `Parser.Suspect`, `Parser.Params`, `Parser.Payload` |
 | `Modifier` | parser-curly | `Modifier.T`, `Modifier.Props`, `Modifier.Wrapper` |
 | `Report` | parser-curly | what [`onReport`](#parseroptionsonreport) receives |
 | `Cst` | parser-curly | the node types [`cst`](#cst) returns: `Cst.Message`, `Cst.Placeholder`, `Cst.Node`, … |
+| `FormatParser` | parser-curly | the Curly Message Format's own `Parser` namespace, which the payload types above are spelled through; a declaration TypeScript emits for an instance names it through this package |
 | `BaseConfig` | core, renamed | the core's `Config` namespace: `Config.T`, `Config.LocaleInput`, `Config.LocalesFromConfig`, … |
 | `BaseI18n<ParserParams, ParserOutput, TranslationSchema, LocaleUnion>` | core, renamed | the core's instance type, whose `loadConfig` takes the core's config |
 | `BaseParser` | core, renamed | the core's `Parser` namespace — the parser **contract**: `Parser.T`, `Parser.Parse`, `Parser.ExtractParams`, `Parser.ParamSpec`, … |

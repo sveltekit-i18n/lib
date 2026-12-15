@@ -1,0 +1,18 @@
+{
+  // The wiring of `sveltekit-i18n/kit` exported by an app whose extensions
+  // spell the instance's payload again, as `[markdown(options), stores]`
+  // does: the declarations emitted for `load`, `use` and `get` have to name
+  // this package alone.
+  "compilerOptions": {
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": ".",
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": []
+  },
+  "include": ["index.ts"]
+}
