@@ -86,8 +86,8 @@ issue tracker, docs, and examples for the whole family
 - **Every declaration file imports the root entry** (tsup's `dts.banner`).
   The shared declarations live in a chunk that `exports` does not list, and
   TypeScript names a type through `sveltekit-i18n` only while the root entry
-  is in the program, so a program that imports `/kit` alone would otherwise
-  emit declarations an app on pnpm cannot resolve.
+  is in the program, so a program that imports `/kit` or `/utils` alone
+  would otherwise emit declarations an app on pnpm cannot resolve.
 - **`loadConfig` is retyped by intersection, never by an `Omit` rewrite.** The
   emitted instance type carries `#private`, so an `Omit`-based rewrite stops
   being assignable to the core instance and every `Extension.Operator`
@@ -153,9 +153,9 @@ issue tracker, docs, and examples for the whole family
   of its own whose `node_modules` links this package alone and checks that
   the emitted declarations name this package's entries alone. `tsc` follows
   the link into this repository, installed with pnpm, as it follows an app's
-  link into `.pnpm`, so a declaration naming the parser's own dependency or
-  the shared chunk fails the emit, and one naming the core or the parser
-  fails the check.
+  link into `.pnpm`, so a declaration naming the core, the parser, the
+  parser's own dependency or the shared chunk fails the emit, and one naming
+  another entry of this package fails the check.
 - Vitest needs `@sveltejs/vite-plugin-svelte` **and** base inlined
   (`test.server.deps.inline`): base ships its rune modules uncompiled for the
   consumer's bundler, and an externalized dependency never reaches the plugin.
