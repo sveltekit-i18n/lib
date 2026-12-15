@@ -8,6 +8,7 @@ is the whole install.
 Upgrading from v2? Go straight to
 [Upgrading from v2](./TROUBLESHOOTING.md#upgrading-from-v2) and the
 [migration table](./README.md#migrating-from-v2). From an earlier 3.x? Read
+[Upgrading from 3.5](./README.md#upgrading-from-35),
 [Upgrading from 3.4](./README.md#upgrading-from-34),
 [Upgrading from 3.3](./README.md#upgrading-from-33),
 [Upgrading from 3.2](./README.md#upgrading-from-32),
@@ -289,9 +290,17 @@ renders.
   **[@sveltekit-i18n/extension-typed-access](https://github.com/sveltekit-i18n/extensions/tree/master/extension-typed-access)**
   (keys as members of `t`),
   **[@sveltekit-i18n/extension-html](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html)**
-  (markup in a message, rendered as elements and Svelte components) and
+  (markup in a message, rendered as elements and Svelte components),
   **[@sveltekit-i18n/extension-markdown](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)**
-  (Markdown in a message, rendered the same way)
+  (Markdown in a message, rendered the same way) and the rich-text documents
+  a CMS delivers, rendered the same way:
+  **[@sveltekit-i18n/extension-slate](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate)**
+  (Slate, Strapi's Blocks),
+  **[@sveltekit-i18n/extension-portable-text](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text)**
+  (Sanity),
+  **[@sveltekit-i18n/extension-prosemirror](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror)**
+  (Tiptap, Storyblok) and
+  **[@sveltekit-i18n/extension-contentful](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful)**
   ([releases](https://github.com/sveltekit-i18n/extensions/releases))
 - **[Curly Message Format](https://curlymessage.dev)** – the message
   format specification
@@ -352,6 +361,9 @@ current version off npm.
 #### Serve a locale at a domain of its own
 → [API Docs: Domains](./README.md#domains) and the
 [locale-domains example](../examples/locale-domains)
+
+#### Upgrade an app from 3.5
+→ [API Docs: Upgrading from 3.5](./README.md#upgrading-from-35)
 
 #### Upgrade an app from 3.4
 → [API Docs: Upgrading from 3.4](./README.md#upgrading-from-34)
@@ -428,12 +440,13 @@ the parsers compared by size, time and heap:
 ### For Upgraders
 1. [Upgrading from v2](./TROUBLESHOOTING.md#upgrading-from-v2) – the first-day errors
 2. [Migrating from v2](./README.md#migrating-from-v2) – the old member, the new one
-3. [Upgrading from 3.4](./README.md#upgrading-from-34) – what 3.5 changes
-4. [Upgrading from 3.3](./README.md#upgrading-from-33) – what 3.4 changes
-5. [Upgrading from 3.2](./README.md#upgrading-from-32) – what 3.3 changes
-6. [Upgrading from 3.1](./README.md#upgrading-from-31) – what 3.2 changes
-7. [Upgrading from 3.0](./README.md#upgrading-from-30) – what 3.1 changes
-8. [Best Practices: Instance Ownership](./BEST_PRACTICES.md#instance-ownership) –
+3. [Upgrading from 3.5](./README.md#upgrading-from-35) – what 3.6 changes
+4. [Upgrading from 3.4](./README.md#upgrading-from-34) – what 3.5 changes
+5. [Upgrading from 3.3](./README.md#upgrading-from-33) – what 3.4 changes
+6. [Upgrading from 3.2](./README.md#upgrading-from-32) – what 3.3 changes
+7. [Upgrading from 3.1](./README.md#upgrading-from-31) – what 3.2 changes
+8. [Upgrading from 3.0](./README.md#upgrading-from-30) – what 3.1 changes
+9. [Best Practices: Instance Ownership](./BEST_PRACTICES.md#instance-ownership) –
    what per-request instances change
 
 ### For Advanced Users

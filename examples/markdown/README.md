@@ -84,8 +84,9 @@ The Markdown is read by the extension's own parser, with
 `markdown(…)` goes before an extension whose output is no instance: with
 `[markdown(…), stores]`, `T` is at `instance.T`. After one whose output still
 is an instance, such as `[typedAccess, markdown(…)]`, it adds `T` to that
-output. It takes the place of `extension-html`, which adds a `T` of its own:
-an instance takes one of the two.
+output. Beside `extension-html` both render through one `T`: the format
+applied first renders every message the one after it leaves, and that one
+those its `match` takes, `[html(…), markdown({ …, match: [/^docs\./] })]` (from 3.1 of both).
 
 ## Run it
 
