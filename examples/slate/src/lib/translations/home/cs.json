@@ -1,0 +1,167 @@
+{
+  "badge": "@sveltekit-i18n/extension-slate",
+  "title": "Dokument s formátovaným textem v katalogu",
+  "lead": "Headless CMS jako Strapi posílá pole s formátovaným textem jako strom uzlů. <i18n.T> ho vykreslí jako elementy, které vytvoří Svelte podle mapy aplikace, bez jediného @html.",
+  "document": {
+    "title": "Dokument",
+    "label": "Tvoje jméno",
+    "note": "Každý kus textu ve stromu je samostatná zpráva: payload dostane každý z nich a to, co napíšeš, zůstane textem.",
+    "article": [
+      {
+        "type": "heading",
+        "level": 3,
+        "children": [
+          {
+            "type": "text",
+            "text": "Vítej, {{name}}"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Toto pole přišlo z editoru jako "
+          },
+          {
+            "type": "text",
+            "text": "strom",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": ", ne jako markup. Jeho odkazy vedou na "
+          },
+          {
+            "type": "link",
+            "url": "https://sveltekit-i18n.github.io/docs",
+            "children": [
+              {
+                "type": "text",
+                "text": "dokumentaci"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " a na "
+          },
+          {
+            "type": "link",
+            "url": "/",
+            "children": [
+              {
+                "type": "text",
+                "text": "stránku tohoto webu"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "format": "unordered",
+        "children": [
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "Nadpisy, odstavce a seznamy se vykreslí jako své elementy."
+              }
+            ]
+          },
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "Značky jako "
+              },
+              {
+                "type": "text",
+                "text": "kurzíva",
+                "italic": true
+              },
+              {
+                "type": "text",
+                "text": " a "
+              },
+              {
+                "type": "text",
+                "text": "kód",
+                "code": true
+              },
+              {
+                "type": "text",
+                "text": " se vykreslí jako své elementy."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fallback": {
+    "title": "Dokument, který jazyk nemá",
+    "note": "Němčina pod tímto klíčem dokument nemá, takže se celý vykreslí ze záložního jazyka, angličtiny, nikdy smíchaný s německým textem.",
+    "document": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Tento dokument existuje jen v angličtině a češtině."
+          }
+        ]
+      }
+    ]
+  },
+  "blocked": {
+    "title": "Co se nikdy nevykreslí",
+    "document": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Tento "
+          },
+          {
+            "type": "link",
+            "url": "javascript:alert(1)",
+            "children": [
+              {
+                "type": "text",
+                "text": "odkaz"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " nemá adresu a vložený prvek, který následuje, se vykreslí jen jako svůj text: "
+          },
+          {
+            "type": "embed",
+            "children": [
+              {
+                "type": "text",
+                "text": "vložené video"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Zablokovaná adresa i nenamapovaný uzel se nahlásí přes onReport: v logu serveru a v konzoli prohlížeče."
+  },
+  "string": {
+    "title": "Dokument není zpráva",
+    "text": "Dokument není zpráva: t() jeho klíč nebere, což je typová chyba, a každý jeho textový list je samostatný klíč."
+  }
+}

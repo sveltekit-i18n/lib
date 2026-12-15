@@ -1,0 +1,156 @@
+{
+  "badge": "@sveltekit-i18n/extension-slate",
+  "title": "Ein Rich-Text-Dokument im Katalog",
+  "lead": "Ein Headless CMS wie Strapi liefert ein Rich-Text-Feld als Baum von Knoten. <i18n.T> rendert diesen Baum als Elemente, die Svelte erzeugt, nach einer Abbildung der App, ganz ohne @html.",
+  "document": {
+    "title": "Ein Dokument",
+    "label": "Dein Name",
+    "note": "Jedes Stück Text im Baum ist eine eigene Nachricht: Der Payload erreicht jedes, und was du tippst, bleibt Text.",
+    "article": [
+      {
+        "type": "heading",
+        "level": 3,
+        "children": [
+          {
+            "type": "text",
+            "text": "Willkommen, {{name}}"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Dieses Feld kam aus dem Editor als "
+          },
+          {
+            "type": "text",
+            "text": "Baum",
+            "bold": true
+          },
+          {
+            "type": "text",
+            "text": ", nicht als Markup. Seine Links führen zur "
+          },
+          {
+            "type": "link",
+            "url": "https://sveltekit-i18n.github.io/docs",
+            "children": [
+              {
+                "type": "text",
+                "text": "Dokumentation"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " und zu einer "
+          },
+          {
+            "type": "link",
+            "url": "/",
+            "children": [
+              {
+                "type": "text",
+                "text": "Seite dieser Website"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "."
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "format": "unordered",
+        "children": [
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "Überschriften, Absätze und Listen werden als ihre Elemente gerendert."
+              }
+            ]
+          },
+          {
+            "type": "list-item",
+            "children": [
+              {
+                "type": "text",
+                "text": "Auszeichnungen wie "
+              },
+              {
+                "type": "text",
+                "text": "kursiv",
+                "italic": true
+              },
+              {
+                "type": "text",
+                "text": " und "
+              },
+              {
+                "type": "text",
+                "text": "Code",
+                "code": true
+              },
+              {
+                "type": "text",
+                "text": " werden als ihre Elemente gerendert."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fallback": {
+    "title": "Ein Dokument, das der Sprache fehlt",
+    "note": "Deutsch hat unter diesem Schlüssel kein Dokument, also wird es ganz aus der Ersatzsprache Englisch gerendert, nie mit deutschem Text gemischt."
+  },
+  "blocked": {
+    "title": "Was nie gerendert wird",
+    "document": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Dieser "
+          },
+          {
+            "type": "link",
+            "url": "javascript:alert(1)",
+            "children": [
+              {
+                "type": "text",
+                "text": "Link"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " hat keine Adresse, und die folgende Einbettung wird nur als ihr Text gerendert: "
+          },
+          {
+            "type": "embed",
+            "children": [
+              {
+                "type": "text",
+                "text": "ein eingebettetes Video"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Die blockierte Adresse und der nicht abgebildete Knoten werden über onReport gemeldet: im Log des Servers und in der Konsole des Browsers."
+  },
+  "string": {
+    "title": "Ein Dokument ist keine Nachricht",
+    "text": "Ein Dokument ist keine Nachricht: t() nimmt seinen Schlüssel nicht, das ist ein Typfehler, und jedes seiner Textblätter ist ein eigener Schlüssel."
+  }
+}

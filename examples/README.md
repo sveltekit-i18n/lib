@@ -139,6 +139,15 @@ nothing is deployed that could drift from what is in this repository.
   a backslash break per usage, and what stays text and is reported
 - one page, `@sveltejs/adapter-node`
 
+[`slate`](./slate) — a rich-text document as a CMS delivers it, rendered as elements · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/slate?startScript=dev&file=src/lib/translations/index.ts)
+- [`@sveltekit-i18n/extension-slate`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate)
+  in the config handed to `defineI18n()`: `<i18n.T key="…" />` renders the
+  document a key holds, and `@sveltekit-i18n/typegen`'s `documents` types it
+- a payload in every text leaf, a link rendered as a component, a document
+  the locale lacks rendered from the fallback locale, and what is dropped and
+  reported
+- one page, `@sveltejs/adapter-node`
+
 ## How to use an example
 
 Copy the directory out of this repository and install:

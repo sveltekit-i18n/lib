@@ -22,6 +22,7 @@ export const EXAMPLES = [
   { name: 'typed-access', group: 'extensions', adapter: 'node' },
   { name: 'html', group: 'extensions', adapter: 'node' },
   { name: 'markdown', group: 'extensions', adapter: 'node' },
+  { name: 'slate', group: 'extensions', adapter: 'node' },
 ];
 
 const STACKBLITZ = REPO.replace('https://github.com/', 'https://stackblitz.com/github/');
