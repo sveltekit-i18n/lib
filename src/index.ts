@@ -17,6 +17,10 @@ export type { Config, Cst, Modifier, Parser, Report };
 // parser object, so a bundle that reaches neither drops both.
 export { cst, extractParamsFactory } from '@sveltekit-i18n/parser-curly';
 
+// The format's own `Parser` namespace, through which a declaration TypeScript
+// emits for an instance names the payload types the parser spells as its own.
+export type { FormatParser } from '@sveltekit-i18n/parser-curly';
+
 // Everything the core exports, so nothing this package builds on has to be
 // installed beside it. `Config` and `Parser` already name this package's own
 // types, so the core's namespaces of those names carry a `Base` prefix.

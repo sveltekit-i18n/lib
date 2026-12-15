@@ -38,8 +38,18 @@ describe('the declarations an app emits', () => {
     expect(await emit('tests/types/declarations')).toEqual(new Set(['sveltekit-i18n']));
   }, 60_000);
 
+  // A member typed by the instance's payload, spelled again by the extension
+  // after it, as `[markdown(options), stores]` does.
+  it('name this package alone for an instance whose extensions spell its payload', async () => {
+    expect(await emit('tests/types/declarations-extensions')).toEqual(new Set(['sveltekit-i18n']));
+  }, 60_000);
+
   it('name this package alone for the wiring of a program that imports `/kit` alone', async () => {
     expect(await emit('tests/types/declarations-kit')).toEqual(new Set(['sveltekit-i18n', 'sveltekit-i18n/kit']));
+  }, 60_000);
+
+  it('name this package alone for the wiring of a program whose extensions spell its payload', async () => {
+    expect(await emit('tests/types/declarations-kit-extensions')).toEqual(new Set(['sveltekit-i18n', 'sveltekit-i18n/kit']));
   }, 60_000);
 
   it('name this package alone for a helper of a program that imports `/utils` alone', async () => {
