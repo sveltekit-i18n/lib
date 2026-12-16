@@ -31,6 +31,8 @@ jobs:
       lint: pnpm exec eslint .
       typescript-6: pnpm run typecheck && pnpm exec vitest run
       typescript-7: pnpm exec vitest run tests/specs/registry.spec.ts tests/specs/declarations.spec.ts
+      # On macOS and Windows, after the build: one basic pass of the suite.
+      smoke: pnpm exec vitest run tests/specs/index.spec.ts
       # `bun x` resolves the binary but runs it on Node; `--bun` is what puts
       # the suite on Bun's own runtime.
       bun: bun --bun x vitest run
