@@ -286,24 +286,24 @@ renders, and the rich-text documents `extension-slate`,
   (`npx sv add "@sveltekit-i18n"`)
   ([releases](https://github.com/sveltekit-i18n/sv/releases))
 - **[Extensions](https://github.com/sveltekit-i18n/extensions)** – official
-  adapters for the `config.extensions` pipe:
-  **[@sveltekit-i18n/extension-stores](https://github.com/sveltekit-i18n/extensions/tree/master/extension-stores)**
-  (the `$t` / `$locale` / `$loading` surface),
-  **[@sveltekit-i18n/extension-typed-access](https://github.com/sveltekit-i18n/extensions/tree/master/extension-typed-access)**
-  (keys as members of `t`),
-  **[@sveltekit-i18n/extension-html](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html)**
-  (markup in a message, rendered as elements and Svelte components),
-  **[@sveltekit-i18n/extension-markdown](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)**
-  (Markdown in a message, rendered the same way) and the rich-text documents
-  a CMS delivers, rendered the same way:
-  **[@sveltekit-i18n/extension-slate](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate)**
-  (Slate, Strapi's Blocks),
-  **[@sveltekit-i18n/extension-portable-text](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text)**
-  (Sanity),
-  **[@sveltekit-i18n/extension-prosemirror](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror)**
-  (Tiptap, Storyblok) and
-  **[@sveltekit-i18n/extension-contentful](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful)**
-  ([releases](https://github.com/sveltekit-i18n/extensions/releases))
+  adapters for the `config.extensions` pipe
+  ([releases](https://github.com/sveltekit-i18n/extensions/releases)):
+  - **[@sveltekit-i18n/extension-stores](https://github.com/sveltekit-i18n/extensions/tree/master/extension-stores)** – the `$t` / `$locale` /
+    `$loading` surface
+  - **[@sveltekit-i18n/extension-typed-access](https://github.com/sveltekit-i18n/extensions/tree/master/extension-typed-access)** – keys as
+    members of `t`
+  - **[@sveltekit-i18n/extension-html](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html)** – markup in a message,
+    rendered as elements and Svelte components
+  - **[@sveltekit-i18n/extension-markdown](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)** – Markdown in a
+    message, rendered the same way
+  - **[@sveltekit-i18n/extension-slate](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate)** – Slate documents a CMS
+    delivers (Strapi's Blocks), rendered the same way
+  - **[@sveltekit-i18n/extension-portable-text](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text)** – Portable
+    Text documents (Sanity), rendered the same way
+  - **[@sveltekit-i18n/extension-prosemirror](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror)** – ProseMirror
+    documents (Tiptap, Storyblok), rendered the same way
+  - **[@sveltekit-i18n/extension-contentful](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful)** – Contentful Rich
+    Text documents, rendered the same way
 - **[Curly Message Format](https://curlymessage.dev)** – the message
   format specification
 
