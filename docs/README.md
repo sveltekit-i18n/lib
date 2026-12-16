@@ -91,7 +91,7 @@ test a value; the caveat is documented rather than fixed.
 
 ## Installation and packaging
 
-In a SvelteKit 3 project, `npx sv add @sveltekit-i18n` runs the
+In a SvelteKit 3 project, `npx sv add "@sveltekit-i18n"` runs the
 [Svelte CLI add-on](https://github.com/sveltekit-i18n/sv), which installs the
 packages and writes the wiring the [Getting Started guide](./GETTING_STARTED.md)
 walks through. By hand:
@@ -2889,7 +2889,7 @@ spelling of the route it hands the loaders. What to check:
   system, for an app built on `@sveltekit-i18n/base`.
   [`@sveltekit-i18n/sv`](https://github.com/sveltekit-i18n/sv) 1.0 is new: a
   [Svelte CLI](https://svelte.dev/docs/cli) add-on,
-  `npx sv add @sveltekit-i18n`, that sets sveltekit-i18n up in a SvelteKit 3
+  `npx sv add "@sveltekit-i18n"`, that sets sveltekit-i18n up in a SvelteKit 3
   project — the dependencies, the translations, the `sveltekit-i18n/kit`
   wiring and, if you want them, typed keys and a demo page. Its next release
   adds `fluent` to its formats, `markdown` to its extensions and `translated`

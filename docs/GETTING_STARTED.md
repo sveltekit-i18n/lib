@@ -44,7 +44,7 @@ App](#your-first-multilingual-app) walks through: the translations,
 `src/lib/i18n`, the hooks, the layouts and `app.html`.
 
 ```bash
-npx sv add @sveltekit-i18n
+npx sv add "@sveltekit-i18n"
 ```
 
 To install it by hand instead:

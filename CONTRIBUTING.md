@@ -27,7 +27,7 @@ The `sveltekit-i18n` ecosystem consists of six separate repositories:
 - **[@sveltekit-i18n/parsers](https://github.com/sveltekit-i18n/parsers)** – the message parsers, `parser-curly` (the one this package wires), `parser-icu`, `parser-mf2`, `parser-i18next` and `parser-fluent`
 - **[@sveltekit-i18n/extensions](https://github.com/sveltekit-i18n/extensions)** – official extensions for the core's `config.extensions` pipe: `extension-stores`, which brings back the Svelte-store surface of v2 (`$t`, `$locale`, `$loading`), `extension-typed-access`, which reads keys as members of `t`, `extension-html`, which renders the markup a message carries as elements and Svelte components, `extension-markdown`, which renders the Markdown a message carries the same way, and `extension-slate`, `extension-portable-text`, `extension-prosemirror` and `extension-contentful`, which render the rich-text documents a CMS delivers the same way
 - **[@sveltekit-i18n/typegen](https://github.com/sveltekit-i18n/typegen)** – the Vite plugin that generates the `schema` type from an app's own translations
-- **[@sveltekit-i18n/sv](https://github.com/sveltekit-i18n/sv)** – the [Svelte CLI](https://svelte.dev/docs/cli) add-on that sets sveltekit-i18n up in a SvelteKit project: `npx sv add @sveltekit-i18n`
+- **[@sveltekit-i18n/sv](https://github.com/sveltekit-i18n/sv)** – the [Svelte CLI](https://svelte.dev/docs/cli) add-on that sets sveltekit-i18n up in a SvelteKit project: `npx sv add "@sveltekit-i18n"`
 
 This repository is what most users install, and it hosts the **shared issue tracker, documentation and examples for the whole family** – issues for `base`, `parsers`, `extensions`, `typegen` and `sv` are filed here too. Behavioural changes, however, usually belong in the repository that owns the behaviour: this package is thin wiring (see [Architecture Overview](#architecture-overview)).
 
@@ -495,7 +495,7 @@ See the [Architecture Documentation](./docs/ARCHITECTURE.md), the [API reference
 
 **Project setup (@sveltekit-i18n/sv):**
 - Repository: https://github.com/sveltekit-i18n/sv
-- Contribute here for: the `npx sv add @sveltekit-i18n` add-on – its options, the files it creates and how it merges into a project's own hooks, loads and params
+- Contribute here for: the `npx sv add "@sveltekit-i18n"` add-on – its options, the files it creates and how it merges into a project's own hooks, loads and params
 
 Each repository has its own code and CI; issues and discussions for all of them live in [this repository's tracker](https://github.com/sveltekit-i18n/lib/issues).
 
