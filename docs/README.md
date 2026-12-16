@@ -2740,7 +2740,8 @@ A 3.5 config loads in 3.6 as it is. What to check:
   fallback.`); with a map they name the locales it lists. A custom logger that
   matches on the text has to follow.
 - **A `fallbackLocale` map needs `@sveltekit-i18n/typegen` 3.2.** 3.1 reads
-  the map as a locale and generates no keys.
+  the map as a locale, so without an `initLocale` it generates no keys: set
+  the plugin's `referenceLocale`, or update typegen to 3.2.
 - **`@sveltekit-i18n/typegen` 3.1 reads no `defaultLocale`.** An app that
   moves its `initLocale` there and stays on typegen 3.1 derives the schema
   from its `fallbackLocale`, else from the first locale the config names,

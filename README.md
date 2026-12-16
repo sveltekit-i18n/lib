@@ -445,7 +445,7 @@ A 3.5 config loads in 3.6 as it is. What to check:
   pass negotiates against: 3.5 answered with the default whatever the visitor
   refused. A refusal in one of the two also keeps the other's `*` and its
   `defaultLocale` keys from the locale. See
-  [Which locale](./docs/README.md#which-locale).
+  [Which locale](https://github.com/sveltekit-i18n/lib/blob/master/docs/README.md#which-locale).
 - **`Loader.Route` takes a function.** A loader route may now be a predicate,
   so code that reads the routes of a loader off its types and calls `test` on
   every route that is neither a string nor a `RegExp` no longer compiles: it
@@ -455,7 +455,8 @@ A 3.5 config loads in 3.6 as it is. What to check:
   fallback.`); with a map they name the locales it lists. A custom logger that
   matches on the text has to follow.
 - **A `fallbackLocale` map needs `@sveltekit-i18n/typegen` 3.2.** 3.1 reads
-  the map as a locale and generates no keys.
+  the map as a locale, so without an `initLocale` it generates no keys: set
+  the plugin's `referenceLocale`, or update typegen to 3.2.
 - **`@sveltekit-i18n/typegen` 3.1 reads no `defaultLocale`.** An app that
   moves its `initLocale` there and stays on typegen 3.1 derives the schema
   from its `fallbackLocale`, else from the first locale the config names,
@@ -792,6 +793,7 @@ application-shaped — an adapter, a `vite.config.ts`, a route tree:
 - [Typed access](https://github.com/sveltekit-i18n/lib/tree/master/examples/typed-access) – keys as members of `t`, through `extension-typed-access`
 - [HTML](https://github.com/sveltekit-i18n/lib/tree/master/examples/html) – markup in a message rendered as elements, through `extension-html`
 - [Markdown](https://github.com/sveltekit-i18n/lib/tree/master/examples/markdown) – Markdown in a message rendered as elements, through `extension-markdown`
+- [Translations from a CMS](https://github.com/sveltekit-i18n/lib/tree/master/examples/cms-prerender) – namespaces read from a CMS at build time through a remote `prerender` function, static
 - [All examples](https://github.com/sveltekit-i18n/lib/tree/master/examples) – complete list
 
 Everything that is really three lines of configuration — message formats,
