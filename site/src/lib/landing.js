@@ -1,4 +1,4 @@
-export const INSTALL = `npx sv add @sveltekit-i18n
+export const INSTALL = `npx sv add "@sveltekit-i18n"
 
 # or by hand:
 npm install sveltekit-i18n

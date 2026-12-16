@@ -33,7 +33,7 @@ walks through: the translations, `src/lib/i18n`, the hooks, the layouts and
 `app.html`.
 
 ```bash
-npx sv add @sveltekit-i18n
+npx sv add "@sveltekit-i18n"
 ```
 
 To install it by hand instead:
@@ -595,7 +595,7 @@ New:
   system, for an app built on `@sveltekit-i18n/base`.
   [`@sveltekit-i18n/sv`](https://github.com/sveltekit-i18n/sv) 1.0 is new: a
   [Svelte CLI](https://svelte.dev/docs/cli) add-on,
-  `npx sv add @sveltekit-i18n`, that sets sveltekit-i18n up in a SvelteKit 3
+  `npx sv add "@sveltekit-i18n"`, that sets sveltekit-i18n up in a SvelteKit 3
   project — the dependencies, the translations, the `sveltekit-i18n/kit`
   wiring and, if you want them, typed keys and a demo page. Its next release
   adds `fluent` to its formats, `markdown` to its extensions and `translated`

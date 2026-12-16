@@ -281,7 +281,7 @@ renders, and the Slate documents `extension-slate` renders.
   ([releases](https://github.com/sveltekit-i18n/typegen/releases))
 - **[@sveltekit-i18n/sv](https://github.com/sveltekit-i18n/sv)** – the Svelte
   CLI add-on that sets sveltekit-i18n up in a SvelteKit project
-  (`npx sv add @sveltekit-i18n`)
+  (`npx sv add "@sveltekit-i18n"`)
   ([releases](https://github.com/sveltekit-i18n/sv/releases))
 - **[Extensions](https://github.com/sveltekit-i18n/extensions)** – official
   adapters for the `config.extensions` pipe:
