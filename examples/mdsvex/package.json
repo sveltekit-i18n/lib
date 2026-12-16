@@ -17,7 +17,7 @@
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
-    "@sveltekit-i18n/typegen": "^3.1.2",
+    "@sveltekit-i18n/typegen": "^3.2.0",
     "mdsvex": "^1.2.0",
     "svelte": "^5.61.0",
     "svelte-check": "^4.8.0",
