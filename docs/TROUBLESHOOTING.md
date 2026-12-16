@@ -511,7 +511,7 @@ Node `>=22` and Svelte `>=5` are required; the Svelte peer dependency is not opt
 - ``TypeError: html is a factory of the options: put `html({ onReport })` in `extensions`.``
 - the same two from `markdown()`, `slate()`, `portableText()`, `prosemirror()` and `contentful()`, with its name in `html`'s place
 - ``TypeError: markdown() without `match` takes every message, so the formats before it would render none: put it first in the pipe, or give it a `match`.`` (or `html()`)
-- ``TypeError: markdown() adds `T` to an instance whose `T` it cannot render with: another extension added it, or a version of extension-html or extension-markdown that does not compose. Update both packages to versions that compose.`` (or `html()`)
+- ``TypeError: markdown() adds `T` to an instance whose `T` it cannot render with: another extension added it, or a format extension at a version that does not compose. Update the format extensions to versions that compose.``, or the same from `html()`, `slate()`, `portableText()`, `prosemirror()` and `contentful()`
 - ``TypeError: markdown() adds `T` to an instance that has one from another extension: extension-html and extension-markdown each render a whole message, so use one.``, from a version before 3.1
 
 **Cause:**
