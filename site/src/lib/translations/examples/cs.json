@@ -67,6 +67,18 @@
     "slate": {
       "title": "Slate",
       "text": "Dokument s formátovaným textem, jak ho posílá CMS, vykreslený jako elementy: komponenta T z extension-slate, payload v každém textovém listu, odkaz namapovaný na komponentu, dokument, který jazyk nemá, vykreslený ze záložního jazyka, a co se nikdy nevykreslí."
+    },
+    "portable-text": {
+      "title": "Portable Text",
+      "text": "Dokument Portable Text, jak ho posílá Sanity, vykreslený jako elementy: komponenta T z extension-portable-text, payload v každém spanu, odkaz namapovaný na komponentu, dokument, který jazyk nemá, vykreslený ze záložního jazyka, a co se nikdy nevykreslí."
+    },
+    "prosemirror": {
+      "title": "ProseMirror",
+      "text": "Dokument ProseMirror, jak ho ukládá Tiptap a Storyblok, vykreslený jako elementy: komponenta T z extension-prosemirror, payload v každém textovém uzlu, odkaz namapovaný na komponentu, dokument, který jazyk nemá, vykreslený ze záložního jazyka, a co se nikdy nevykreslí."
+    },
+    "contentful": {
+      "title": "Contentful",
+      "text": "Dokument Contentful Rich Text vykreslený jako elementy: komponenta T z extension-contentful, payload v každém textovém uzlu, hyperlink namapovaný na komponentu, dokument, který jazyk nemá, vykreslený ze záložního jazyka, a co se nikdy nevykreslí."
     }
   },
   "group": {

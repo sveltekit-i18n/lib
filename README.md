@@ -794,6 +794,9 @@ application-shaped — an adapter, a `vite.config.ts`, a route tree:
 - [HTML](https://github.com/sveltekit-i18n/lib/tree/master/examples/html) – markup in a message rendered as elements, through `extension-html`
 - [Markdown](https://github.com/sveltekit-i18n/lib/tree/master/examples/markdown) – Markdown in a message rendered as elements, through `extension-markdown`
 - [Slate](https://github.com/sveltekit-i18n/lib/tree/master/examples/slate) – a rich-text document as a CMS delivers it, rendered as elements, through `extension-slate`
+- [Portable Text](https://github.com/sveltekit-i18n/lib/tree/master/examples/portable-text) – a Portable Text document as Sanity delivers it, rendered as elements, through `extension-portable-text`
+- [ProseMirror](https://github.com/sveltekit-i18n/lib/tree/master/examples/prosemirror) – a ProseMirror document as Tiptap and Storyblok store it, rendered as elements, through `extension-prosemirror`
+- [Contentful](https://github.com/sveltekit-i18n/lib/tree/master/examples/contentful) – a Contentful Rich Text document, rendered as elements, through `extension-contentful`
 - [Translations from a CMS](https://github.com/sveltekit-i18n/lib/tree/master/examples/cms-prerender) – namespaces read from a CMS at build time through a remote `prerender` function, static
 - [All examples](https://github.com/sveltekit-i18n/lib/tree/master/examples) – complete list
 

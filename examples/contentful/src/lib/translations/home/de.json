@@ -1,0 +1,240 @@
+{
+  "badge": "@sveltekit-i18n/extension-contentful",
+  "title": "Ein Contentful-Rich-Text-Dokument im Katalog",
+  "lead": "Contentful liefert ein Rich-Text-Feld als Dokument aus Knoten, bis zu Textknoten, die den Wert tragen. <i18n.T> rendert es als Elemente, die Svelte erzeugt, nach einer Abbildung der App, ganz ohne @html.",
+  "document": {
+    "title": "Ein Dokument",
+    "label": "Dein Name",
+    "note": "Jedes Stück Text im Dokument ist eine eigene Nachricht: Der Payload erreicht jedes, und was du tippst, bleibt Text.",
+    "article": {
+      "nodeType": "document",
+      "data": {},
+      "content": [
+        {
+          "nodeType": "heading-3",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "Willkommen, {{name}}",
+              "marks": [],
+              "data": {}
+            }
+          ]
+        },
+        {
+          "nodeType": "paragraph",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "Dieses Feld kam aus dem Editor als ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "text",
+              "value": "Daten",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "nodeType": "text",
+              "value": ", nicht als Markup. Seine Links führen zur ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "hyperlink",
+              "data": {
+                "uri": "https://sveltekit-i18n.github.io/docs"
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "Dokumentation",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "text",
+              "value": " und zu einer ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "hyperlink",
+              "data": {
+                "uri": "/"
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "Seite dieser Website",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "text",
+              "value": ".",
+              "marks": [],
+              "data": {}
+            }
+          ]
+        },
+        {
+          "nodeType": "unordered-list",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "list-item",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Überschriften, Absätze und Listen werden als ihre Elemente gerendert.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "nodeType": "list-item",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Auszeichnungen wie ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "kursiv",
+                      "marks": [
+                        {
+                          "type": "italic"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": " und ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "Code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": " werden als ihre Elemente gerendert.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "title": "Ein Dokument, das der Sprache fehlt",
+    "note": "Deutsch hat unter diesem Schlüssel kein Dokument, also wird es ganz aus der Ersatzsprache Englisch gerendert, nie mit deutschem Text gemischt."
+  },
+  "blocked": {
+    "title": "Was nie gerendert wird",
+    "document": {
+      "nodeType": "document",
+      "data": {},
+      "content": [
+        {
+          "nodeType": "paragraph",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "Dieser ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "hyperlink",
+              "data": {
+                "uri": "javascript:alert(1)"
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "Link",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "text",
+              "value": " hat keine Adresse, und der folgende Link auf einen Eintrag, eine Referenz ohne Vorgabe, wird nur als sein Text gerendert: ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "entry-hyperlink",
+              "data": {
+                "target": {
+                  "sys": {
+                    "type": "Link",
+                    "linkType": "Entry",
+                    "id": "about"
+                  }
+                }
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "ein Eintrag des Space",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "note": "Die blockierte Adresse und die nicht abgebildete Referenz werden über onReport gemeldet: im Log des Servers und in der Konsole des Browsers."
+  },
+  "string": {
+    "title": "Ein Dokument ist keine Nachricht",
+    "text": "Ein Dokument ist keine Nachricht: t() nimmt seinen Schlüssel nicht, das ist ein Typfehler, und der Wert jedes seiner Textknoten ist ein eigener Schlüssel."
+  }
+}

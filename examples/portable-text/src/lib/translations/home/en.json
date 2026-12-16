@@ -1,0 +1,230 @@
+{
+  "badge": "@sveltekit-i18n/extension-portable-text",
+  "title": "A Portable Text document in a catalogue",
+  "lead": "Sanity delivers a rich-text field as Portable Text: a list of blocks whose spans carry the text. <i18n.T> renders it as elements Svelte creates, from a map the app controls, with no @html anywhere.",
+  "document": {
+    "title": "A document",
+    "label": "Your name",
+    "note": "Each piece of text in the document is a message of its own: the payload reaches every one, and what you type stays text.",
+    "article": [
+      {
+        "_type": "block",
+        "_key": "k2",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k1",
+            "text": "Welcome, {{name}}",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "k12",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "k6",
+            "href": "https://sveltekit-i18n.github.io/docs"
+          },
+          {
+            "_type": "link",
+            "_key": "k9",
+            "href": "/"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k3",
+            "text": "This field came from the editor as ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k4",
+            "text": "data",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k5",
+            "text": ", not as markup. Its links lead to the ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k7",
+            "text": "documentation",
+            "marks": [
+              "k6"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k8",
+            "text": " and to a ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k10",
+            "text": "page of this site",
+            "marks": [
+              "k9"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k11",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "k14",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k13",
+            "text": "Headings, paragraphs and lists render as their elements.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "k20",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k15",
+            "text": "Marks such as ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k16",
+            "text": "italic",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k17",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k18",
+            "text": "code",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k19",
+            "text": " render as theirs.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  "fallback": {
+    "title": "A document the locale lacks",
+    "note": "German holds no document under this key, so it renders whole from the fallback locale, English, never mixed with German text.",
+    "document": [
+      {
+        "_type": "block",
+        "_key": "k2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k1",
+            "text": "This document exists in English and Czech only.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  "blocked": {
+    "title": "What never renders",
+    "document": [
+      {
+        "_type": "block",
+        "_key": "k7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "k2",
+            "href": "javascript:alert(1)"
+          },
+          {
+            "_type": "footnote",
+            "_key": "k5",
+            "note": "about"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k1",
+            "text": "This ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k3",
+            "text": "link",
+            "marks": [
+              "k2"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k4",
+            "text": " has no address, and the annotation that follows, a type of the app's own that nothing maps, renders as its text alone: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k6",
+            "text": "a footnote",
+            "marks": [
+              "k5"
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "The blocked address and the unmapped annotation are reported through onReport: in the server's log, and in the browser's console."
+  },
+  "string": {
+    "title": "A document is no message",
+    "text": "A document is no message: t() does not take its key, which is a type error, and the text of each of its spans is a key of its own."
+  }
+}

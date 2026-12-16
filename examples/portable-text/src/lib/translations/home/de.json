@@ -1,0 +1,214 @@
+{
+  "badge": "@sveltekit-i18n/extension-portable-text",
+  "title": "Ein Portable-Text-Dokument im Katalog",
+  "lead": "Sanity liefert ein Rich-Text-Feld als Portable Text: eine Liste von Blöcken, deren Spans den Text tragen. <i18n.T> rendert sie als Elemente, die Svelte erzeugt, nach einer Abbildung der App, ganz ohne @html.",
+  "document": {
+    "title": "Ein Dokument",
+    "label": "Dein Name",
+    "note": "Jedes Stück Text im Dokument ist eine eigene Nachricht: Der Payload erreicht jedes, und was du tippst, bleibt Text.",
+    "article": [
+      {
+        "_type": "block",
+        "_key": "k2",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k1",
+            "text": "Willkommen, {{name}}",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "k12",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "k6",
+            "href": "https://sveltekit-i18n.github.io/docs"
+          },
+          {
+            "_type": "link",
+            "_key": "k9",
+            "href": "/"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k3",
+            "text": "Dieses Feld kam aus dem Editor als ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k4",
+            "text": "Daten",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k5",
+            "text": ", nicht als Markup. Seine Links führen zur ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k7",
+            "text": "Dokumentation",
+            "marks": [
+              "k6"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k8",
+            "text": " und zu einer ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k10",
+            "text": "Seite dieser Website",
+            "marks": [
+              "k9"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k11",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "k14",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k13",
+            "text": "Überschriften, Absätze und Listen werden als ihre Elemente gerendert.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "k20",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k15",
+            "text": "Auszeichnungen wie ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k16",
+            "text": "kursiv",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k17",
+            "text": " und ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k18",
+            "text": "Code",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k19",
+            "text": " werden als ihre Elemente gerendert.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  "fallback": {
+    "title": "Ein Dokument, das der Sprache fehlt",
+    "note": "Deutsch hat unter diesem Schlüssel kein Dokument, also wird es ganz aus der Ersatzsprache Englisch gerendert, nie mit deutschem Text gemischt."
+  },
+  "blocked": {
+    "title": "Was nie gerendert wird",
+    "document": [
+      {
+        "_type": "block",
+        "_key": "k7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "k2",
+            "href": "javascript:alert(1)"
+          },
+          {
+            "_type": "footnote",
+            "_key": "k5",
+            "note": "about"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k1",
+            "text": "Dieser ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k3",
+            "text": "Link",
+            "marks": [
+              "k2"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k4",
+            "text": " hat keine Adresse, und die folgende Annotation, ein eigener Typ der App, den nichts abbildet, wird nur als ihr Text gerendert: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k6",
+            "text": "eine Fußnote",
+            "marks": [
+              "k5"
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Die blockierte Adresse und die nicht abgebildete Annotation werden über onReport gemeldet: im Log des Servers und in der Konsole des Browsers."
+  },
+  "string": {
+    "title": "Ein Dokument ist keine Nachricht",
+    "text": "Ein Dokument ist keine Nachricht: t() nimmt seinen Schlüssel nicht, das ist ein Typfehler, und der Text jedes seiner Spans ist ein eigener Schlüssel."
+  }
+}

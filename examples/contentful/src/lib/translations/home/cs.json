@@ -1,0 +1,258 @@
+{
+  "badge": "@sveltekit-i18n/extension-contentful",
+  "title": "Dokument Contentful Rich Text v katalogu",
+  "lead": "Contentful posílá pole Rich Text jako dokument uzlů až k textovým uzlům, které nesou hodnotu. <i18n.T> ho vykreslí jako elementy, které vytvoří Svelte podle mapy aplikace, bez jediného @html.",
+  "document": {
+    "title": "Dokument",
+    "label": "Tvoje jméno",
+    "note": "Každý kus textu v dokumentu je samostatná zpráva: payload dostane každý z nich a to, co napíšeš, zůstane textem.",
+    "article": {
+      "nodeType": "document",
+      "data": {},
+      "content": [
+        {
+          "nodeType": "heading-3",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "Vítej, {{name}}",
+              "marks": [],
+              "data": {}
+            }
+          ]
+        },
+        {
+          "nodeType": "paragraph",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "Toto pole přišlo z editoru jako ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "text",
+              "value": "data",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "nodeType": "text",
+              "value": ", ne jako markup. Jeho odkazy vedou na ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "hyperlink",
+              "data": {
+                "uri": "https://sveltekit-i18n.github.io/docs"
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "dokumentaci",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "text",
+              "value": " a na ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "hyperlink",
+              "data": {
+                "uri": "/"
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "stránku tohoto webu",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "text",
+              "value": ".",
+              "marks": [],
+              "data": {}
+            }
+          ]
+        },
+        {
+          "nodeType": "unordered-list",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "list-item",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Nadpisy, odstavce a seznamy se vykreslí jako své elementy.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "nodeType": "list-item",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Značky jako ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "kurzíva",
+                      "marks": [
+                        {
+                          "type": "italic"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": " a ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "kód",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": " se vykreslí jako své elementy.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "title": "Dokument, který jazyk nemá",
+    "note": "Němčina pod tímto klíčem dokument nemá, takže se celý vykreslí ze záložního jazyka, angličtiny, nikdy smíchaný s německým textem.",
+    "document": {
+      "nodeType": "document",
+      "data": {},
+      "content": [
+        {
+          "nodeType": "paragraph",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "Tento dokument existuje jen v angličtině a češtině.",
+              "marks": [],
+              "data": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "blocked": {
+    "title": "Co se nikdy nevykreslí",
+    "document": {
+      "nodeType": "document",
+      "data": {},
+      "content": [
+        {
+          "nodeType": "paragraph",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "Tento ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "hyperlink",
+              "data": {
+                "uri": "javascript:alert(1)"
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "odkaz",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "text",
+              "value": " nemá adresu a odkaz na záznam, který následuje, reference bez výchozí podoby, se vykreslí jen jako svůj text: ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "entry-hyperlink",
+              "data": {
+                "target": {
+                  "sys": {
+                    "type": "Link",
+                    "linkType": "Entry",
+                    "id": "about"
+                  }
+                }
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "záznam prostoru",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "note": "Zablokovaná adresa i nenamapovaná reference se nahlásí přes onReport: v logu serveru a v konzoli prohlížeče."
+  },
+  "string": {
+    "title": "Dokument není zpráva",
+    "text": "Dokument není zpráva: t() jeho klíč nebere, což je typová chyba, a hodnota každého jeho textového uzlu je samostatný klíč."
+  }
+}

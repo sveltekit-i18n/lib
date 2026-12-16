@@ -1,0 +1,194 @@
+{
+  "badge": "@sveltekit-i18n/extension-prosemirror",
+  "title": "Ein ProseMirror-Dokument im Katalog",
+  "lead": "Tiptap und Storyblok speichern ein Rich-Text-Feld als ProseMirror-Dokument: Knoten, über ihren content verschachtelt, bis zu Textknoten. <i18n.T> rendert es als Elemente, die Svelte erzeugt, nach einer Abbildung der App, ganz ohne @html.",
+  "document": {
+    "title": "Ein Dokument",
+    "label": "Dein Name",
+    "note": "Jedes Stück Text im Dokument ist eine eigene Nachricht: Der Payload erreicht jedes, und was du tippst, bleibt Text.",
+    "article": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 3
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Willkommen, {{name}}"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Dieses Feld kam aus dem Editor als "
+            },
+            {
+              "type": "text",
+              "text": "Daten",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": ", nicht als Markup. Seine Links führen zur "
+            },
+            {
+              "type": "text",
+              "text": "Dokumentation",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://sveltekit-i18n.github.io/docs",
+                    "target": null
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " und zu einer "
+            },
+            {
+              "type": "text",
+              "text": "Seite dieser Website",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "/",
+                    "target": null
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Überschriften, Absätze und Listen werden als ihre Elemente gerendert."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Auszeichnungen wie "
+                    },
+                    {
+                      "type": "text",
+                      "text": "kursiv",
+                      "marks": [
+                        {
+                          "type": "italic"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " und "
+                    },
+                    {
+                      "type": "text",
+                      "text": "Code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " werden als ihre Elemente gerendert."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "title": "Ein Dokument, das der Sprache fehlt",
+    "note": "Deutsch hat unter diesem Schlüssel kein Dokument, also wird es ganz aus der Ersatzsprache Englisch gerendert, nie mit deutschem Text gemischt."
+  },
+  "blocked": {
+    "title": "Was nie gerendert wird",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Dieser "
+            },
+            {
+              "type": "text",
+              "text": "Link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "javascript:alert(1)",
+                    "target": null
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " hat keine Adresse, und die folgende Hervorhebung, eine Auszeichnung, die die Vorgaben nicht lesen, wird nur als ihr Text gerendert: "
+            },
+            {
+              "type": "text",
+              "text": "hervorgehobener Text",
+              "marks": [
+                {
+                  "type": "highlight"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "note": "Die blockierte Adresse und die nicht abgebildete Auszeichnung werden über onReport gemeldet: im Log des Servers und in der Konsole des Browsers."
+  },
+  "string": {
+    "title": "Ein Dokument ist keine Nachricht",
+    "text": "Ein Dokument ist keine Nachricht: t() nimmt seinen Schlüssel nicht, das ist ein Typfehler, und der Text jedes seiner Textknoten ist ein eigener Schlüssel."
+  }
+}

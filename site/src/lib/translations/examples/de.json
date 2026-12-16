@@ -67,6 +67,18 @@
     "slate": {
       "title": "Slate",
       "text": "Ein Rich-Text-Dokument, wie es ein CMS liefert, als Elemente: die T-Komponente von extension-slate, ein Payload in jedem Textblatt, ein Link als Komponente, ein Dokument, das der Sprache fehlt, aus der Ersatzsprache gerendert, und was nie gerendert wird."
+    },
+    "portable-text": {
+      "title": "Portable Text",
+      "text": "Ein Portable-Text-Dokument, wie Sanity es liefert, als Elemente: die T-Komponente von extension-portable-text, ein Payload in jedem Span, ein Link als Komponente, ein Dokument, das der Sprache fehlt, aus der Ersatzsprache gerendert, und was nie gerendert wird."
+    },
+    "prosemirror": {
+      "title": "ProseMirror",
+      "text": "Ein ProseMirror-Dokument, wie Tiptap und Storyblok es speichern, als Elemente: die T-Komponente von extension-prosemirror, ein Payload in jedem Textknoten, ein Link als Komponente, ein Dokument, das der Sprache fehlt, aus der Ersatzsprache gerendert, und was nie gerendert wird."
+    },
+    "contentful": {
+      "title": "Contentful",
+      "text": "Ein Contentful-Rich-Text-Dokument als Elemente: die T-Komponente von extension-contentful, ein Payload in jedem Textknoten, ein Hyperlink als Komponente, ein Dokument, das der Sprache fehlt, aus der Ersatzsprache gerendert, und was nie gerendert wird."
     }
   },
   "group": {

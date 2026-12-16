@@ -67,6 +67,18 @@
     "slate": {
       "title": "Slate",
       "text": "A rich-text document as a CMS delivers it, rendered as elements: extension-slate's T component, a payload in every text leaf, a link mapped to a component, a document the locale lacks rendered from the fallback locale, and what never renders."
+    },
+    "portable-text": {
+      "title": "Portable Text",
+      "text": "A Portable Text document as Sanity delivers it, rendered as elements: extension-portable-text's T component, a payload in every span, a link annotation mapped to a component, a document the locale lacks rendered from the fallback locale, and what never renders."
+    },
+    "prosemirror": {
+      "title": "ProseMirror",
+      "text": "A ProseMirror document as Tiptap and Storyblok store it, rendered as elements: extension-prosemirror's T component, a payload in every text node, a link mark mapped to a component, a document the locale lacks rendered from the fallback locale, and what never renders."
+    },
+    "contentful": {
+      "title": "Contentful",
+      "text": "A Contentful Rich Text document, rendered as elements: extension-contentful's T component, a payload in every text node, a hyperlink mapped to a component, a document the locale lacks rendered from the fallback locale, and what never renders."
     }
   },
   "group": {
