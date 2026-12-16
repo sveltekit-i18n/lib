@@ -792,12 +792,15 @@ app has:
   – when a message carries Markdown to render as elements, alone or beside
   `extension-html`; with `parser-icu`, pass its `ignoreTag: true` for an
   autolink
-- [`@sveltekit-i18n/extension-slate`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate),
-  [`extension-portable-text`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text),
-  [`extension-prosemirror`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror) and
-  [`extension-contentful`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful)
-  – when a catalogue holds the rich-text documents a CMS delivers (Strapi's
-  Blocks, Sanity, Tiptap and Storyblok, Contentful)
+- [`@sveltekit-i18n/extension-slate`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate)
+  – when a catalogue holds Slate rich-text documents, such as Strapi's Blocks
+- [`@sveltekit-i18n/extension-portable-text`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text)
+  – when a catalogue holds Portable Text documents, as Sanity delivers them
+- [`@sveltekit-i18n/extension-prosemirror`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror)
+  – when a catalogue holds ProseMirror documents, as Tiptap and Storyblok
+  store them
+- [`@sveltekit-i18n/extension-contentful`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful)
+  – when a catalogue holds Contentful Rich Text documents
 
 `extension-stores` returns no instance, so it goes after the others in
 `config.extensions`, and the formats compose into one `T`: the one applied

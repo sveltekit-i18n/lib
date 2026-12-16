@@ -1023,7 +1023,10 @@ See [Releases](https://github.com/sveltekit-i18n/lib/releases) for version histo
 - [@sveltekit-i18n/extension-typed-access](https://github.com/sveltekit-i18n/extensions/tree/master/extension-typed-access) – keys as members of `t`, typed from the schema
 - [@sveltekit-i18n/extension-html](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html) – renders the markup a translation carries as elements and Svelte components
 - [@sveltekit-i18n/extension-markdown](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown) – renders the Markdown a translation carries as elements and Svelte components
-- [@sveltekit-i18n/extension-slate](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate), [extension-portable-text](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text), [extension-prosemirror](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror) and [extension-contentful](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful) – render the rich-text documents a CMS delivers as elements and Svelte components
+- [@sveltekit-i18n/extension-slate](https://github.com/sveltekit-i18n/extensions/tree/master/extension-slate) – a `T` for the Slate rich-text documents a catalogue holds, such as the Blocks fields Strapi delivers
+- [@sveltekit-i18n/extension-portable-text](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text) – a `T` for Portable Text, the rich text Sanity delivers
+- [@sveltekit-i18n/extension-prosemirror](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror) – a `T` for ProseMirror documents: the JSON Tiptap returns and the rich text Storyblok delivers
+- [@sveltekit-i18n/extension-contentful](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful) – a `T` for Contentful's Rich Text documents
 - [@sveltekit-i18n/typegen](https://github.com/sveltekit-i18n/typegen) – generates the `schema` type from your translations
 - [@sveltekit-i18n/sv](https://github.com/sveltekit-i18n/sv) – the Svelte CLI add-on that sets sveltekit-i18n up in a SvelteKit project
 
