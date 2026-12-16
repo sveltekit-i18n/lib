@@ -1,0 +1,258 @@
+{
+  "badge": "@sveltekit-i18n/extension-contentful",
+  "title": "A Contentful Rich Text document in a catalogue",
+  "lead": "Contentful delivers a Rich Text field as a document of nodes, down to text nodes that carry the value. <i18n.T> renders it as elements Svelte creates, from a map the app controls, with no @html anywhere.",
+  "document": {
+    "title": "A document",
+    "label": "Your name",
+    "note": "Each piece of text in the document is a message of its own: the payload reaches every one, and what you type stays text.",
+    "article": {
+      "nodeType": "document",
+      "data": {},
+      "content": [
+        {
+          "nodeType": "heading-3",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "Welcome, {{name}}",
+              "marks": [],
+              "data": {}
+            }
+          ]
+        },
+        {
+          "nodeType": "paragraph",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "This field came from the editor as ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "text",
+              "value": "data",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ],
+              "data": {}
+            },
+            {
+              "nodeType": "text",
+              "value": ", not as markup. Its links lead to the ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "hyperlink",
+              "data": {
+                "uri": "https://sveltekit-i18n.github.io/docs"
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "documentation",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "text",
+              "value": " and to a ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "hyperlink",
+              "data": {
+                "uri": "/"
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "page of this site",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "text",
+              "value": ".",
+              "marks": [],
+              "data": {}
+            }
+          ]
+        },
+        {
+          "nodeType": "unordered-list",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "list-item",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Headings, paragraphs and lists render as their elements.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "nodeType": "list-item",
+              "data": {},
+              "content": [
+                {
+                  "nodeType": "paragraph",
+                  "data": {},
+                  "content": [
+                    {
+                      "nodeType": "text",
+                      "value": "Marks such as ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "italic",
+                      "marks": [
+                        {
+                          "type": "italic"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": " and ",
+                      "marks": [],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": "code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ],
+                      "data": {}
+                    },
+                    {
+                      "nodeType": "text",
+                      "value": " render as theirs.",
+                      "marks": [],
+                      "data": {}
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "title": "A document the locale lacks",
+    "note": "German holds no document under this key, so it renders whole from the fallback locale, English, never mixed with German text.",
+    "document": {
+      "nodeType": "document",
+      "data": {},
+      "content": [
+        {
+          "nodeType": "paragraph",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "This document exists in English and Czech only.",
+              "marks": [],
+              "data": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "blocked": {
+    "title": "What never renders",
+    "document": {
+      "nodeType": "document",
+      "data": {},
+      "content": [
+        {
+          "nodeType": "paragraph",
+          "data": {},
+          "content": [
+            {
+              "nodeType": "text",
+              "value": "This ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "hyperlink",
+              "data": {
+                "uri": "javascript:alert(1)"
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "link",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            },
+            {
+              "nodeType": "text",
+              "value": " has no address, and the link to an entry that follows, a reference with no default, renders as its text alone: ",
+              "marks": [],
+              "data": {}
+            },
+            {
+              "nodeType": "entry-hyperlink",
+              "data": {
+                "target": {
+                  "sys": {
+                    "type": "Link",
+                    "linkType": "Entry",
+                    "id": "about"
+                  }
+                }
+              },
+              "content": [
+                {
+                  "nodeType": "text",
+                  "value": "an entry of the space",
+                  "marks": [],
+                  "data": {}
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The blocked address and the unmapped reference are reported through onReport: in the server's log, and in the browser's console."
+  },
+  "string": {
+    "title": "A document is no message",
+    "text": "A document is no message: t() does not take its key, which is a type error, and the value of each of its text nodes is a key of its own."
+  }
+}

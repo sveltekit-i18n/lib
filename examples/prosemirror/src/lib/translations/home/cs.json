@@ -1,0 +1,208 @@
+{
+  "badge": "@sveltekit-i18n/extension-prosemirror",
+  "title": "Dokument ProseMirror v katalogu",
+  "lead": "Tiptap a Storyblok ukládají pole s formátovaným textem jako dokument ProseMirror: uzly vnořené přes svůj content až k textovým uzlům. <i18n.T> ho vykreslí jako elementy, které vytvoří Svelte podle mapy aplikace, bez jediného @html.",
+  "document": {
+    "title": "Dokument",
+    "label": "Tvoje jméno",
+    "note": "Každý kus textu v dokumentu je samostatná zpráva: payload dostane každý z nich a to, co napíšeš, zůstane textem.",
+    "article": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 3
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Vítej, {{name}}"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Toto pole přišlo z editoru jako "
+            },
+            {
+              "type": "text",
+              "text": "data",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": ", ne jako markup. Jeho odkazy vedou na "
+            },
+            {
+              "type": "text",
+              "text": "dokumentaci",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://sveltekit-i18n.github.io/docs",
+                    "target": null
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " a na "
+            },
+            {
+              "type": "text",
+              "text": "stránku tohoto webu",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "/",
+                    "target": null
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Nadpisy, odstavce a seznamy se vykreslí jako své elementy."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Značky jako "
+                    },
+                    {
+                      "type": "text",
+                      "text": "kurzíva",
+                      "marks": [
+                        {
+                          "type": "italic"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " a "
+                    },
+                    {
+                      "type": "text",
+                      "text": "kód",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " se vykreslí jako své elementy."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "title": "Dokument, který jazyk nemá",
+    "note": "Němčina pod tímto klíčem dokument nemá, takže se celý vykreslí ze záložního jazyka, angličtiny, nikdy smíchaný s německým textem.",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Tento dokument existuje jen v angličtině a češtině."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "blocked": {
+    "title": "Co se nikdy nevykreslí",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Tento "
+            },
+            {
+              "type": "text",
+              "text": "odkaz",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "javascript:alert(1)",
+                    "target": null
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " nemá adresu a zvýraznění, které následuje, značka, kterou výchozí mapa nečte, se vykreslí jen jako svůj text: "
+            },
+            {
+              "type": "text",
+              "text": "zvýrazněný text",
+              "marks": [
+                {
+                  "type": "highlight"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "note": "Zablokovaná adresa i nenamapovaná značka se nahlásí přes onReport: v logu serveru a v konzoli prohlížeče."
+  },
+  "string": {
+    "title": "Dokument není zpráva",
+    "text": "Dokument není zpráva: t() jeho klíč nebere, což je typová chyba, a text každého jeho textového uzlu je samostatný klíč."
+  }
+}

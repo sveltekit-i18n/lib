@@ -1,0 +1,230 @@
+{
+  "badge": "@sveltekit-i18n/extension-portable-text",
+  "title": "Dokument Portable Text v katalogu",
+  "lead": "Sanity posílá pole s formátovaným textem jako Portable Text: seznam bloků, jejichž spany nesou text. <i18n.T> ho vykreslí jako elementy, které vytvoří Svelte podle mapy aplikace, bez jediného @html.",
+  "document": {
+    "title": "Dokument",
+    "label": "Tvoje jméno",
+    "note": "Každý kus textu v dokumentu je samostatná zpráva: payload dostane každý z nich a to, co napíšeš, zůstane textem.",
+    "article": [
+      {
+        "_type": "block",
+        "_key": "k2",
+        "style": "h3",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k1",
+            "text": "Vítej, {{name}}",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "k12",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "k6",
+            "href": "https://sveltekit-i18n.github.io/docs"
+          },
+          {
+            "_type": "link",
+            "_key": "k9",
+            "href": "/"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k3",
+            "text": "Toto pole přišlo z editoru jako ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k4",
+            "text": "data",
+            "marks": [
+              "strong"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k5",
+            "text": ", ne jako markup. Jeho odkazy vedou na ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k7",
+            "text": "dokumentaci",
+            "marks": [
+              "k6"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k8",
+            "text": " a na ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k10",
+            "text": "stránku tohoto webu",
+            "marks": [
+              "k9"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k11",
+            "text": ".",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "k14",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k13",
+            "text": "Nadpisy, odstavce a seznamy se vykreslí jako své elementy.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "k20",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k15",
+            "text": "Značky jako ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k16",
+            "text": "kurzíva",
+            "marks": [
+              "em"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k17",
+            "text": " a ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k18",
+            "text": "kód",
+            "marks": [
+              "code"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k19",
+            "text": " se vykreslí jako své elementy.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  "fallback": {
+    "title": "Dokument, který jazyk nemá",
+    "note": "Němčina pod tímto klíčem dokument nemá, takže se celý vykreslí ze záložního jazyka, angličtiny, nikdy smíchaný s německým textem.",
+    "document": [
+      {
+        "_type": "block",
+        "_key": "k2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k1",
+            "text": "Tento dokument existuje jen v angličtině a češtině.",
+            "marks": []
+          }
+        ]
+      }
+    ]
+  },
+  "blocked": {
+    "title": "Co se nikdy nevykreslí",
+    "document": [
+      {
+        "_type": "block",
+        "_key": "k7",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "k2",
+            "href": "javascript:alert(1)"
+          },
+          {
+            "_type": "footnote",
+            "_key": "k5",
+            "note": "about"
+          }
+        ],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "k1",
+            "text": "Tento ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k3",
+            "text": "odkaz",
+            "marks": [
+              "k2"
+            ]
+          },
+          {
+            "_type": "span",
+            "_key": "k4",
+            "text": " nemá adresu a anotace, která následuje, vlastní typ aplikace, který nic nemapuje, se vykreslí jen jako svůj text: ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "_key": "k6",
+            "text": "poznámka pod čarou",
+            "marks": [
+              "k5"
+            ]
+          }
+        ]
+      }
+    ],
+    "note": "Zablokovaná adresa i nenamapovaná anotace se nahlásí přes onReport: v logu serveru a v konzoli prohlížeče."
+  },
+  "string": {
+    "title": "Dokument není zpráva",
+    "text": "Dokument není zpráva: t() jeho klíč nebere, což je typová chyba, a text každého jeho spanu je samostatný klíč."
+  }
+}

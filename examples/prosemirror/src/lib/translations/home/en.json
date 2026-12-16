@@ -1,0 +1,208 @@
+{
+  "badge": "@sveltekit-i18n/extension-prosemirror",
+  "title": "A ProseMirror document in a catalogue",
+  "lead": "Tiptap and Storyblok store a rich-text field as a ProseMirror document: nodes nested by their content, down to text nodes. <i18n.T> renders it as elements Svelte creates, from a map the app controls, with no @html anywhere.",
+  "document": {
+    "title": "A document",
+    "label": "Your name",
+    "note": "Each piece of text in the document is a message of its own: the payload reaches every one, and what you type stays text.",
+    "article": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "heading",
+          "attrs": {
+            "level": 3
+          },
+          "content": [
+            {
+              "type": "text",
+              "text": "Welcome, {{name}}"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "This field came from the editor as "
+            },
+            {
+              "type": "text",
+              "text": "data",
+              "marks": [
+                {
+                  "type": "bold"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": ", not as markup. Its links lead to the "
+            },
+            {
+              "type": "text",
+              "text": "documentation",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "https://sveltekit-i18n.github.io/docs",
+                    "target": null
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " and to a "
+            },
+            {
+              "type": "text",
+              "text": "page of this site",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "/",
+                    "target": null
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        },
+        {
+          "type": "bulletList",
+          "content": [
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Headings, paragraphs and lists render as their elements."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "listItem",
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Marks such as "
+                    },
+                    {
+                      "type": "text",
+                      "text": "italic",
+                      "marks": [
+                        {
+                          "type": "italic"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " and "
+                    },
+                    {
+                      "type": "text",
+                      "text": "code",
+                      "marks": [
+                        {
+                          "type": "code"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "text": " render as theirs."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "fallback": {
+    "title": "A document the locale lacks",
+    "note": "German holds no document under this key, so it renders whole from the fallback locale, English, never mixed with German text.",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "This document exists in English and Czech only."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "blocked": {
+    "title": "What never renders",
+    "document": {
+      "type": "doc",
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "This "
+            },
+            {
+              "type": "text",
+              "text": "link",
+              "marks": [
+                {
+                  "type": "link",
+                  "attrs": {
+                    "href": "javascript:alert(1)",
+                    "target": null
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": " has no address, and the highlight that follows, a mark the defaults do not read, renders as its text alone: "
+            },
+            {
+              "type": "text",
+              "text": "highlighted text",
+              "marks": [
+                {
+                  "type": "highlight"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The blocked address and the unmapped mark are reported through onReport: in the server's log, and in the browser's console."
+  },
+  "string": {
+    "title": "A document is no message",
+    "text": "A document is no message: t() does not take its key, which is a type error, and the text of each of its text nodes is a key of its own."
+  }
+}

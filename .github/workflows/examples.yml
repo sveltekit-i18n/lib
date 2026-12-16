@@ -182,6 +182,14 @@ jobs:
           # the key, so the English one renders, beside German text.
           check slate en / '<h3>Welcome, &lt;b>Ann&lt;/b></h3>' '<a href="https://sveltekit-i18n.github.io/docs" target="_blank" rel="noopener noreferrer">documentation ↗</a>' '<li>Marks such as <em>italic</em> and <code>code</code> render as theirs.</li>' '<p>This <a>link</a> has no address, and the embed that follows renders as its text alone: an embedded video</p>'
           check slate de / '<h3>Willkommen, &lt;b>Ann&lt;/b></h3>' '<p>This document exists in English and Czech only.</p>'
+          # The same document in each of the other formats; a list item of
+          # ProseMirror and of Contentful holds its paragraph.
+          check portable-text en / '<h3>Welcome, &lt;b>Ann&lt;/b></h3>' '<a href="https://sveltekit-i18n.github.io/docs" target="_blank" rel="noopener noreferrer">documentation ↗</a>' '<li>Marks such as <em>italic</em> and <code>code</code> render as theirs.</li>' '<p>This <a>link</a> has no address, and the annotation' 'renders as its text alone: a footnote</p>'
+          check portable-text de / '<h3>Willkommen, &lt;b>Ann&lt;/b></h3>' '<p>This document exists in English and Czech only.</p>'
+          check prosemirror en / '<h3>Welcome, &lt;b>Ann&lt;/b></h3>' '<a href="https://sveltekit-i18n.github.io/docs" target="_blank" rel="noopener noreferrer">documentation ↗</a>' '<li><p>Marks such as <em>italic</em> and <code>code</code> render as theirs.</p></li>' '<p>This <a>link</a> has no address, and the highlight that follows, a mark the defaults do not read, renders as its text alone: highlighted text</p>'
+          check prosemirror de / '<h3>Willkommen, &lt;b>Ann&lt;/b></h3>' '<p>This document exists in English and Czech only.</p>'
+          check contentful en / '<h3>Welcome, &lt;b>Ann&lt;/b></h3>' '<a href="https://sveltekit-i18n.github.io/docs" target="_blank" rel="noopener noreferrer">documentation ↗</a>' '<li><p>Marks such as <em>italic</em> and <code>code</code> render as theirs.</p></li>' '<p>This <a>link</a> has no address, and the link to an entry that follows, a reference with no default, renders as its text alone: an entry of the space</p>'
+          check contentful de / '<h3>Willkommen, &lt;b>Ann&lt;/b></h3>' '<p>This document exists in English and Czech only.</p>'
           # The pathname gives the locale, whatever the header asks for.
           check translated-paths de /cs/produkty/lamp '<html lang="cs"' '<h1>Stolní lampa'
           check translated-paths cs /de/produkte/chair '<html lang="de"' '<h1>Stuhl'

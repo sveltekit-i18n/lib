@@ -148,6 +148,33 @@ nothing is deployed that could drift from what is in this repository.
   reported
 - one page, `@sveltejs/adapter-node`
 
+[`portable-text`](./portable-text) — a Portable Text document as Sanity delivers it, rendered as elements · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/portable-text?startScript=dev&file=src/lib/translations/index.ts)
+- [`@sveltekit-i18n/extension-portable-text`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-portable-text)
+  in the config handed to `defineI18n()`: `<i18n.T key="…" />` renders the
+  document a key holds, and `@sveltekit-i18n/typegen`'s `documents` types it
+- a payload in every span, a link annotation rendered as a component, a
+  document the locale lacks rendered from the fallback locale, and what is
+  dropped and reported
+- one page, `@sveltejs/adapter-node`
+
+[`prosemirror`](./prosemirror) — a ProseMirror document as Tiptap and Storyblok store it, rendered as elements · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/prosemirror?startScript=dev&file=src/lib/translations/index.ts)
+- [`@sveltekit-i18n/extension-prosemirror`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror)
+  in the config handed to `defineI18n()`: `<i18n.T key="…" />` renders the
+  document a key holds, and `@sveltekit-i18n/typegen`'s `documents` types it
+- a payload in every text node, a link mark rendered as a component, a
+  document the locale lacks rendered from the fallback locale, and what is
+  dropped and reported
+- one page, `@sveltejs/adapter-node`
+
+[`contentful`](./contentful) — a Contentful Rich Text document, rendered as elements · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/contentful?startScript=dev&file=src/lib/translations/index.ts)
+- [`@sveltekit-i18n/extension-contentful`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful)
+  in the config handed to `defineI18n()`: `<i18n.T key="…" />` renders the
+  document a key holds, and `@sveltekit-i18n/typegen`'s `documents` types it
+- a payload in every text node, a hyperlink rendered as a component, a
+  document the locale lacks rendered from the fallback locale, and what is
+  dropped and reported
+- one page, `@sveltejs/adapter-node`
+
 ## How to use an example
 
 Copy the directory out of this repository and install:
