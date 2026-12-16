@@ -1,0 +1,16 @@
+name: Platforms
+
+# The macOS and Windows smoke tests of a push to master, run apart from
+# `tests.yml`: GitHub cancels a macOS job it finds no runner for, which must
+# not turn the `Tests` badge red. A release runs them in its `tests` job.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+
+jobs:
+  Platforms:
+    uses: ./.github/workflows/tests.yml
+    with:
+      legs: platforms
