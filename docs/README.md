@@ -94,7 +94,11 @@ test a value; the caveat is documented rather than fixed.
 In a SvelteKit 3 project, `npx sv add "@sveltekit-i18n"` runs the
 [Svelte CLI add-on](https://github.com/sveltekit-i18n/sv), which installs the
 packages and writes the wiring the [Getting Started guide](./GETTING_STARTED.md)
-walks through. By hand:
+walks through. Its `format` option picks the message format: `curly`, the
+default, installs this package; `icu`, `mf2`, `i18next` and `fluent` install
+`@sveltekit-i18n/base` and the format's parser instead, as
+[Choose your message format](./GETTING_STARTED.md#choose-your-message-format)
+sets out. By hand:
 
 ```bash
 npm install sveltekit-i18n

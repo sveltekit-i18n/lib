@@ -1597,7 +1597,7 @@ Yes, in any Svelte 5 application — the package imports nothing from `$app`, an
 
 ### Do I need to install `@sveltekit-i18n/base` or a parser?
 
-No — and you should not. `npm install sveltekit-i18n` is the whole install: every name the core publishes is re-exported here, and with it the parser's build-time half. See [Two copies of the core](#two-copies-of-the-core).
+Not beside this package — and you should not. `npm install sveltekit-i18n` is the whole install: every name the core publishes is re-exported here, and with it the parser's build-time half. See [Two copies of the core](#two-copies-of-the-core). For a message format other than curly you install the core and that format's parser *instead of* this package, as [Choose your message format](./GETTING_STARTED.md#choose-your-message-format) sets out.
 
 ### Where did `@sveltekit-i18n/parser-default` go?
 
@@ -1677,7 +1677,7 @@ The categories are CLDR's (`zero`, `one`, `two`, `few`, `many`, `other`), and ea
 
 ### Can I change the parser?
 
-Not in this package: wiring `parser-curly` is what it is for, and `config` has no `parser` slot. An application that wants another message format installs `@sveltekit-i18n/base` and the parser of its choice and passes `config.parser` there. Mixing both in one application means two cores — don't.
+Not in this package: wiring `parser-curly` is what it is for, and `config` has no `parser` slot. An application that wants another message format installs `@sveltekit-i18n/base` and the parser of its choice and passes `config.parser` there, as [Choose your message format](./GETTING_STARTED.md#choose-your-message-format) sets out. Mixing both in one application means two cores — don't.
 
 ### Can I reconfigure an instance?
 

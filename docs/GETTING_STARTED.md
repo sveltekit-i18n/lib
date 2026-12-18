@@ -7,6 +7,7 @@ switcher, route-scoped loading and generated types. Everything here is 3.5.
 ## Table of Contents
 
 - [Requirements](#requirements)
+- [Choose your message format](#choose-your-message-format)
 - [Installation](#installation)
 - [Basic Concepts](#basic-concepts)
 - [Your First Multilingual App](#your-first-multilingual-app)
@@ -34,6 +35,137 @@ compile. In a SvelteKit app that happens automatically. In a bare Vite or Vitest
 setup, add `@sveltejs/vite-plugin-svelte` and make sure the package is not
 externalized (in Vitest: `test.server.deps.inline`).
 
+## Choose your message format
+
+The core, [`@sveltekit-i18n/base`](https://github.com/sveltekit-i18n/base),
+owns the state, the loading, the caching, the route matching and the SvelteKit
+wiring; a parser interpolates the messages. `sveltekit-i18n` is the core with
+the [Curly Message Format](https://curlymessage.dev)'s parser wired in, and
+this guide uses it. For another format, install the core and that format's
+parser instead:
+
+| Format | Install | The parser's one dependency |
+| --- | --- | --- |
+| [Curly Message Format](https://curlymessage.dev) | `sveltekit-i18n` (the core and [`parser-curly`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-curly) come with it) | `@curly-message/parser` |
+| [ICU MessageFormat](https://unicode-org.github.io/icu/userguide/format_parse/messages/) | `@sveltekit-i18n/base` and [`@sveltekit-i18n/parser-icu`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-icu) | `intl-messageformat` |
+| [Unicode MessageFormat 2](https://unicode.org/reports/tr35/tr35-messageFormat.html) | `@sveltekit-i18n/base` and [`@sveltekit-i18n/parser-mf2`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-mf2) | `messageformat` |
+| [i18next](https://www.i18next.com)'s syntax | `@sveltekit-i18n/base` and [`@sveltekit-i18n/parser-i18next`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-i18next) | `i18next` |
+| [Fluent](https://projectfluent.org) | `@sveltekit-i18n/base` and [`@sveltekit-i18n/parser-fluent`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-fluent) | `@fluent/bundle` |
+
+The core has no runtime dependencies (`svelte` is a peer), and each parser has
+one, the engine of its format. Either way the app gets the same instance, and
+the same SvelteKit wiring and helpers: `sveltekit-i18n/kit` wraps the core's
+`defineI18n` only to put the parser in, and `sveltekit-i18n/utils` re-exports
+the core's helpers, so on the core they come from `@sveltekit-i18n/base/kit`
+and `@sveltekit-i18n/base/utils`. Every other package of the family works the
+same on both: [`@sveltekit-i18n/typegen`](https://github.com/sveltekit-i18n/typegen),
+whose [`extractParams`](https://github.com/sveltekit-i18n/typegen#extractparams)
+names the package the parser comes from, the [extensions](./README.md#extensions)
+and the [Svelte CLI add-on](https://github.com/sveltekit-i18n/sv), whose
+`format` option picks one of the five. Two things differ. On the core the
+config states `parser`, built from the parser's own options, `onReport` among
+them, which every parser requires to be stated (`null` included);
+`sveltekit-i18n` fills that slot itself and takes the curly parser's options
+under [`parserOptions`](#parser-options). And the imports name the core and the
+parser rather than `sveltekit-i18n`, as the app below shows.
+
+Pick one of the two: with both, the app carries two parsers, and two copies of
+the core as soon as the version it installs differs from the one
+`sveltekit-i18n` pins. The [playground](https://sveltekit-i18n.github.io/playground) runs a real instance
+in each format, and the parsers'
+[`BENCH.md`](https://github.com/sveltekit-i18n/parsers/blob/master/BENCH.md)
+measures them beside each other.
+
+### Unicode MessageFormat 2
+
+[Your First Multilingual App](#your-first-multilingual-app) in MessageFormat 2
+installs the core and the parser in place of `sveltekit-i18n`:
+
+```bash
+npm install @sveltekit-i18n/base @sveltekit-i18n/parser-mf2
+```
+
+The messages of [Step 1](#step-1-create-translation-files) take the format's
+syntax:
+
+```jsonc
+// src/lib/translations/en/common.json
+{
+  "app.name": "My Application",
+  "greeting": "Hello, {$name}!",
+  "nav.home": "Home",
+  "nav.about": "About"
+}
+```
+
+```jsonc
+// src/lib/translations/cs/common.json
+{
+  "app.name": "Moje Aplikace",
+  "greeting": "Ahoj, {$name}!",
+  "nav.home": "Domů",
+  "nav.about": "O nás"
+}
+```
+
+The config of [Step 2](#step-2-define-the-config-and-wire-it) states the
+parser, and `defineI18n` comes from the core. This is the module
+`npx sv add "@sveltekit-i18n=format:mf2+locales:en,cs+routing:cookie"` writes
+with no extensions, in a JavaScript project without `paths.base`, but for the
+comment on `preferredLocale` and the indentation, which is tabs there; Step 2
+adds its `translations` to it:
+
+```javascript
+// src/lib/i18n.js
+import { defineI18n } from '@sveltekit-i18n/base/kit';
+import parser from '@sveltekit-i18n/parser-mf2';
+
+// Where the core's logs and every report go. Replace it to route them all
+// elsewhere; `log.level` and `log.prefix` apply to the core's logs only.
+const logger = console;
+/** @param {{ message: string }} report */
+const onReport = (report) => logger.warn(report.message, report);
+
+/** @satisfies {import('@sveltekit-i18n/parser-mf2').Config} */
+export const config = {
+  defaultLocale: 'en',
+  log: { logger },
+  parser: parser({ onReport }),
+  loaders: [
+    {
+      locale: ['en', 'cs'],
+      namespace: 'common',
+      loader: async ({ locale, namespace }) => (await import(`./translations/${locale}/${namespace}.json`)).default,
+    },
+  ],
+};
+
+export const { handle, load, use, get } = defineI18n(config, {
+  preferredLocale: (event) => event.cookies?.get('lang'),
+});
+```
+
+Steps 3 to 7 do not change: the hooks, the layouts and the components import
+from `#lib/i18n.js`, and `i18n.t('common.greeting', { name: userName })` fills
+`{$name}`, by default between the invisible bidi isolation marks U+2068 and
+U+2069, which the parser's
+[README](https://github.com/sveltekit-i18n/parsers/tree/master/parser-mf2#bidi-isolation)
+explains and shows how to switch off.
+[Placeholders and Modifiers](#placeholders-and-modifiers) is the Curly Message
+Format's; the other formats differ only in the parser, its options and the
+syntax of the messages, which each parser's README describes.
+
+The later sections name `sveltekit-i18n`; on the core they read with the
+core's and the parser's packages in its place.
+[Parser options](#parser-options) are the curly parser's, under
+`parserOptions`: another parser takes its own, in its factory, as
+`parser({ onReport })` above. [TypeScript](#typescript) takes `Config` from
+the parser's package, as
+`import parser, { type Config } from '@sveltekit-i18n/parser-mf2'`, and
+`defineI18n` from `@sveltekit-i18n/base/kit`.
+[Generating the schema](#generating-the-schema) names the parser's package in
+`extractParams`, as `extractParams: { from: '@sveltekit-i18n/parser-mf2' }`.
+
 ## Installation
 
 In a SvelteKit 3 project that does not use sveltekit-i18n yet, the [Svelte CLI
@@ -46,6 +178,13 @@ App](#your-first-multilingual-app) walks through: the translations,
 ```bash
 npx sv add "@sveltekit-i18n"
 ```
+
+Its `format` option picks the [message format](#choose-your-message-format):
+`curly`, the default, installs `sveltekit-i18n`; `icu`, `mf2`, `i18next` and
+`fluent` install `@sveltekit-i18n/base` and the format's parser, and write the
+same wiring on the core, as [Unicode MessageFormat 2](#unicode-messageformat-2)
+shows for `mf2`. `npx sv add "@sveltekit-i18n=format:mf2"` picks it on the
+command line and asks for the rest.
 
 To install it by hand instead:
 
@@ -217,7 +356,9 @@ the first locale the config serves. A visitor asking for
 
 There is **no `parser` slot**: this package fills it with the Curly Message
 Format parser. Its options live under
-[`parserOptions`](#parser-options).
+[`parserOptions`](#parser-options). On the core with another format, the
+config states the parser, as [Unicode MessageFormat 2](#unicode-messageformat-2)
+shows.
 
 ### Step 3: Hook the server
 
