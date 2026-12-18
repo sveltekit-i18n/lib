@@ -90,9 +90,13 @@ npm install sveltekit-i18n
 ```
 
 Installing `@sveltekit-i18n/base` or `@sveltekit-i18n/parser-curly` beside it
-is never necessary and actively harmful: the app then carries two copies of the
-core and two reactive graphs, and the instance one module imports is not the one
-another module reads.
+is never necessary. A direct dependency on the core at another version than the
+one this package pins exactly gives the app two copies of the core and two
+reactive graphs, and the instance one module imports is not the one another
+module reads. A direct `parser-curly` at another version gives a second parser, and a
+second core too wherever the package manager resolves its peer on the core to a
+version other than the one `sveltekit-i18n` pins (npm can, on a fresh install,
+when the pin is not the newest `base`).
 
 ## Package Relationships
 
@@ -775,7 +779,9 @@ lists what each format installs and wires one into SvelteKit, from
 by its `format` option.
 
 Pick one of the two. They are not layers you stack: this package *is* base with
-the parser slot filled, and installing both gives the app two cores.
+the parser slot filled, and installing both gives the app two parsers, and two
+cores as soon as the version of base it installs differs from the one this
+package pins.
 
 ### Beside either
 

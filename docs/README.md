@@ -107,7 +107,8 @@ npm install sveltekit-i18n
 That is the whole install. `@sveltekit-i18n/base` and
 `@sveltekit-i18n/parser-curly` come with it.
 
-**⚠️ Do not install them alongside.** Two copies of the core in one application
+**⚠️ Do not install them alongside.** A core at another version than the one
+`sveltekit-i18n` pins exactly puts two copies of it in one application, which
 means two reactive graphs: an instance built from one of them is invisible to
 components reading the other. Every name the core publishes is reachable from
 here — [`tests/specs/exports.spec.ts`](../tests/specs/exports.spec.ts) fails if

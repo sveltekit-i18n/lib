@@ -454,11 +454,11 @@ Running the package under plain `node` with no bundler in the way will not work 
 - The locale updates in one component and not in another
 - `config.log` appears to have no effect, or diagnostics are duplicated
 - An instance built in one module is invisible to a component that imports another
-- `npm ls @sveltekit-i18n/base` lists it more than once, or at a version you did not choose
+- `npm ls @sveltekit-i18n/base` lists two different versions
 
 **Cause:**
 
-`@sveltekit-i18n/base` or `@sveltekit-i18n/parser-curly` installed **alongside** `sveltekit-i18n`. Two copies of the core mean two reactive graphs: reads in one never see writes in the other.
+`@sveltekit-i18n/base` installed **alongside** `sveltekit-i18n` at another version than the one `sveltekit-i18n` pins exactly: the package manager then installs one copy for each. (`@sveltekit-i18n/parser-curly` at another version gives a second parser, and a second core too wherever the package manager resolves its peer on the core to a version other than the pin, as npm can on a fresh install when the pin is not the newest `base`. So can any other package of the family that peers on the core, such as an extension.) Two copies of the core mean two reactive graphs: reads in one never see writes in the other.
 
 **Solution:**
 
@@ -470,6 +470,16 @@ One install is the whole install:
 
 ```bash
 npm install sveltekit-i18n
+```
+
+Where the second copy is a peer of another package of the family (`npm ls` shows which), move `sveltekit-i18n` to its latest version, or hold the core at the version it pins with npm's `overrides`:
+
+```json
+{
+  "overrides": {
+    "@sveltekit-i18n/base": "<the version sveltekit-i18n pins>"
+  }
+}
 ```
 
 Every name the core publishes is re-exported here, and with it the parser's build-time half — its types, `extractParamsFactory` and `cst` — so there is never a reason to add them. Base's `Config` and `Parser` namespaces and its instance type arrive under the names [`BaseConfig`, `BaseParser` and `BaseI18n`](./README.md#exported-types), because `Config`, `Parser` and `I18n` already name this package's own types.
@@ -1677,7 +1687,7 @@ The categories are CLDR's (`zero`, `one`, `two`, `few`, `many`, `other`), and ea
 
 ### Can I change the parser?
 
-Not in this package: wiring `parser-curly` is what it is for, and `config` has no `parser` slot. An application that wants another message format installs `@sveltekit-i18n/base` and the parser of its choice and passes `config.parser` there, as [Choose your message format](./GETTING_STARTED.md#choose-your-message-format) sets out. Mixing both in one application means two cores — don't.
+Not in this package: wiring `parser-curly` is what it is for, and `config` has no `parser` slot. An application that wants another message format installs `@sveltekit-i18n/base` and the parser of its choice and passes `config.parser` there, as [Choose your message format](./GETTING_STARTED.md#choose-your-message-format) sets out. Mixing both in one application means two parsers, and two cores as soon as the core's versions differ — don't.
 
 ### Can I reconfigure an instance?
 
