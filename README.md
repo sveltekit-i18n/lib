@@ -95,8 +95,10 @@ npm install sveltekit-i18n
 That is the whole install. `@sveltekit-i18n/base` and
 `@sveltekit-i18n/parser-curly` come with it: the core's whole API, the parser's
 types and its build-time `extractParamsFactory` and `cst` are re-exported here
-— **do not install them alongside**, or your app ends up with two copies of the
-core and two reactive graphs.
+— **do not install them alongside**. A dependency of your own on the core
+resolves apart from this package's exact pin, so once the two versions differ,
+which an update of either can bring, your app ends up with two copies of
+the core and two reactive graphs.
 
 ## Quick Start
 

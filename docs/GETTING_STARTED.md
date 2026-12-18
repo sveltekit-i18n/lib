@@ -199,8 +199,12 @@ That is the whole install. `@sveltekit-i18n/base` (the core) and
 whole API, its SvelteKit wiring (`sveltekit-i18n/kit`), its helpers
 (`sveltekit-i18n/utils`), the parser's types and its build-time
 `extractParamsFactory` and `cst` are re-exported here. **Do not install them
-alongside** — an app that depends on them directly ends up with two copies of
-the core and two reactive graphs.
+alongside.** A dependency of your own on the core, at another version than the
+one `sveltekit-i18n` pins exactly, gives the app two copies of the core and two
+reactive graphs; one on `parser-curly` at another version gives a second
+parser, and a second core too wherever the package manager resolves its peer on
+the core to a version other than the pin (npm can, on a fresh install, when the
+pin is not the newest `base`).
 
 ## Basic Concepts
 

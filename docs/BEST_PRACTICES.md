@@ -1245,8 +1245,9 @@ the server.
 }
 ```
 
-A regular dependency would install a second copy of the package — and with it a
-second copy of the core, whose state the app's instance knows nothing about.
+A regular dependency installs a second copy of the package — and with it a
+second copy of the core, whose state the app's instance knows nothing about —
+whenever the app's version does not satisfy the library's range.
 `^3.1.0` is the floor for loaders spelled with `namespace`, as below; a library
 that must still serve 3.0 apps spells it `key` and states `^3.0.0`, and 3.1
 logs a deprecation warning for it.
