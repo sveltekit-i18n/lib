@@ -68,6 +68,32 @@ two digits of the number (`103` takes the same form as `3`). The format's
 names the forms its locale uses:
 `{{count:plural; zero:…; one:…; two:…; few:…; many:…; other:…;}}`.
 
+## Welsh plurals
+
+Welsh is the sixth locale and holds all six CLDR plural categories:
+`zero` (0), `one` (1), `two` (2), `few` (3), `many` (6) and `other` (4, 5,
+7 and up). Its catalogue holds only the counter on the home page, and every
+other key reads in English, its fallback. The counter renders
+[CLDR's own Welsh example](https://cldr.unicode.org/index/cldr-spec/plural-rules),
+two plurals of one count in one message: `ci` and `cath`, each mutated after
+the numeral by the category of the count, so the pair tells every category
+apart — `1 ci, 1 gath`, `2 gi, 2 gath`, `3 chi, 3 cath`, `4 ci, 4 cath` and
+`6 chi, 6 chath`. The dogs are an exact number first: `0` writes
+`Dim cŵn` ("no dogs"), and `default` holds the plural of every other count,
+nested in it. The cats have no override, so a count of 0 reads
+`Dim cŵn, 0 cathod`, the cats in `zero`. Step the counter from 0 to 7 to see
+each. The categories are CLDR's, so counts above 10 follow CLDR, not the
+mutation rules of spoken Welsh compound numerals.
+
+Chrome's `Intl.Collator` lacks Welsh, so the core logs
+`[i18n]: 'cy' locale is non-standard.` in the browser console. It is harmless:
+plural selection uses `Intl.PluralRules`, which supports `cy`
+([lib#158](https://github.com/sveltekit-i18n/lib/issues/158)).
+
+```text
+{{count:plural; 0:Dim cŵn; default:{{count:plural; one:{{count}} ci; …;}};}}, {{count:plural; zero:{{count}} cathod; …;}}
+```
+
 ## Typed keys
 
 The typegen plugin declares `TranslationSchema` from the config's own loaders
@@ -75,8 +101,8 @@ and registers it in `SvelteKitI18n.Register`, so the instance needs no cast: a
 key that is not in the English catalogue, or a payload its message does not
 take, is a type error in every component. The config is
 `as const satisfies Config`: `satisfies` checks it, and `as const` keeps its
-locales literal, so `setLocale()` and `locale` complete `en`, `cs`, `de`, `ar`
-and `sk`.
+locales literal, so `setLocale()` and `locale` complete `en`, `cs`, `de`, `ar`,
+`sk` and `cy`.
 The generated file is reproducible, so it is in `.gitignore`; run `vite dev` or
 `vite build` once before `npm run check`, which otherwise sees plain string
 keys and misses those errors. An editor already open when the file first

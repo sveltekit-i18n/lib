@@ -36,6 +36,9 @@ nothing is deployed that could drift from what is in this repository.
 - Slovak translated in part: `fallbackLocale` reads what it lacks in English,
   and the about page lists `fallbackLocales()` and what `matchLoaders()` says
   the route loads, for a namespace whose route is a predicate
+- Welsh, with all six plural categories: the counter reads in each, with an
+  exact number over its category and a plural nested in it, and the rest in
+  English
 - `@sveltejs/adapter-node`
 
 [`locale-param`](./locale-param) — the locale in the query string · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/locale-param?startScript=dev&file=src/lib/translations/index.ts)

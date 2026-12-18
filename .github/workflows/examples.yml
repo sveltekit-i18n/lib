@@ -156,6 +156,10 @@ jobs:
           # Slovak lacks the lead, read in English, its fallback: the
           # payload carries the English text too, but not inside a `<p>`.
           check multi-page sk /about '<h1>Táto stránka si priniesla' '<p>The about loader ran' '<code>en</code>' '<code>en/about, sk/about</code>'
+          # Welsh holds only its counter, whose count of 2 takes `two` in the
+          # plural nested under the exact `0`; the rest reads in English, its
+          # fallback.
+          check multi-page cy / '<html lang="cy" dir="ltr">' '<p>2 gi, 2 gath</p>' '<h1>Translations that arrive with the route'
           check locale-param en '/?lang=cs' 'Jazyk je parametr v query'
           check component-scoped-csr en / 'A component with its own lexicon'
           # The rendered plural, not the title: the serialized payload carries
