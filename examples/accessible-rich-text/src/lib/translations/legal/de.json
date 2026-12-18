@@ -1,0 +1,15 @@
+{
+  "title": "Rechtliches",
+  "terms": {
+    "title": "Nutzungsbedingungen",
+    "text": "Das sind die Nutzungsbedingungen. Ein Link in einer Nachricht der Startseite führt hierher."
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "text": "Das ist die Datenschutzerklärung. Ihr Link auf der Startseite ist im Englischen und Tschechischen der zweite, im Deutschen der erste."
+  },
+  "keyboard": {
+    "title": "Bedienung mit der Tastatur",
+    "text": "Jedes Bedienelement ist mit Tab erreichbar, und jeder Link und jede Schaltfläche reagiert auf Enter."
+  }
+}

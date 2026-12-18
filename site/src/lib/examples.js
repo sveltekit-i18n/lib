@@ -21,6 +21,7 @@ export const EXAMPLES = [
   { name: 'stores', group: 'extensions', adapter: 'node' },
   { name: 'typed-access', group: 'extensions', adapter: 'node' },
   { name: 'html', group: 'extensions', adapter: 'node' },
+  { name: 'accessible-rich-text', group: 'extensions', adapter: 'node' },
   { name: 'markdown', group: 'extensions', adapter: 'node' },
   { name: 'slate', group: 'extensions', adapter: 'node' },
   { name: 'portable-text', group: 'extensions', adapter: 'node' },

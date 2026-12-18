@@ -1,0 +1,15 @@
+{
+  "title": "Právní informace",
+  "terms": {
+    "title": "Podmínky použití",
+    "text": "Tady jsou podmínky použití. Sem vede odkaz ze zprávy na úvodní stránce."
+  },
+  "privacy": {
+    "title": "Zásady ochrany soukromí",
+    "text": "Tady jsou zásady ochrany soukromí. Jejich odkaz na úvodní stránce je v angličtině a češtině druhý, v němčině první."
+  },
+  "keyboard": {
+    "title": "Ovládání klávesnicí",
+    "text": "Každý ovládací prvek je dosažitelný klávesou Tab a každý odkaz i tlačítko reaguje na Enter."
+  }
+}

@@ -60,6 +60,10 @@
       "title": "HTML",
       "text": "Markup in einer Nachricht als Elemente: die T-Komponente von extension-html, ein Payload als Text, ein Tag als Komponente und was nie gerendert wird."
     },
+    "accessible-rich-text": {
+      "title": "Barrierefreier Rich Text",
+      "text": "Barrierefreiheitsmuster in einer Nachricht mit Markup, über die Komponentenzuordnung von extension-html: Links, deren Wortstellung je Sprache wechselt, ein englischer Produktname mit lang ausgezeichnet, ein übersetztes aria-label, visuell versteckter Text und eine Svelte-Komponente in einer Nachricht."
+    },
     "markdown": {
       "title": "Markdown",
       "text": "Markdown in einer Nachricht als Elemente: die T-Komponente von extension-markdown, ein Payload als Text, ein Link als Komponente, Absätze pro Verwendung und was Text bleibt."

@@ -1,0 +1,30 @@
+{
+  "name": "accessible-rich-text",
+  "private": true,
+  "version": "3.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@sveltekit-i18n/extension-html": "^3.1.0",
+    "sveltekit-i18n": "^3.6.0"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-node": "^6.0.7",
+    "@sveltejs/kit": "^3.5.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@sveltekit-i18n/typegen": "^3.2.0",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.3"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  }
+}

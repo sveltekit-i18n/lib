@@ -1,0 +1,15 @@
+{
+  "title": "Legal",
+  "terms": {
+    "title": "Terms of use",
+    "text": "These are the terms of use. A link in a message on the home page lands here."
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "text": "This is the privacy policy. Its link on the home page is the second in English and Czech, and the first in German."
+  },
+  "keyboard": {
+    "title": "Keyboard use",
+    "text": "Every control is reachable with Tab, and every link and button answers Enter."
+  }
+}

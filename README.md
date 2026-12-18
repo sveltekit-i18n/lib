@@ -792,6 +792,7 @@ application-shaped — an adapter, a `vite.config.ts`, a route tree:
 - [Stores](https://github.com/sveltekit-i18n/lib/tree/master/examples/stores) – the `$t` store surface, through `extension-stores`
 - [Typed access](https://github.com/sveltekit-i18n/lib/tree/master/examples/typed-access) – keys as members of `t`, through `extension-typed-access`
 - [HTML](https://github.com/sveltekit-i18n/lib/tree/master/examples/html) – markup in a message rendered as elements, through `extension-html`
+- [Accessible rich text](https://github.com/sveltekit-i18n/lib/tree/master/examples/accessible-rich-text) – links with locale-dependent word order, `lang`, `aria-label` and hidden text in a message, through `extension-html`'s component map
 - [Markdown](https://github.com/sveltekit-i18n/lib/tree/master/examples/markdown) – Markdown in a message rendered as elements, through `extension-markdown`
 - [Slate](https://github.com/sveltekit-i18n/lib/tree/master/examples/slate) – a rich-text document as a CMS delivers it, rendered as elements, through `extension-slate`
 - [Portable Text](https://github.com/sveltekit-i18n/lib/tree/master/examples/portable-text) – a Portable Text document as Sanity delivers it, rendered as elements, through `extension-portable-text`

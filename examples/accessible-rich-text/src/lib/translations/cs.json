@@ -1,0 +1,16 @@
+{
+  "example.name": "Přístupný formátovaný text",
+  "nav.home": "Úvod",
+  "nav.legal": "Právní informace",
+  "nav.language": "Jazyk",
+  "lang.en": "English",
+  "lang.cs": "Čeština",
+  "lang.de": "Deutsch",
+  "a11y.newTab": "(otevře se na nové kartě)",
+  "footer.source": "Zdrojový kód příkladu",
+  "footer.docs": "Dokumentace",
+  "error.title": "Něco se pokazilo",
+  "error.404": "Tahle stránka neexistuje.",
+  "error.default": "Došlo k neočekávané chybě.",
+  "error.home": "Zpět na úvod"
+}
