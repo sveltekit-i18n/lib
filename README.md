@@ -23,6 +23,46 @@ SvelteKit build runs it. The docs' SvelteKit snippets need SvelteKit 2.12 or
 newer, which ships `$app/state`; `@sveltekit-i18n/typegen` needs Vite 8, which
 SvelteKit supports from 2.53, and so Node 22.12 or newer.
 
+## Choose your message format
+
+The core, [`@sveltekit-i18n/base`](https://github.com/sveltekit-i18n/base),
+owns the state, the loading, the caching, the route matching and the SvelteKit
+wiring; a parser interpolates the messages. This package is the core with the
+[Curly Message Format](https://curlymessage.dev)'s parser wired in. For
+another format, install the core and that format's parser instead:
+
+| Format | Install | The parser's one dependency |
+| --- | --- | --- |
+| [Curly Message Format](https://curlymessage.dev) | `sveltekit-i18n` (the core and [`parser-curly`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-curly) come with it) | `@curly-message/parser` |
+| [ICU MessageFormat](https://unicode-org.github.io/icu/userguide/format_parse/messages/) | `@sveltekit-i18n/base` and [`@sveltekit-i18n/parser-icu`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-icu) | `intl-messageformat` |
+| [Unicode MessageFormat 2](https://unicode.org/reports/tr35/tr35-messageFormat.html) | `@sveltekit-i18n/base` and [`@sveltekit-i18n/parser-mf2`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-mf2) | `messageformat` |
+| [i18next](https://www.i18next.com)'s syntax | `@sveltekit-i18n/base` and [`@sveltekit-i18n/parser-i18next`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-i18next) | `i18next` |
+| [Fluent](https://projectfluent.org) | `@sveltekit-i18n/base` and [`@sveltekit-i18n/parser-fluent`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-fluent) | `@fluent/bundle` |
+
+The core has no runtime dependencies (`svelte` is a peer), and each parser has
+one, the engine of its format. Either way the app gets the same instance, and
+the same SvelteKit wiring and helpers: `sveltekit-i18n/kit` wraps the core's
+`defineI18n` only to put the parser in, and `sveltekit-i18n/utils` re-exports
+the core's helpers, so on the core they come from `@sveltekit-i18n/base/kit`
+and `@sveltekit-i18n/base/utils`. Every other package of the family works the
+same on both: [`@sveltekit-i18n/typegen`](https://github.com/sveltekit-i18n/typegen),
+whose [`extractParams`](https://github.com/sveltekit-i18n/typegen#extractparams)
+names the package the parser comes from, the [extensions](#extensions) and the
+[Svelte CLI add-on](https://github.com/sveltekit-i18n/sv), whose `format`
+option picks one of the five. Two things differ. On the core the config states
+`parser`, built from the parser's own options, `onReport` among them, which
+every parser requires to be stated (`null` included); this package fills that
+slot itself and takes the curly parser's options under `parserOptions`. And
+the imports name the core and the parser rather than `sveltekit-i18n`, as
+[the Quick Start in MessageFormat 2](#with-unicode-messageformat-2) shows.
+
+Pick one of the two: with both, the app carries two parsers, and two copies of
+the core as soon as the version it installs differs from the one
+`sveltekit-i18n` pins. The [playground](https://sveltekit-i18n.github.io/playground) runs a real instance
+in each format, and the parsers'
+[`BENCH.md`](https://github.com/sveltekit-i18n/parsers/blob/master/BENCH.md)
+measures them beside each other.
+
 ## Installation
 
 In a SvelteKit 3 project that does not use sveltekit-i18n yet, the [Svelte CLI
@@ -35,6 +75,14 @@ walks through: the translations, `src/lib/i18n`, the hooks, the layouts and
 ```bash
 npx sv add "@sveltekit-i18n"
 ```
+
+Its `format` option picks the [message
+format](#choose-your-message-format): `curly`, the default, installs
+`sveltekit-i18n`; `icu`, `mf2`, `i18next` and `fluent` install
+`@sveltekit-i18n/base` and the format's parser, and write the same wiring on
+the core, as [the Quick Start in MessageFormat 2](#with-unicode-messageformat-2)
+shows for `mf2`. `npx sv add "@sveltekit-i18n=format:mf2"` picks it on the
+command line and asks for the rest.
 
 To install it by hand instead:
 
@@ -167,6 +215,82 @@ destructured value is a one-time snapshot. `t` and `l` are functions and stay
 reactive even when destructured. If you prefer the `$t` store form, add
 [`@sveltekit-i18n/extension-stores`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-stores)
 to `config.extensions`.
+
+### With Unicode MessageFormat 2
+
+The same app in [MessageFormat 2](#choose-your-message-format) installs the
+core and the parser in place of this package:
+
+```bash
+npm install @sveltekit-i18n/base @sveltekit-i18n/parser-mf2
+```
+
+The messages take the format's syntax:
+
+```jsonc
+// src/lib/translations/en/common.json
+{
+  "greeting": "Hello, {$name}!",
+  "nav.home": "Home",
+  "nav.about": "About"
+}
+```
+
+```jsonc
+// src/lib/translations/cs/common.json
+{
+  "greeting": "Ahoj, {$name}!",
+  "nav.home": "Domů",
+  "nav.about": "O nás"
+}
+```
+
+The config states the parser, and `defineI18n` comes from the core. This is
+the module `npx sv add "@sveltekit-i18n=format:mf2+locales:en,cs+routing:cookie"`
+writes with no extensions, in a JavaScript project without `paths.base`, but
+for the comment on `preferredLocale` and the indentation, which is tabs there:
+
+```javascript
+// src/lib/i18n.js
+import { defineI18n } from '@sveltekit-i18n/base/kit';
+import parser from '@sveltekit-i18n/parser-mf2';
+
+// Where the core's logs and every report go. Replace it to route them all
+// elsewhere; `log.level` and `log.prefix` apply to the core's logs only.
+const logger = console;
+/** @param {{ message: string }} report */
+const onReport = (report) => logger.warn(report.message, report);
+
+/** @satisfies {import('@sveltekit-i18n/parser-mf2').Config} */
+export const config = {
+  defaultLocale: 'en',
+  log: { logger },
+  parser: parser({ onReport }),
+  loaders: [
+    {
+      locale: ['en', 'cs'],
+      namespace: 'common',
+      loader: async ({ locale, namespace }) => (await import(`./translations/${locale}/${namespace}.json`)).default,
+    },
+  ],
+};
+
+export const { handle, load, use, get } = defineI18n(config, {
+  preferredLocale: (event) => event.cookies?.get('lang'),
+});
+```
+
+Steps 3 and 4 do not change: the hooks, the layouts and the components import
+from `#lib/i18n.js`, and `i18n.t('common.greeting', { name: 'World' })` fills
+`{$name}`, by default between the invisible bidi isolation marks U+2068 and
+U+2069, which the parser's
+[README](https://github.com/sveltekit-i18n/parsers/tree/master/parser-mf2#bidi-isolation)
+explains and shows how to switch off. The other formats differ only in the
+parser, its options and the syntax of the messages, which each parser's README
+describes. A config typed in TypeScript takes `Config` from the parser's
+package, as `import parser, { type Config } from '@sveltekit-i18n/parser-mf2'`,
+and [typegen](#generating-the-schema) reads the payloads from it, as
+`extractParams: { from: '@sveltekit-i18n/parser-mf2' }`.
 
 ### Without a server
 
@@ -830,7 +954,10 @@ not using this package at all. The same goes for
 [`parser-i18next`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-i18next)
 (the i18next syntax) and
 [`parser-fluent`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-fluent)
-([Fluent](https://projectfluent.org), Mozilla's localization system). Learn more about
+([Fluent](https://projectfluent.org), Mozilla's localization system).
+[Choose your message format](#choose-your-message-format) compares them, and
+[the Quick Start in MessageFormat 2](#with-unicode-messageformat-2) wires one
+into SvelteKit. Learn more about
 [parsers](https://github.com/sveltekit-i18n/parsers); its
 [`BENCH.md`](https://github.com/sveltekit-i18n/parsers/blob/master/BENCH.md)
 measures them beside each other, in one run on one machine: the size each adds
@@ -1028,7 +1155,7 @@ See [Releases](https://github.com/sveltekit-i18n/lib/releases) for version histo
 - [@sveltekit-i18n/extension-prosemirror](https://github.com/sveltekit-i18n/extensions/tree/master/extension-prosemirror) – a `T` for ProseMirror documents: the JSON Tiptap returns and the rich text Storyblok delivers
 - [@sveltekit-i18n/extension-contentful](https://github.com/sveltekit-i18n/extensions/tree/master/extension-contentful) – a `T` for Contentful's Rich Text documents
 - [@sveltekit-i18n/typegen](https://github.com/sveltekit-i18n/typegen) – generates the `schema` type from your translations
-- [@sveltekit-i18n/sv](https://github.com/sveltekit-i18n/sv) – the Svelte CLI add-on that sets sveltekit-i18n up in a SvelteKit project
+- [@sveltekit-i18n/sv](https://github.com/sveltekit-i18n/sv) – the Svelte CLI add-on that sets sveltekit-i18n up in a SvelteKit project, in the message format you pick
 
 ## Sponsor
 

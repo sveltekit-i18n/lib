@@ -769,6 +769,10 @@ export const i18n = new I18n({
 - you are porting messages from another library and must keep their syntax
 
 **Best for:** projects whose message format is already decided.
+[Choose your message format](./GETTING_STARTED.md#choose-your-message-format)
+lists what each format installs and wires one into SvelteKit, from
+`@sveltekit-i18n/base/kit`; `npx sv add "@sveltekit-i18n"` sets up either,
+by its `format` option.
 
 Pick one of the two. They are not layers you stack: this package *is* base with
 the parser slot filled, and installing both gives the app two cores.

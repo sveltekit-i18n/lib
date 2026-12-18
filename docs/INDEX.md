@@ -27,6 +27,9 @@ New to sveltekit-i18n? Start here:
 - [Requirements](./GETTING_STARTED.md#requirements) and
   [installation](./GETTING_STARTED.md#installation) – Svelte 5, Node 22 / Bun 1.2 / Deno 2,
   ESM-only
+- [Choose your message format](./GETTING_STARTED.md#choose-your-message-format) –
+  `sveltekit-i18n` (curly), or `@sveltekit-i18n/base` with the parser of ICU,
+  MessageFormat 2, i18next or Fluent, and the app in MessageFormat 2
 - [Basic concepts](./GETTING_STARTED.md#basic-concepts) – locales, keys, loaders,
   namespaces, the instance
 - [Your first multilingual app](./GETTING_STARTED.md#your-first-multilingual-app) –
@@ -283,7 +286,7 @@ renders, and the rich-text documents `extension-slate`,
   ([releases](https://github.com/sveltekit-i18n/typegen/releases))
 - **[@sveltekit-i18n/sv](https://github.com/sveltekit-i18n/sv)** – the Svelte
   CLI add-on that sets sveltekit-i18n up in a SvelteKit project
-  (`npx sv add "@sveltekit-i18n"`)
+  (`npx sv add "@sveltekit-i18n"`), in the message format you pick
   ([releases](https://github.com/sveltekit-i18n/sv/releases))
 - **[Extensions](https://github.com/sveltekit-i18n/extensions)** – official
   adapters for the `config.extensions` pipe
@@ -403,7 +406,8 @@ current version off npm.
 [parser-curly](https://github.com/sveltekit-i18n/parsers/tree/master/parser-curly)
 
 #### Use a different message format
-→ [Architecture: When to Use Each Package](./ARCHITECTURE.md#when-to-use-each-package);
+→ [Getting Started: Choose your message format](./GETTING_STARTED.md#choose-your-message-format),
+[Architecture: When to Use Each Package](./ARCHITECTURE.md#when-to-use-each-package);
 the parsers compared by size, time and heap:
 [parsers' BENCH.md](https://github.com/sveltekit-i18n/parsers/blob/master/BENCH.md)
 
