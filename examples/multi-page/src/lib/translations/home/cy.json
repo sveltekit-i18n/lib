@@ -1,0 +1,5 @@
+{
+  "counter": {
+    "text": "{{count:plural; 0:Dim cŵn; default:{{count:plural; one:{{count}} ci; two:{{count}} gi; few:{{count}} chi; many:{{count}} chi; other:{{count}} ci;}};}}, {{count:plural; zero:{{count}} cathod; one:{{count}} gath; two:{{count}} gath; few:{{count}} cath; many:{{count}} chath; other:{{count}} cath;}}"
+  }
+}

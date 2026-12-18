@@ -3,13 +3,15 @@ import { defineI18n } from 'sveltekit-i18n/kit';
 
 import ar from './ar.json';
 import cs from './cs.json';
+import cy from './cy.json';
 import de from './de.json';
 import en from './en.json';
 import sk from './sk.json';
 
 // Arabic is written right to left: `%dir%` in `app.html` and `use()` follow it.
 // Slovak is translated in part: `fallbackLocale` below fills in the rest.
-export const LOCALES = ['en', 'cs', 'de', 'ar', 'sk'] as const;
+// Welsh holds only its plural counter, whose count takes all six categories.
+export const LOCALES = ['en', 'cs', 'de', 'ar', 'sk', 'cy'] as const;
 
 /**
  * The shell strings are inline rather than loaded — the error page renders
@@ -30,7 +32,7 @@ export const config = {
   defaultLocale: 'en',
   // Where a key the active locale lacks is read.
   fallbackLocale: 'en',
-  translations: { en, cs, de, ar, sk },
+  translations: { en, cs, de, ar, sk, cy },
   loaders: NAMESPACES.map(({ namespace, routes }) => ({
     locale: LOCALES,
     namespace,
