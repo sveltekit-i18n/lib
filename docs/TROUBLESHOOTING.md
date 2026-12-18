@@ -1621,7 +1621,7 @@ Translations render as text. For markup, add [`@sveltekit-i18n/extension-html`](
 <i18n.T key="intro" params={{ name }} />
 ```
 
-`t()` keeps returning the markup as text, for attributes and `<title>`. See [Markup in a message](./README.md#markup-in-a-message) and the [`html`](../examples/html) example.
+`t()` keeps returning the markup as text, for attributes and `<title>`. See [Markup in a message](./README.md#markup-in-a-message), the [`html`](../examples/html) example and, for links, `lang` and hidden text a screen reader reads, the [`accessible-rich-text`](../examples/accessible-rich-text) example.
 
 The parser has to pass the tags through. With `parser-icu`, a message with tags comes back raw and is reported as `failed-message`, since ICU reads a tag as its own syntax: build that parser with `ignoreTag: true`. What each official parser needs is in [extension-html's README](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html#parsers).
 

@@ -131,6 +131,17 @@ nothing is deployed that could drift from what is in this repository.
   and what is dropped and reported
 - one page, `@sveltejs/adapter-node`
 
+[`accessible-rich-text`](./accessible-rich-text) — accessibility patterns in a message with markup · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/accessible-rich-text?startScript=dev&file=src/lib/translations/index.ts)
+- [`@sveltekit-i18n/extension-html`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-html)
+  with a component map per usage: a message names its parts by tags of its
+  own, and the app decides what each renders as
+- links inside a sentence whose word order differs per locale, with the
+  address the app's; an English product name marked with `lang` inside a
+  Czech or German sentence
+- a translated `aria-label`, visually hidden text, and a Svelte component
+  mapped into a message
+- two pages, `@sveltejs/adapter-node`
+
 [`markdown`](./markdown) — Markdown in a message, rendered as elements · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/markdown?startScript=dev&file=src/lib/translations/index.ts)
 - [`@sveltekit-i18n/extension-markdown`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-markdown)
   in the config handed to `defineI18n()`: `<i18n.T key="…" />` renders the

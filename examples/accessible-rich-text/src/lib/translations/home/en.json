@@ -1,0 +1,34 @@
+{
+  "badge": "@sveltekit-i18n/extension-html",
+  "title": "Rich text every reader gets",
+  "lead": "Translators write the sentence; the app decides what each tagged part of it becomes. <code>&lt;i18n.T&gt;</code> renders the result as elements Svelte creates, with no <code>@html</code> anywhere.",
+  "links": {
+    "title": "A link where the sentence puts it",
+    "text": "By continuing, you accept the <terms>terms of use</terms> and the <privacy>privacy policy</privacy>.",
+    "note": "The message names each link by a tag of its own and carries no address. Every locale puts the links where the sentence reads best — Czech opens the sentence with one, German names the privacy policy first — and the app maps <code>terms</code> and <code>privacy</code> to links to its own pages."
+  },
+  "product": {
+    "title": "A name in another language",
+    "text": "Turn on <product>Focus Mode</product> in the settings to hide everything but the text.",
+    "note": "The product keeps its English name in every locale. The app maps <code>product</code> to a <code>span</code> with <code>lang=\"en\"</code> and <code>translate=\"no\"</code>, so a screen reader pronounces it as English inside a Czech or a German sentence, and a page translator leaves it alone."
+  },
+  "names": {
+    "title": "An accessible name and hidden text",
+    "rating": "<stars>{{stars}}</stars> <hidden>Rated {{rating}} out of 5</hidden>",
+    "more": "Every page can be used with the keyboard alone. <more>Read more</more>",
+    "moreLabel": "Read more about keyboard use",
+    "note": "The stars are hidden from assistive technology, which reads the rating from text that is hidden from the eye instead. The link's accessible name is a translation of its own, which the app sets as its <code>aria-label</code> with <code>t()</code>: an attribute is text. It starts with the words the link shows, so a voice command that says them still finds it."
+  },
+  "component": {
+    "title": "A component inside a message",
+    "text": "The <guide>WCAG quick reference</guide> lists every success criterion.",
+    "note": "The app maps <code>guide</code> to a Svelte component of its own, which links to the address the app gives it, in a new tab, and says so in text a screen reader reads and the eye does not see."
+  },
+  "roles": {
+    "title": "Who decides what",
+    "translators": "<b>Translators</b> decide the words, their order and which of them a tag wraps.",
+    "app": "<b>The app</b> decides what each tag renders as, where a link goes and which attributes it carries. On these tags a translation may set only <code>lang</code>, <code>dir</code>, <code>title</code> and <code>translate</code>; anything else is dropped and reported. A translation's own <code>&lt;a&gt;</code> renders as its text, so no message can send a link somewhere else.",
+    "own": "This message contains <a href=\"https://example.com/\">a link of its own</a>, which renders as text alone.",
+    "raw": "The first message as the catalogue holds it, which is what <code>t()</code> returns:"
+  }
+}

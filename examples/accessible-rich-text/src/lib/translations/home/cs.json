@@ -1,0 +1,34 @@
+{
+  "badge": "@sveltekit-i18n/extension-html",
+  "title": "Formátovaný text pro každého čtenáře",
+  "lead": "Překladatel píše větu, aplikace rozhoduje, čím se stane každá její označená část. <code>&lt;i18n.T&gt;</code> výsledek vykreslí jako elementy, které vytvoří Svelte, bez jediného <code>@html</code>.",
+  "links": {
+    "title": "Odkaz tam, kam ho dá věta",
+    "text": "<terms>Podmínky použití</terms> a <privacy>zásady ochrany soukromí</privacy> přijímáte tím, že budete pokračovat.",
+    "note": "Zpráva pojmenuje každý odkaz vlastním tagem a nenese žádnou adresu. Každý jazyk dá odkazy tam, kde se věta čte nejlépe — čeština jimi větu začne, němčina jmenuje nejdřív ochranu soukromí — a aplikace mapuje <code>terms</code> a <code>privacy</code> na odkazy na své stránky."
+  },
+  "product": {
+    "title": "Název v jiném jazyce",
+    "text": "Zapněte v nastavení <product>Focus Mode</product> a uvidíte jen text.",
+    "note": "Produkt má ve všech jazycích svůj anglický název. Aplikace mapuje <code>product</code> na <code>span</code> s <code>lang=\"en\"</code> a <code>translate=\"no\"</code>, takže ho čtečka obrazovky v české nebo německé větě vysloví anglicky a překladač stránky ho nechá být."
+  },
+  "names": {
+    "title": "Přístupný název a skrytý text",
+    "rating": "<stars>{{stars}}</stars> <hidden>Hodnocení {{rating}} z 5</hidden>",
+    "more": "Každou stránku lze ovládat jen klávesnicí. <more>Číst dál</more>",
+    "moreLabel": "Číst dál o ovládání klávesnicí",
+    "note": "Hvězdičky jsou před asistivními technologiemi skryté a ty místo nich čtou hodnocení z textu, který je skrytý očím. Přístupný název odkazu je samostatný překlad, který aplikace nastaví jako jeho <code>aria-label</code> přes <code>t()</code>: atribut je text. Začíná slovy, která odkaz ukazuje, takže ho hlasový příkaz s nimi pořád najde."
+  },
+  "component": {
+    "title": "Komponenta uvnitř zprávy",
+    "text": "Všechna kritéria úspěchu najdete v <guide>rychlé referenci WCAG</guide>.",
+    "note": "Aplikace mapuje <code>guide</code> na vlastní komponentu Svelte, která odkazuje na adresu, kterou jí aplikace dá, na nové kartě, a řekne to textem, který čtečka obrazovky přečte a oko nevidí."
+  },
+  "roles": {
+    "title": "Kdo o čem rozhoduje",
+    "translators": "<b>Překladatelé</b> rozhodují o slovech, jejich pořadí a o tom, která z nich tag obalí.",
+    "app": "<b>Aplikace</b> rozhoduje, čím se který tag vykreslí, kam vede odkaz a jaké atributy nese. Na těchto tazích smí překlad nastavit jen <code>lang</code>, <code>dir</code>, <code>title</code> a <code>translate</code>; cokoli jiného se zahodí a nahlásí. Vlastní <code>&lt;a&gt;</code> překladu se vykreslí jako jeho text, takže žádná zpráva nepošle odkaz jinam.",
+    "own": "Tahle zpráva obsahuje <a href=\"https://example.com/\">vlastní odkaz</a>, který se vykreslí jen jako text.",
+    "raw": "První zpráva tak, jak ji drží katalog, což vrací <code>t()</code>:"
+  }
+}

@@ -60,6 +60,10 @@
       "title": "HTML",
       "text": "Markup ve zprávě vykreslený jako elementy: komponenta T z extension-html, payload vykreslený jako text, tag namapovaný na komponentu a co se nikdy nevykreslí."
     },
+    "accessible-rich-text": {
+      "title": "Přístupný formátovaný text",
+      "text": "Vzory přístupnosti ve zprávě s markupem přes mapu komponent z extension-html: odkazy, jejichž pořadí slov se liší podle jazyka, anglický název produktu označený atributem lang, přeložený aria-label, vizuálně skrytý text a komponenta Svelte namapovaná do zprávy."
+    },
     "markdown": {
       "title": "Markdown",
       "text": "Markdown ve zprávě vykreslený jako elementy: komponenta T z extension-markdown, payload vykreslený jako text, odkaz namapovaný na komponentu, odstavce pro jedno použití a co zůstane textem."

@@ -1,0 +1,34 @@
+{
+  "badge": "@sveltekit-i18n/extension-html",
+  "title": "Rich Text, der alle erreicht",
+  "lead": "Übersetzer schreiben den Satz, die App entscheidet, was aus jedem markierten Teil wird. <code>&lt;i18n.T&gt;</code> rendert das Ergebnis als Elemente, die Svelte erzeugt, ganz ohne <code>@html</code>.",
+  "links": {
+    "title": "Ein Link, wo der Satz ihn hinstellt",
+    "text": "Wenn du fortfährst, akzeptierst du die <privacy>Datenschutzerklärung</privacy> und die <terms>Nutzungsbedingungen</terms>.",
+    "note": "Die Nachricht benennt jeden Link mit einem eigenen Tag und enthält keine Adresse. Jede Sprache setzt die Links, wo sich der Satz am besten liest — Tschechisch beginnt den Satz mit einem, Deutsch nennt den Datenschutz zuerst — und die App bildet <code>terms</code> und <code>privacy</code> auf Links zu ihren eigenen Seiten ab."
+  },
+  "product": {
+    "title": "Ein Name in einer anderen Sprache",
+    "text": "Schalte in den Einstellungen <product>Focus Mode</product> ein, dann bleibt nur der Text.",
+    "note": "Das Produkt behält in jeder Sprache seinen englischen Namen. Die App bildet <code>product</code> auf ein <code>span</code> mit <code>lang=\"en\"</code> und <code>translate=\"no\"</code> ab, also spricht ein Screenreader es in einem tschechischen oder deutschen Satz englisch aus, und ein Seitenübersetzer lässt es in Ruhe."
+  },
+  "names": {
+    "title": "Ein zugänglicher Name und versteckter Text",
+    "rating": "<stars>{{stars}}</stars> <hidden>Bewertet mit {{rating}} von 5</hidden>",
+    "more": "Jede Seite lässt sich allein mit der Tastatur bedienen. <more>Mehr lesen</more>",
+    "moreLabel": "Mehr lesen über die Bedienung mit der Tastatur",
+    "note": "Die Sterne sind vor assistiven Technologien verborgen, die stattdessen die Bewertung aus einem Text lesen, der dem Auge verborgen ist. Der zugängliche Name des Links ist eine eigene Übersetzung, die die App mit <code>t()</code> als sein <code>aria-label</code> setzt: ein Attribut ist Text. Er beginnt mit den Worten, die der Link zeigt, also findet ihn ein Sprachbefehl mit ihnen weiterhin."
+  },
+  "component": {
+    "title": "Eine Komponente in einer Nachricht",
+    "text": "Alle Erfolgskriterien stehen in der <guide>WCAG-Kurzreferenz</guide>.",
+    "note": "Die App bildet <code>guide</code> auf eine eigene Svelte-Komponente ab, die auf die Adresse verlinkt, die die App ihr gibt, in einem neuen Tab, und das in einem Text sagt, den ein Screenreader liest und das Auge nicht sieht."
+  },
+  "roles": {
+    "title": "Wer was entscheidet",
+    "translators": "<b>Übersetzer</b> entscheiden über die Wörter, ihre Reihenfolge und welche davon ein Tag umschließt.",
+    "app": "<b>Die App</b> entscheidet, was jeder Tag rendert, wohin ein Link führt und welche Attribute er trägt. Auf diesen Tags darf eine Übersetzung nur <code>lang</code>, <code>dir</code>, <code>title</code> und <code>translate</code> setzen; alles andere wird verworfen und gemeldet. Ein eigenes <code>&lt;a&gt;</code> einer Übersetzung rendert als sein Text, also leitet keine Nachricht einen Link woandershin.",
+    "own": "Diese Nachricht enthält <a href=\"https://example.com/\">einen eigenen Link</a>, der nur als Text erscheint.",
+    "raw": "Die erste Nachricht, wie der Katalog sie hält, also was <code>t()</code> zurückgibt:"
+  }
+}

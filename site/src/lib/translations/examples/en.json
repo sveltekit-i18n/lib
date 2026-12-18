@@ -60,6 +60,10 @@
       "title": "HTML",
       "text": "Markup in a message rendered as elements: extension-html's T component, a payload rendered as text, a tag mapped to a component, and what never renders."
     },
+    "accessible-rich-text": {
+      "title": "Accessible rich text",
+      "text": "Accessibility patterns in a message with markup, through extension-html's component map: links whose word order differs per locale, an English product name marked with lang, a translated aria-label, visually hidden text and a Svelte component mapped into a message."
+    },
     "markdown": {
       "title": "Markdown",
       "text": "Markdown in a message rendered as elements: extension-markdown's T component, a payload rendered as text, a link mapped to a component, paragraphs per usage, and what stays text."

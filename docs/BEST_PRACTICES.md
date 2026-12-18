@@ -1053,7 +1053,10 @@ export const { handle, load, use, get } = defineI18n({
   channel that counts should deduplicate.
 
 The [`html`](../examples/html) example renders an escaped payload, a tag as a
-component and block elements per usage.
+component and block elements per usage; the
+[`accessible-rich-text`](../examples/accessible-rich-text) example maps a
+message's tags to links, `lang`, an `aria-label` and visually hidden text, and
+unmaps `a` so that every destination is the app's.
 
 ### Markdown in a message
 

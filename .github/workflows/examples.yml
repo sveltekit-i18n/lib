@@ -174,6 +174,13 @@ jobs:
           # The warnings in the log are the reports the page exists to show.
           check html en / '<ul><li>' 'This <a>link</a> has no address, and the image' 'target="_blank" rel="noopener noreferrer"'
           check html cs / 'Ahoj <b>&lt;b>Ann&lt;/b></b>, vítej zpět.'
+          # The address, `lang`, `aria-label` and the hidden text come from the
+          # app's map, around the words and the order each locale's message
+          # gives them; a translation's own `<a href>` renders as its text.
+          check accessible-rich-text en / 'you accept the <a href="/legal#terms">terms of use</a> and the <a href="/legal#privacy">privacy policy</a>.' '<span lang="en" translate="no">Focus Mode</span>' '<span aria-hidden="true">★★★★☆</span> <span class="visually-hidden">Rated 4 out of 5</span>' '<a href="/legal#keyboard" aria-label="Read more about keyboard use">Read more</a>' 'target="_blank" rel="noopener noreferrer">WCAG quick reference <span aria-hidden="true">↗</span> <span class="visually-hidden">(opens in a new tab)</span></a>' '<p>This message contains a link of its own, which renders as text alone.</p>'
+          check accessible-rich-text cs / '<p class="example[^"]*"><a href="/legal#terms">Podmínky použití</a> a <a href="/legal#privacy">' 'Zapněte v nastavení <span lang="en" translate="no">Focus Mode</span>' 'aria-label="Číst dál o ovládání klávesnicí">Číst dál</a>' '<span class="visually-hidden">(otevře se na nové kartě)</span></a>' '<p>Tahle zpráva obsahuje vlastní odkaz, který se vykreslí jen jako text.</p>'
+          check accessible-rich-text de / 'akzeptierst du die <a href="/legal#privacy">Datenschutzerklärung</a> und die <a href="/legal#terms">Nutzungsbedingungen</a>.' '<span class="visually-hidden">Bewertet mit 4 von 5</span>' '<p>Diese Nachricht enthält einen eigenen Link, der nur als Text erscheint.</p>'
+          check accessible-rich-text cs /legal '<section class="panel" id="terms"><h2>Podmínky použití'
           # Likewise for Markdown: the payload's `*` stays text inside the
           # message's own `**`, and the blocked link and the image render as text.
           check markdown en / 'Hello <strong>\*Ann\*</strong>, welcome back.' 'a line:<br>like this one.</p>' 'target="_blank" rel="noopener noreferrer"' 'This <a>link</a> has no address, a picture shows only' '&lt;b>raw HTML&lt;/b>'
