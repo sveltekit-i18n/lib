@@ -21,7 +21,9 @@ export const LOCALES = ['en', 'cs', 'de', 'ar', 'sk', 'cy'] as const;
 export const NAMESPACES = [
   { namespace: 'home', routes: ['/'] },
   // A predicate: the about section, and any page that is ever added below it.
-  { namespace: 'about', routes: [(route: string) => route === '/about' || route.startsWith('/about/')] },
+  // `cache` is the loader's own freshness window: a visit more than a minute
+  // after its last load runs it again; `home` keeps the config's, which never ends.
+  { namespace: 'about', routes: [(route: string) => route === '/about' || route.startsWith('/about/')], cache: 60_000 },
 ];
 
 // `as const` keeps the locales literal, so `setLocale()` and `locale` complete
@@ -33,10 +35,11 @@ export const config = {
   // Where a key the active locale lacks is read.
   fallbackLocale: 'en',
   translations: { en, cs, de, ar, sk, cy },
-  loaders: NAMESPACES.map(({ namespace, routes }) => ({
+  loaders: NAMESPACES.map(({ namespace, routes, cache }) => ({
     locale: LOCALES,
     namespace,
     routes,
+    cache,
     loader: async ({ locale, namespace }) => (await import(`./${namespace}/${locale}.json`)).default,
   })),
 } as const satisfies Config;
