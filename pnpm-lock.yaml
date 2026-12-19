@@ -74,7 +74,7 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -105,7 +105,7 @@ importers:
   examples/cms-prerender:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-static':
@@ -136,7 +136,7 @@ importers:
   examples/component-scoped-csr:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -167,7 +167,7 @@ importers:
   examples/component-scoped-ssr:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -201,7 +201,7 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -235,7 +235,7 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -266,7 +266,7 @@ importers:
   examples/locale-domains:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -297,7 +297,7 @@ importers:
   examples/locale-param:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -328,7 +328,7 @@ importers:
   examples/locale-router:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -359,7 +359,7 @@ importers:
   examples/locale-router-advanced:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-static':
@@ -390,7 +390,7 @@ importers:
   examples/locale-router-static:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-static':
@@ -424,7 +424,7 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -455,7 +455,7 @@ importers:
   examples/mdsvex:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-static':
@@ -489,7 +489,7 @@ importers:
   examples/multi-page:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -523,7 +523,7 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -557,7 +557,7 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -591,7 +591,7 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -625,7 +625,7 @@ importers:
         specifier: ^3.3.0
         version: 3.3.0(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -656,7 +656,7 @@ importers:
   examples/translated-paths:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -687,10 +687,10 @@ importers:
   examples/typed-access:
     dependencies:
       '@sveltekit-i18n/extension-typed-access':
-        specifier: ^3.0.2
-        version: 3.0.2(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
+        specifier: ^3.0.3
+        version: 3.0.3(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       sveltekit-i18n:
-        specifier: ^3.6.0
+        specifier: ^3.7.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':
@@ -1573,8 +1573,8 @@ packages:
       '@sveltekit-i18n/base': ^3.1.0-next.0
       svelte: '>=5'
 
-  '@sveltekit-i18n/extension-typed-access@3.0.2':
-    resolution: {integrity: sha512-nR6QwHA2x9X1c6FeAkYz74eN5j30UC+ngtjpOO8NZhutsCb85hdt5sz4+1JukidUkqPrOftULYWNekETGqks7w==}
+  '@sveltekit-i18n/extension-typed-access@3.0.3':
+    resolution: {integrity: sha512-Wp2sCZBwk2WWIg5bO5kgBul9/2wZUR+E+7j4P+JouHbTtsMacx+l6B78d8gq75Xj5pCspeB9qXccMxyUgq3B+g==}
     engines: {node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.1.0-next.0
@@ -4046,7 +4046,7 @@ snapshots:
       '@sveltekit-i18n/base': 3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       svelte: 5.61.0(@typescript-eslint/types@8.70.0)
 
-  '@sveltekit-i18n/extension-typed-access@3.0.2(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))':
+  '@sveltekit-i18n/extension-typed-access@3.0.3(@sveltekit-i18n/base@3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0)))(svelte@5.61.0(@typescript-eslint/types@8.70.0))':
     dependencies:
       '@sveltekit-i18n/base': 3.6.0(svelte@5.61.0(@typescript-eslint/types@8.70.0))
       svelte: 5.61.0(@typescript-eslint/types@8.70.0)
