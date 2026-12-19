@@ -81,8 +81,8 @@ describe('/kit', () => {
 
     const { i18n: other } = await load(event);
 
-    await one.loadConfig({ ...reporting, log: { logger: second.logger }, initLocale: 'en' });
-    await other.loadConfig({ ...reporting, log: undefined, initLocale: 'en' });
+    await one.loadConfig({ ...reporting, log: { logger: second.logger }, defaultLocale: 'en' });
+    await other.loadConfig({ ...reporting, log: undefined, defaultLocale: 'en' });
     other.t('common.greeting', { name: 'Jarda' });
 
     expect(first.calls).toHaveLength(2);
