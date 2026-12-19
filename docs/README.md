@@ -3005,7 +3005,7 @@ spelling of the route it hands the loaders. What to check:
   [Svelte CLI](https://svelte.dev/docs/cli) add-on,
   `npx sv add "@sveltekit-i18n"`, that sets sveltekit-i18n up in a SvelteKit 3
   project — the dependencies, the translations, the `sveltekit-i18n/kit`
-  wiring and, if you want them, typed keys and a demo page. Its next release
+  wiring and, if you want them, typed keys and a demo page. Its 1.1 release
   adds `fluent` to its formats, `markdown` to its extensions and `translated`
   routing, which sets up translated pathnames.
 
