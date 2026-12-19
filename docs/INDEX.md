@@ -458,8 +458,8 @@ the parsers compared by size, time and heap:
 7. [Upgrading from 3.2](./README.md#upgrading-from-32) – what 3.3 changes
 8. [Upgrading from 3.1](./README.md#upgrading-from-31) – what 3.2 changes
 9. [Upgrading from 3.0](./README.md#upgrading-from-30) – what 3.1 changes
-9. [Best Practices: Instance Ownership](./BEST_PRACTICES.md#instance-ownership) –
-   what per-request instances change
+10. [Best Practices: Instance Ownership](./BEST_PRACTICES.md#instance-ownership) –
+    what per-request instances change
 
 ### For Advanced Users
 1. [Architecture Overview](./ARCHITECTURE.md) – understand the system
