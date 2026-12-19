@@ -2781,9 +2781,17 @@ What to check:
   [`l()`](#llocale-key-payload-props) after a warm load, for text that keeps its language whatever the page
   shows.
 - **Examples**: [accessible-rich-text](https://github.com/sveltekit-i18n/lib/tree/master/examples/accessible-rich-text)
-  shows the accessibility patterns of a message that carries markup, and
+  shows the accessibility patterns of a message that carries markup;
+  [slate](https://github.com/sveltekit-i18n/lib/tree/master/examples/slate),
+  [portable-text](https://github.com/sveltekit-i18n/lib/tree/master/examples/portable-text),
+  [prosemirror](https://github.com/sveltekit-i18n/lib/tree/master/examples/prosemirror) and
+  [contentful](https://github.com/sveltekit-i18n/lib/tree/master/examples/contentful)
+  render a rich-text document of each format through its extension; and
   [multi-page](https://github.com/sveltekit-i18n/lib/tree/master/examples/multi-page) adds Welsh, with all six of its plural
   categories, and a loader with a `cache` window of its own.
+- **[Choose your message format](./GETTING_STARTED.md#choose-your-message-format)**:
+  `sveltekit-i18n` with Curly, or `@sveltekit-i18n/base` with one of the other
+  parsers as an equal path, with a Quick Start for MessageFormat 2.
 
 Released beside it:
 

@@ -687,7 +687,7 @@ the app and change only with a deploy.
 // load trigger after an hour
 const config = { cache: 3600000 };
 
-// Always stale — every load trigger refetches
+// Always stale — every activating trigger refetches
 const config = { cache: 0 };
 
 // A window per loader: prices refresh every minute, the rest never
