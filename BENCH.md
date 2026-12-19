@@ -1,9 +1,9 @@
 # Benchmark
 
-What `pnpm run bench` measured on `sveltekit-i18n` 3.6.0, written by the release that published it. A pull request compares its branch with its base in a comment; this file keeps the figures of each release beside its code.
+What `pnpm run bench` measured on `sveltekit-i18n` 3.7.0, written by the release that published it. A pull request compares its branch with its base in a comment; this file keeps the figures of each release beside its code.
 
-Node v24.22.3, linux x64; times and heap readings are medians of 11 processes, a time each the median of its rounds; a spread leaves out the lowest and the highest quarter of them, rounded down. Sizes include the core and the parser, and leave out `svelte`, which is the app's.
-Dependencies: @sveltekit-i18n/base 3.5.1, @sveltekit-i18n/parser-curly 3.3.3.
+Node v24.24.0, linux x64; times and heap readings are medians of 11 processes, a time each the median of its rounds; a spread leaves out the lowest and the highest quarter of them, rounded down. Sizes include the core and the parser, and leave out `svelte`, which is the app's.
+Dependencies: @sveltekit-i18n/base 3.6.0, @sveltekit-i18n/parser-curly 3.3.3.
 
 ## Counts
 
@@ -33,10 +33,10 @@ Bytes of a browser bundle: the same on every machine.
 
 | Row | Value |
 | --- | ---: |
-| browser bundle of I18n from the entry, minified | 57,069 B |
-| browser bundle of I18n from the entry, minified and gzipped | 20,659 B |
-| browser bundle of defineI18n from /kit, minified | 67,303 B |
-| browser bundle of defineI18n from /kit, minified and gzipped | 24,875 B |
+| browser bundle of I18n from the entry, minified | 66,810 B |
+| browser bundle of I18n from the entry, minified and gzipped | 24,159 B |
+| browser bundle of defineI18n from /kit, minified | 77,074 B |
+| browser bundle of defineI18n from /kit, minified and gzipped | 28,383 B |
 | browser bundle of I18n from the entry, this package's code alone, minified | 784 B |
 | browser bundle of I18n from the entry, this package's code alone, minified and gzipped | 486 B |
 | browser bundle of defineI18n from /kit, this package's code alone, minified | 773 B |
@@ -48,11 +48,11 @@ Microseconds, of one machine at one time: compare them only with figures measure
 
 | Row | Median | Spread |
 | --- | ---: | --- |
-| t, a hit (10,000 keys) | 0.546 µs | 0.526 µs to 0.566 µs |
-| t, a hit with a placeholder (10,000 keys) | 0.573 µs | 0.483 µs to 0.723 µs |
-| new I18n, a config of 10 loaders | 24.2 µs | 23.2 µs to 24.6 µs |
-| loadConfig, a config of 10 loaders | 12.5 µs | 12.2 µs to 12.9 µs |
-| defineI18n, a config of 10 loaders | 0.864 µs | 0.796 µs to 1.21 µs |
+| t, a hit (10,000 keys) | 0.548 µs | 0.523 µs to 0.562 µs |
+| t, a hit with a placeholder (10,000 keys) | 0.688 µs | 0.47 µs to 0.743 µs |
+| new I18n, a config of 10 loaders | 24.7 µs | 24.5 µs to 24.9 µs |
+| loadConfig, a config of 10 loaders | 12.5 µs | 12.4 µs to 12.8 µs |
+| defineI18n, a config of 10 loaders | 1.06 µs | 0.858 µs to 1.24 µs |
 
 ## Heap
 
@@ -60,5 +60,5 @@ Bytes of heap retained, read in a process of their own without V8's optimizing c
 
 | Row | Median | Spread |
 | --- | ---: | --- |
-| heap retained per instance built, loaded and dropped, from 1,500 to 4,500 instances | 0 B | 0 B to 0 B |
-| heap retained per page render through the server and universal loads, from 1,500 to 4,500 renders | 0 B | 0 B to 0 B |
+| heap retained per instance built, loaded and dropped, from 1,500 to 4,500 instances | 33 B | 33 B to 33 B |
+| heap retained per page render through the server and universal loads, from 1,500 to 4,500 renders | 22 B | 22 B to 22 B |
