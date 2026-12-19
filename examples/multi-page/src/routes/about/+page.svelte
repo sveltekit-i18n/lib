@@ -21,9 +21,10 @@
   const fallbacks = $derived(i18n.fallbackLocales().join(', ') || '–');
 
   // What a load of this locale on this route runs, read off the config alone:
-  // the active locale's loaders and those of its fallbacks.
+  // the active locale's loaders and those of its fallbacks, with the freshness
+  // window a loader states of its own.
   const loaders = $derived((i18n.locale ? matchLoaders(config, i18n.locale, page.url.pathname) : [])
-    .map(({ loader }) => `${loader.locale}/${loader.namespace}`)
+    .map(({ loader }) => `${loader.locale}/${loader.namespace}${loader.cache === undefined ? '' : ` (cache: ${loader.cache} ms)`}`)
     .join(', '));
 </script>
 

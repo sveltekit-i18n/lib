@@ -154,8 +154,9 @@ jobs:
           check multi-page de /about 'Diese Seite hat ihren eigenen Namensraum'
           check multi-page ar / 'ترجمات تصل مع المسار' '<html lang="ar" dir="rtl">'
           # Slovak lacks the lead, read in English, its fallback: the
-          # payload carries the English text too, but not inside a `<p>`.
-          check multi-page sk /about '<h1>Táto stránka si priniesla' '<p>The about loader ran' '<code>en</code>' '<code>en/about, sk/about</code>'
+          # payload carries the English text too, but not inside a `<p>`. The
+          # about loaders state a window of their own.
+          check multi-page sk /about '<h1>Táto stránka si priniesla' '<p>The about loader ran' '<code>en</code>' '<code>en/about (cache: 60000 ms), sk/about (cache: 60000 ms)</code>'
           # Welsh holds only its counter, whose count of 2 takes `two` in the
           # plural nested under the exact `0`; the rest reads in English, its
           # fallback.

@@ -25,12 +25,16 @@ the browser tab, with nothing installed locally.
 
 `home` and `about` each have their own loader and their own `routes`. Open
 `/about` and the `about` loader runs; come back and nothing runs, because a
-loader runs once per freshness window and route params. `about` matches its
+loader runs once per freshness window and route params. `about` states
+`cache: 60_000`, a freshness window of its own: come back to `/about` more
+than a minute after it loaded and it runs again, while `home`, under the
+config's window, which never ends, does not. `about` matches its
 routes with a predicate, `(route) => route === '/about' ||
 route.startsWith('/about/')`, so a page added under `/about/` loads it too.
 The `/about` panel lists what a load of the active locale on that route runs,
 through `matchLoaders(config, locale, route)` from `sveltekit-i18n/utils`,
-which reads the config alone and calls no loader.
+which reads the config alone and calls no loader, each with the window it
+states of its own.
 
 The strings the shell itself needs — navigation, language names, the error page
 — are inline in `config.translations`. They have to be: the error page renders
