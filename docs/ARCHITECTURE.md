@@ -374,8 +374,10 @@ preload too — a page a hovered link leads to. See
 `preload(locale, route)` is the request of a navigation that may never commit.
 Like an activating trigger, it evaluates the `cache` window in step 2 and runs
 a `cache: false` loader; like a warm load, it shows nothing — it activates
-nothing in steps 4 and 8, and lands what it fetched as a warm load does, data
-for other route params kept aside. It resolves to a token. The call that
+nothing in steps 4 and 8, and replaces nothing that is shown: what it fetched
+of a loader that delivered nothing yet fills its namespace unless anything
+shown names it, and the rest, data for other route params included, is kept
+aside for the call its token is handed to. It resolves to a token. The call that
 commits the navigation takes it as `{ preloaded }`, shows what the preload
 fetched instead of fetching it again, and leaves expiry to the preload; what
 the preload shared from a `cache: false` fetch already in flight is shown, then
@@ -491,9 +493,11 @@ method returned — never poll `loading`.
 
 ### Cache and invalidation
 
-Freshness is stamped per locale. `config.cache` (milliseconds, default
-`Number.POSITIVE_INFINITY`) says how long that stamp holds, and the next
-activating trigger after it elapses runs the loaders again;
+Freshness is stamped per locale, or per loader for one that states a number
+as its own `cache`, which applies to it in place of the config's.
+`config.cache` (milliseconds, default `Number.POSITIVE_INFINITY`) says how
+long the locale's stamp holds, and the next activating trigger after it
+elapses runs the loaders again;
 `invalidate(locale?, namespace?)` drops the records on demand, for a locale, a
 namespace, or both:
 
@@ -522,6 +526,9 @@ starts no window and is outside expiry. A call handed a `preload()` token
 shows what that preload fetched of it instead of running it again; what the
 preload shared from a fetch already in flight is shown, then fetched again
 behind it, since that fetch started before the navigation was requested.
+`config.cache: false` makes every loader that states no `cache` of its own
+such a loader. `cache: 0` is not `false`: it is a window, always stale, that
+the core keeps.
 
 ### Server and client
 
