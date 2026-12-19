@@ -689,7 +689,19 @@ const config = { cache: 3600000 };
 
 // Always stale — every load trigger refetches
 const config = { cache: 0 };
+
+// A window per loader: prices refresh every minute, the rest never
+const config = {
+  loaders: [
+    { locale: 'en', namespace: 'common', loader: common },
+    { locale: 'en', namespace: 'prices', cache: 60000, loader: prices },
+  ],
+};
 ```
+
+A loader's own `cache` applies to it in place of the config's, whatever that
+is, so a single namespace from a live source does not shorten the window of
+the files that ship with the app.
 
 Expiry is evaluated on the **next activating load trigger**
 (`loadTranslations`, `setLocale`, `setRoute`) or `preload()`; nothing refetches
@@ -705,7 +717,10 @@ an HTTP cache — gets `cache: false` on its loader. The core then keeps no
 freshness for it: it runs on every trigger that selects it, and its source
 decides what is fresh. Without it, a loader that answers from its own cache
 after `invalidate()` hands back the same stale table, and the core stamps it
-fresh anyway.
+fresh anyway. When every source caches, `config.cache: false` does this for
+each loader that states no `cache` of its own. It is not `cache: 0`, a window
+the core keeps that is always stale: see
+[base — No caching by the core](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#no-caching-by-the-core).
 
 **⚠️ On the server, `cache` has little to hold on to.** A per-request instance
 lives for one render, so its bookkeeping dies with it — the cache that matters

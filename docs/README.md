@@ -27,6 +27,7 @@ when a `.ts` file is imported from a `.js` module or a plain `<script>`.
 - [Server-Side Rendering](#server-side-rendering)
 - [Testing components that translate](#testing-components-that-translate)
 - [Migrating from v2](#migrating-from-v2)
+- [Upgrading from 3.6](#upgrading-from-36)
 - [Upgrading from 3.5](#upgrading-from-35)
 - [Upgrading from 3.4](#upgrading-from-34)
 - [Upgrading from 3.3](#upgrading-from-33)
@@ -162,7 +163,7 @@ renders nothing until [`loadConfig()`](#loadconfigconfig) gives it one.
 | `fallbackValue` | `any` | the key itself | what `t`/`l` return for a missing key |
 | `preprocess` | `'full' \| 'preserveArrays' \| 'none' \| fn` | `'full'` | how loaded data is transformed before it is stored |
 | `sanitizeLocales` | `boolean \| (locale) => string` | `true` | how locale identifiers are normalized |
-| `cache` | `number` (ms) | `Number.POSITIVE_INFINITY` | how long loaded translations stay fresh |
+| `cache` | `number` (ms) \| `false` | `Number.POSITIVE_INFINITY` | how long loaded translations stay fresh |
 | `log` | `{ level?, prefix?, logger? }` | `{ level: 'warn', prefix: '[i18n]: ', logger: console }` | diagnostics |
 | `schema` | type-only map of key → payload | – | types the keys and payloads of `t`/`l` |
 | `extensions` | `readonly Extension.T[]` | `[]` | adapter functions the constructed instance is piped through |
@@ -232,6 +233,10 @@ descriptor; it is removed in the next major. Naming both is a type error.
   loader as `params`, and the loader runs again when they change; its new data
   replaces what it delivered for the previous params. Use `(?:...)` where you
   only need grouping.
+- **A number as `cache`** gives the loader a freshness window of its own, in
+  milliseconds, in place of the config's [`cache`](#cache), whatever that is:
+  `cache: 60_000` runs it again on the first activating trigger once a minute
+  has passed since its window opened. `cache: 0` is such a window, always stale, not `cache: false`.
 - **`cache: false`** marks a loader whose source caches on its own — a remote
   `query`, an SWR layer, an HTTP cache. It runs on every trigger that selects
   it, sharing a fetch of it already in flight for the same params and route,
@@ -331,6 +336,11 @@ resolves, beside a `defaultLocale` too. With
 config without `defaultLocale`: the locale a visitor gets when nothing they
 prefer is served, loaded only when negotiation picks it (see
 [Which locale](#which-locale)).
+
+A config that states it is reported at `warn`, through the logger
+[`log`](#log) configures, once per config: a copy, a
+[`loadConfig()`](#loadconfigconfig) of it and the instances
+`sveltekit-i18n/kit` builds from it count as one.
 
 ### `fallbackLocale`
 
@@ -434,12 +444,25 @@ elapsed, the **next** activating load trigger (`loadTranslations`,
 nothing refetches on its own in the background, and a call handed a preload's
 token leaves the window to that preload. For event-driven refreshes keep the
 default and call [`invalidate()`](#invalidatelocale-namespace). A loader with
-`cache: false` starts no window and is not covered by one.
+`cache: false` starts no window and is not covered by one, and a loader that
+states a number as its [`cache`](#loaders) keeps a window of its own in place
+of this one.
+
+`cache: false` leaves caching to the sources: every loader that states no
+`cache` of its own runs as a `cache: false` loader does, and one that states a
+number keeps its window. `cache: 0` is not `cache: false`: both fetch again on
+every activating trigger, but `0` also fetches right after a
+[`hydrate()`](#hydrateenvelope) and keeps data for route params nobody asked
+for yet, while `false` leaves freshness to the source.
 
 Expiry and invalidation drop bookkeeping, never displayed data by themselves:
 what is shown stays until the refetch lands, and then each loader's fresh data
 replaces what it delivered before, so a key its source dropped goes. Seeded
 data, a plain `hydrate()`'s included, came from no loader and stays.
+
+**📖 Full detail** (a window per loader, `cache: 0` beside `cache: false`):
+[base — A window per loader](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#a-window-per-loader),
+[base — No caching by the core](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#no-caching-by-the-core).
 
 ### `log`
 
@@ -842,6 +865,11 @@ lookup, so by default `l('EN', …)` and `l('en', …)` read the same table.
 {/each}
 ```
 
+`l` reads what is loaded: for text that keeps its language whatever the page
+shows, load that locale first with a warm load, as
+[base — Translating in a fixed locale](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#translating-in-a-fixed-locale)
+shows.
+
 #### `fallbackLocales(locale?)`
 
 **Returns:** `string[]` (reactive)
@@ -954,8 +982,10 @@ window, ends the pass a [`hydrate()`](#hydrateenvelope) hand-off serves, and
 runs a `cache: false` loader — unless a fetch of it for the same params and
 route is already in flight, which it shares. Like `{ activate: false }`, it
 shows nothing: it writes neither the requested locale nor the route, does not
-count towards [`loading`](#loading), and lands what it fetched as a warm load
-does.
+count towards [`loading`](#loading), and replaces nothing that is shown: what
+it fetched of a loader that delivered nothing yet fills its namespace, unless
+anything shown names it, and the rest is kept aside for the call its token is
+handed to.
 
 It resolves to a token for the next activating call of that locale and route,
 which takes it as `{ preloaded }` — on
@@ -1093,9 +1123,9 @@ A loader already in flight for what was invalidated is severed: what it returns
 or throws is discarded — it predates the invalidation — while the rest of its
 load lands. An activating trigger still in flight fetches the severed part
 again before it activates, so awaiting it still means its locale is loaded.
-A `cache: false` loader is covered too, and a
-[`preload()`](#preloadlocale-route) token issued before the call no longer
-serves.
+A `cache: false` loader is covered too, the window of a loader that states a
+number as its `cache` ends, and a [`preload()`](#preloadlocale-route) token
+issued before the call no longer serves.
 
 #### `snapshot(options?)`
 
@@ -1119,8 +1149,8 @@ Serializes what the instance holds for the **active locale** and the
 Both leave out every other locale. The envelope is plain data, so SvelteKit
 serializes it like any other load data. The data is **pre-preprocess**, so the
 receiving instance applies its own `config.preprocess`, and freshness is not
-transferred: a hydrated locale's [`cache`](#cache) window starts when the client
-receives the data.
+transferred: a hydrated locale's [`cache`](#cache) window, and that of a
+loader with a window of its own, starts when the client receives the data.
 
 #### `hydrate(envelope?)`
 
@@ -2687,6 +2717,85 @@ Also worth knowing:
   modules are compiled by your bundler.
 - **Parser reports go to the logger `log` configures**, at `warn`, unless
   `parserOptions.onReport` names another channel or `null`.
+
+## Upgrading from 3.6
+
+A 3.6 config loads in 3.7 as it is. 3.7 runs on `@sveltekit-i18n/base` 3.6.
+What to check:
+
+- **A stated [`initLocale`](#initlocale) is reported.** A config that states it logs a
+  deprecation at `warn` through the logger `log` configures, once per
+  config: a copy of it, a `loadConfig()` of it and the instances
+  `sveltekit-i18n/kit` builds from it per request count as one config, so
+  the wiring reports it once per process on the server and at most once per
+  page load in the browser. It behaves as it did; state `defaultLocale`
+  instead to silence it, as the [3.5 notes](#upgrading-from-35) describe.
+- **A [loader](#loaders)'s `cache` takes a number.** 3.6 accepted `false` alone, and
+  reported and ignored a number; 3.7 reads it as the loader's own freshness
+  window. `Loader.LoaderModule['cache']` and what `resolveLoaders()` returns
+  are typed `number | false`, so code that narrowed the property to `false`
+  by `cache !== undefined` has to compare with `false`.
+- **The config's [`cache`](#cache) takes `false`.** `Config`'s `cache` is typed
+  `number | false`. JavaScript that passed `false` got `0` in 3.6, a window
+  that is always stale; 3.7 reads it as no caching by the core, which is not
+  `0`.
+- **Under the built-in `preprocess` modes, a key that changes its shape leaves
+  nothing behind in `translations`.** A shorter list over a longer one, or a
+  string over a branch, merged from a loader's first delivery,
+  `addTranslations()` or `hydrate()`, left the old keys in `translations`
+  for `t()` to find; they now go, as they did when the namespace was rebuilt.
+  For such a merge, a custom `preprocess` is handed the locale's whole table,
+  and its output replaces the locale's table
+  ([base — Custom Function](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#custom-function)).
+- **A [`preload()`](#preloadlocale-route) nobody commits shows nothing.** What a preload fetched for
+  a namespace the page already shows — a `cache: false` loader's data, an
+  expired window's — replaced it at once in 3.6, so under
+  `sveltekit-i18n/kit` a hovered link could change the page. 3.7 keeps it for
+  the call the preload's token is handed to, which `sveltekit-i18n/kit`'s
+  commit is. Code that relied on a preload to refresh what is shown calls an
+  activating trigger instead.
+- **Within the same route params, the last request wins.** Of two requests
+  that asked a loader for the same params through different routes, the
+  delivery that landed last showed; now the request asked last wins, and an
+  earlier delivery that lands after it is dropped.
+- **Translations that contain themselves throw a `TypeError`**
+  (`Cannot walk translations that contain themselves.`) where 3.6 overflowed
+  the call stack. A tree of any depth without such a cycle no longer
+  overflows it. From a loader, the load fails as data that cannot be applied
+  does.
+
+3.7 brings in `@sveltekit-i18n/base` 3.6:
+
+- **A number as a loader's `cache`**: a freshness window of that loader's
+  own, in place of the config's `cache`, whatever that is. `cache: 0` is such
+  a window, stale at every activating trigger, and not `cache: false`: see
+  [base — A window per loader](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#a-window-per-loader).
+- **`false` as the config's `cache`**: every loader that states no `cache` of
+  its own runs as a `cache: false` loader, one that states a number keeps its
+  window. How it differs from `cache: 0`:
+  [base — No caching by the core](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#no-caching-by-the-core).
+- **[Guarantees](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#guarantees)**:
+  what a locale switch, a navigation and a preload promise, scenario by
+  scenario, each backed by a test.
+- **[Translating in a fixed locale](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#translating-in-a-fixed-locale)**:
+  [`l()`](#llocale-key-payload-props) after a warm load, for text that keeps its language whatever the page
+  shows.
+- **Examples**: [accessible-rich-text](https://github.com/sveltekit-i18n/lib/tree/master/examples/accessible-rich-text)
+  shows the accessibility patterns of a message that carries markup, and
+  [multi-page](https://github.com/sveltekit-i18n/lib/tree/master/examples/multi-page) adds Welsh, with all six of its plural
+  categories, and a loader with a `cache` window of its own.
+
+Released beside it:
+
+- [`@sveltekit-i18n/sv`](https://github.com/sveltekit-i18n/sv) 1.3 also offers
+  the Slate, Portable Text, ProseMirror and Contentful extensions.
+- [`@sveltekit-i18n/extension-typed-access`](https://github.com/sveltekit-i18n/extensions/tree/master/extension-typed-access)
+  3.0.3 documents a scoped node (`i18n.t.auth`).
+
+The core's notes:
+[base — Upgrading from 3.5](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-35).
+
+---
 
 ## Upgrading from 3.5
 
