@@ -25,7 +25,7 @@ jobs:
     # `publish.yml`, which changes only the version and BENCH.md, on the
     # commit its `tests` job ran this on.
     if: github.event_name != 'push' || github.actor != 'automation-for-actions[bot]'
-    uses: sveltekit-i18n/base/.github/workflows/matrix.yml@master
+    uses: sveltekit-i18n/base/.github/workflows/matrix.yml@ci/typescript-5.9-leg
     with:
       legs: ${{ inputs.legs || (github.event_name == 'push' && 'linux') || 'all' }}
       package-manager: pnpm
