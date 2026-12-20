@@ -11,7 +11,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "@sveltekit-i18n/extension-portable-text": "^3.0.0",
+    "@sveltekit-i18n/extension-portable-text": "^3.0.1",
     "sveltekit-i18n": "^3.7.0"
   },
   "devDependencies": {

@@ -71,8 +71,8 @@ importers:
   examples/accessible-rich-text:
     dependencies:
       '@sveltekit-i18n/extension-html':
-        specifier: ^3.1.0
-        version: 3.1.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
+        specifier: ^3.1.1
+        version: 3.1.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       sveltekit-i18n:
         specifier: ^3.7.0
         version: link:../..
@@ -198,8 +198,8 @@ importers:
   examples/contentful:
     dependencies:
       '@sveltekit-i18n/extension-contentful':
-        specifier: ^3.0.0
-        version: 3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
+        specifier: ^3.0.1
+        version: 3.0.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       sveltekit-i18n:
         specifier: ^3.7.0
         version: link:../..
@@ -232,8 +232,8 @@ importers:
   examples/html:
     dependencies:
       '@sveltekit-i18n/extension-html':
-        specifier: ^3.1.0
-        version: 3.1.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
+        specifier: ^3.1.1
+        version: 3.1.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       sveltekit-i18n:
         specifier: ^3.7.0
         version: link:../..
@@ -421,8 +421,8 @@ importers:
   examples/markdown:
     dependencies:
       '@sveltekit-i18n/extension-markdown':
-        specifier: ^3.1.0
-        version: 3.1.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
+        specifier: ^3.1.1
+        version: 3.1.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       sveltekit-i18n:
         specifier: ^3.7.0
         version: link:../..
@@ -520,8 +520,8 @@ importers:
   examples/portable-text:
     dependencies:
       '@sveltekit-i18n/extension-portable-text':
-        specifier: ^3.0.0
-        version: 3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
+        specifier: ^3.0.1
+        version: 3.0.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       sveltekit-i18n:
         specifier: ^3.7.0
         version: link:../..
@@ -554,8 +554,8 @@ importers:
   examples/prosemirror:
     dependencies:
       '@sveltekit-i18n/extension-prosemirror':
-        specifier: ^3.0.0
-        version: 3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
+        specifier: ^3.0.1
+        version: 3.0.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       sveltekit-i18n:
         specifier: ^3.7.0
         version: link:../..
@@ -588,8 +588,8 @@ importers:
   examples/slate:
     dependencies:
       '@sveltekit-i18n/extension-slate':
-        specifier: ^3.0.0
-        version: 3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
+        specifier: ^3.0.1
+        version: 3.0.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       sveltekit-i18n:
         specifier: ^3.7.0
         version: link:../..
@@ -730,8 +730,8 @@ importers:
         specifier: 3.0.5
         version: 3.0.5(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(typescript@6.0.3)
       '@sveltekit-i18n/parser-icu':
-        specifier: 3.1.1
-        version: 3.1.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))
+        specifier: 3.1.2
+        version: 3.1.2(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))
       '@sveltekit-i18n/parser-mf2':
         specifier: 3.1.1
         version: 3.1.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))
@@ -1395,43 +1395,43 @@ packages:
     peerDependencies:
       svelte: '>=5'
 
-  '@sveltekit-i18n/extension-contentful@3.0.0':
-    resolution: {integrity: sha512-8lyfs2iKpYM+gTy7XkprH0+ShotiAs/Sg9ltjtAxPZoqdOGWE1fqFPO4DLSq3vUQ6G066uxkjvABVyn7A0qJKQ==}
+  '@sveltekit-i18n/extension-contentful@3.0.1':
+    resolution: {integrity: sha512-hnA69DqHsSVykn7I3AgNzI42jtLVjPeDUSDNWcgCNNMGMXPFvDJBK4Q6ZBv5XNKtrau6IKCmXfOobV9RRSbnxw==}
     engines: {node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.5.0
       svelte: '>=5'
 
-  '@sveltekit-i18n/extension-html@3.1.0':
-    resolution: {integrity: sha512-FnxpPVUdlvCdnnVxT+NgVDV3NiuybL4gXyUGnTTbOU4HzTxICeyqz17EQchDBQesibjTw7Un7PdspWuZCbrzKw==}
+  '@sveltekit-i18n/extension-html@3.1.1':
+    resolution: {integrity: sha512-m/z4944OMDEuaPiGFvPHD+OOCUcCDTZycvSh1goALjOOQ8337fEU50ycgLbDrgzYaV27uSbUiF600YkQAm7uug==}
     engines: {node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.5.0
       svelte: '>=5'
 
-  '@sveltekit-i18n/extension-markdown@3.1.0':
-    resolution: {integrity: sha512-sI5ssruGPF3cLPBfzco7T3zwk7V9GqjlkR6UsEeIwg8z2zgFAgXdkvEcJIVo5q9/ffZU3WGuNEMYK7PNDHM5MQ==}
+  '@sveltekit-i18n/extension-markdown@3.1.1':
+    resolution: {integrity: sha512-DWLE0dE+ikUbuttzVAN+mkzWxafu3GUn2RD/Y6zrzMims8vmwS22HMyOkBs3DjW6g7/9aFRZGTLYIfed+pu1aQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.5.0
       svelte: '>=5'
 
-  '@sveltekit-i18n/extension-portable-text@3.0.0':
-    resolution: {integrity: sha512-zcJo8B3bi60PQWYzMeAQWlclrS8eH+1wbhELXZKU0ZqpUvpSTQAshsXYSPO3AoSlImYBTfdDXVK3LmgH54Xf0A==}
+  '@sveltekit-i18n/extension-portable-text@3.0.1':
+    resolution: {integrity: sha512-XWONVJLN8cnC0A0VePP1Vl3jvQeHoyAf2QX/BvpD4d0Q58rkC9D2352x8NmhF+bGgHn00ASsqhNxs9ae3eLs7w==}
     engines: {node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.5.0
       svelte: '>=5'
 
-  '@sveltekit-i18n/extension-prosemirror@3.0.0':
-    resolution: {integrity: sha512-fNK1FWEQJMM47rzI+SPep2NK8aXbGiwbutUhqYii1krKAw762a/UGOBYsf7SdeIXjCj+zXfoEtW0cpevPCTCOg==}
+  '@sveltekit-i18n/extension-prosemirror@3.0.1':
+    resolution: {integrity: sha512-jfrJKdBdXlKi9uhXgbgH8h8846chQ1UbuR+SPkvl5fFqx2rNsScoWgmN8l4sLD9YAFagrxvexcQ4lk6Q3+033g==}
     engines: {node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.5.0
       svelte: '>=5'
 
-  '@sveltekit-i18n/extension-slate@3.0.0':
-    resolution: {integrity: sha512-dmxic496xetGRF3lbgRDcLr5tK/htoaO1mrfApi8gWjlScNqmygSSSs1rEYoOCL3TV/M1oWX+DT9iF04V4OHew==}
+  '@sveltekit-i18n/extension-slate@3.0.1':
+    resolution: {integrity: sha512-R8lBV5x/r4dFQYV6LSeFcFo4PFl1HgRYQcxNB2prRyc4FMb3ybYvDInqgyV3PvgPTKDbC6uQVUYAzJ/1/muwrQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.5.0
@@ -1469,8 +1469,8 @@ packages:
     peerDependencies:
       '@sveltekit-i18n/base': ^3.0.0 || ^3.1.0-next.0
 
-  '@sveltekit-i18n/parser-icu@3.1.1':
-    resolution: {integrity: sha512-CpXtcW/wZs6XUo3H3ES8YEzhcHpyH6WW2XilzLX0Su+DCf4sqj1lJKmZeE33bXJ6BICpNot3XsJbKX8cRoy9+g==}
+  '@sveltekit-i18n/parser-icu@3.1.2':
+    resolution: {integrity: sha512-EmsSaruywwtWiok96S/tilY99axCCDBz3bnMHPAqWuzSjFN2MIRd1d1TLRobmgtgms9k7rnDNlU+DZPw6kR2+Q==}
     engines: {bun: '>=1.2', deno: '>=2', node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.0.0 || ^3.1.0-next.0
@@ -2319,8 +2319,8 @@ packages:
     resolution: {integrity: sha512-4gd7VpWNQNB4UKKCFFVcp1AVv+FMOgs9NKzjHKusc8jTMhd5eL1NqQqOpE0KzMds804/yHlglp3uxgluOqAPLw==}
     engines: {node: '>= 0.4'}
 
-  intl-messageformat@12.2.2:
-    resolution: {integrity: sha512-tDkCDsIeW9iuvFeowjsbwmGZbYUbnqVkanDlgkzUZl1H5Um7Tp7OJEHNeUpW5MQo5MxEM2XzPt8IZJ5TFv47YQ==}
+  intl-messageformat@13.0.0:
+    resolution: {integrity: sha512-vsGvnD+9LZNd069hpMX8kOQKFQLcoRoFhnO9bTtDUIG1oaBN1/zhk2XxmDZaEZKO0VTazCfB3MK3P6YL7B3Qrg==}
 
   is-array-buffer@3.0.5:
     resolution: {integrity: sha512-DDfANUiiG2wC1qawP66qlTugJeL5HyzMpfr8lLK+jMQirGzNod0B12cFB/9q838Ru27sBwfw78/rdoU7RERz6A==}
@@ -3672,34 +3672,34 @@ snapshots:
     dependencies:
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
 
-  '@sveltekit-i18n/extension-contentful@3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
+  '@sveltekit-i18n/extension-contentful@3.0.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
     dependencies:
       '@sveltekit-i18n/base': 3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
 
-  '@sveltekit-i18n/extension-html@3.1.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
+  '@sveltekit-i18n/extension-html@3.1.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
     dependencies:
       '@sveltekit-i18n/base': 3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       parse5: 8.1.1
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
 
-  '@sveltekit-i18n/extension-markdown@3.1.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
+  '@sveltekit-i18n/extension-markdown@3.1.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
     dependencies:
       '@sveltekit-i18n/base': 3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       character-entities: 2.0.2
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
 
-  '@sveltekit-i18n/extension-portable-text@3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
+  '@sveltekit-i18n/extension-portable-text@3.0.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
     dependencies:
       '@sveltekit-i18n/base': 3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
 
-  '@sveltekit-i18n/extension-prosemirror@3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
+  '@sveltekit-i18n/extension-prosemirror@3.0.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
     dependencies:
       '@sveltekit-i18n/base': 3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
 
-  '@sveltekit-i18n/extension-slate@3.0.0(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
+  '@sveltekit-i18n/extension-slate@3.0.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
     dependencies:
       '@sveltekit-i18n/base': 3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
@@ -3731,10 +3731,10 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@sveltekit-i18n/parser-icu@3.1.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))':
+  '@sveltekit-i18n/parser-icu@3.1.2(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))':
     dependencies:
       '@sveltekit-i18n/base': 3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
-      intl-messageformat: 12.2.2
+      intl-messageformat: 13.0.0
 
   '@sveltekit-i18n/parser-mf2@3.1.1(@sveltekit-i18n/base@3.6.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))':
     dependencies:
@@ -4743,7 +4743,7 @@ snapshots:
       side-channel: 1.1.1
     optional: true
 
-  intl-messageformat@12.2.2:
+  intl-messageformat@13.0.0:
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@formatjs/icu-messageformat-parser': 3.5.23
