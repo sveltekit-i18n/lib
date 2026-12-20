@@ -78,7 +78,7 @@
     "simple-git-hooks": "^2.14.0",
     "svelte": "^5.62.0",
     "tsup": "^9.0.0",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"

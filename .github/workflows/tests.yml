@@ -16,11 +16,10 @@ on:
 
 jobs:
   # The legs are the family's matrix, described once in base's `matrix.yml`.
-  # Both TypeScript legs build on the lockfile's TypeScript, as tsup's
-  # declaration build sets `baseUrl`, which TypeScript 6 refuses. TypeScript 7
-  # ships no compiler API, which the export diff calls and the typecheck
-  # compiles, so its leg runs only the programs `tsc` compiles against the
-  # build: the registry and the emitted declarations.
+  # Both TypeScript legs build on the lockfile's TypeScript, 6. TypeScript 7
+  # ships no compiler API, which tsup's declaration build and the export diff
+  # call and the typecheck compiles, so its leg runs only the programs `tsc`
+  # compiles against the build: the registry and the emitted declarations.
   Tests:
     # The automation app pushes nothing here but the release commit of
     # `publish.yml`, which changes only the version and BENCH.md, on the
