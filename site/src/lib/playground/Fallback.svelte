@@ -48,7 +48,7 @@
     </thead>
     <tbody>
       {#each rows as { key, own, text } (key)}
-        <tr class:missing={!own}>
+        <tr class={{ missing: !own }}>
           <td><code>{key}</code></td>
           <td>{own ?? '—'}</td>
           <td>{text}</td>

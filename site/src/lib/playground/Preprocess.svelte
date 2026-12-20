@@ -33,7 +33,7 @@
     {#each PREPROCESS_MODES as name (name)}
       <button
         type="button"
-        class:active={mode === name}
+        class={{ active: mode === name }}
         aria-pressed={mode === name}
         onclick={() => { mode = name; }}
       >

@@ -75,7 +75,7 @@
     {#each FLAVOURS as name (name)}
       <button
         type="button"
-        class:active={flavour === name}
+        class={{ active: flavour === name }}
         aria-pressed={flavour === name}
         onclick={() => choose(name)}
       >
