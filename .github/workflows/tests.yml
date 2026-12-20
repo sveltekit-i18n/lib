@@ -34,7 +34,7 @@ jobs:
       # `eslint` rather than the package's `lint`, which fixes in place: a job
       # that rewrites files and passes proves nothing.
       lint: pnpm exec eslint .
-      typescript-6: pnpm run typecheck && pnpm exec vitest run
+      typescript-5: pnpm run typecheck && pnpm exec vitest run
       typescript-7: pnpm exec vitest run tests/specs/registry.spec.ts tests/specs/declarations.spec.ts
       # On macOS and Windows, after the build: one basic pass of the suite.
       smoke: pnpm exec vitest run tests/specs/index.spec.ts
