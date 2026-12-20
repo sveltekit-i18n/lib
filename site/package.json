@@ -17,22 +17,22 @@
     "@sveltekit-i18n/parser-mf2": "3.1.1",
     "@sveltekit-i18n/parser-i18next": "3.0.5",
     "@sveltekit-i18n/parser-fluent": "3.0.0",
-    "messageformat": "^4.0.0"
+    "messageformat": "^4.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stylistic/eslint-plugin": "^5.10.0",
-    "@sveltejs/adapter-static": "^4.0.0",
-    "@sveltejs/kit": "^3.0.1",
-    "@sveltejs/vite-plugin-svelte": "^7.3.0",
-    "eslint": "^10.8.1",
-    "eslint-plugin-svelte": "^3.23.0",
-    "globals": "^17.11.0",
-    "marked": "^18.0.13",
-    "shiki": "^4.4.3",
-    "svelte": "^5.61.0",
-    "vite": "^8.2.1",
-    "vitest": "^4.1.10"
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "globals": "^17.15.0",
+    "marked": "^18.4.2",
+    "shiki": "^4.6.1",
+    "svelte": "^5.62.0",
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12"
   },
   "imports": {
     "#lib/*": "./src/lib/*"
