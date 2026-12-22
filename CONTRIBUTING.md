@@ -298,7 +298,7 @@ pnpm run bench --compare ../master
 
 Each side is built by its own `pnpm run build` and bundled with the core and the parser its own install holds, so a change of a pin is a change measured; the bundler, the Svelte compiler and TypeScript that measure both sides are this tree's. The rows are the parsers this package builds, what a typed construction and a typed `t` cost the checker through its declarations, the browser bundles of `I18n` and of `defineI18n` (whole, and this package's code alone), the time of `t`, construction, `loadConfig` and `defineI18n`, and the heap an instance and a page render leave behind.
 
-The **Bench** workflow runs it on every pull request that changes what it measures and posts the table as a comment (a fork's run gets the job summary only). A count that grew, a row the branch lacks or a project of the base that failed fails the job, unless the pull request carries the `bench-accepted` label; a size that grew, a time beyond its spread by 5% or more and heap beyond its spread are flagged for review.
+The **Bench** workflow runs it on every pull request that changes what it measures and posts the table as a comment (a fork's run gets the job summary only). A count that grew, a row the branch lacks or a project of the base that failed fails the job, unless the pull request carries the `bench-accepted` label; a size that grew, a time slower by 5% or more and heap that grew, both beyond noise, are flagged for review. A time and a heap reading show the 99% confidence interval of their change; one that holds zero reads `within noise`, and so does a time whose median moved by less than 3%.
 
 ## Pull Request Process
 

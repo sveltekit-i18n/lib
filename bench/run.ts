@@ -25,7 +25,7 @@ import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { bundle, ROOT, type Generate } from './bundle.ts';
-import { change, flagOf, median, spreadOf, THRESHOLD, type Kind } from './compare.ts';
+import { change, CONFIDENCE, flagOf, formatInterval, intervalOf, median, NOTICEABLE, spreadOf, THRESHOLD, type Kind } from './compare.ts';
 
 type Row = { id: string; kind: Kind; unit: string; value: number };
 type Subject = 'master' | 'head';
@@ -204,23 +204,25 @@ const format = (value: number, unit: string) => {
 
 const spread = ({ values, unit }: Measured) => (values.length > 1 ? spreadOf(values).map((bound) => format(bound, unit)).join(' to ') : '');
 
-type Line = { id: string; kind: Kind; master?: Measured; head?: Measured; flag: string; delta: string };
+type Line = { id: string; kind: Kind; master?: Measured; head?: Measured; flag: string; delta: string; interval: string };
 
 const compare = (id: string): Line => {
   const master = measured.master.get(id);
   const head = measured.head.get(id);
   const kind = (head ?? master)!.kind;
 
-  if (!head) return { id, kind, master, flag: 'missing', delta: '' };
+  if (!head) return { id, kind, master, flag: 'missing', delta: '', interval: '' };
 
-  if (!master) return { id, kind, head, flag: args.compare ? 'new' : '', delta: '' };
+  if (!master) return { id, kind, head, flag: args.compare ? 'new' : '', delta: '', interval: '' };
 
   const [from, to] = [median(master.values), median(head.values)];
   const share = change(from, to);
   // A heap reading can sit at zero, where a share means nothing.
   const delta = from === to ? '0' : `${to > from ? '+' : ''}${format(to - from, head.unit)}${Number.isFinite(share) && kind !== 'heap' ? ` (${to > from ? '+' : ''}${(100 * share).toFixed(1)}%)` : ''}`;
 
-  return { id, kind, master, head, delta, flag: flagOf(kind, master.values, head.values) };
+  const interval = sampled(kind) ? intervalOf(kind, master.values, head.values) : undefined;
+
+  return { id, kind, master, head, delta, interval: interval ? formatInterval(kind, head.unit, interval) : '', flag: flagOf(kind, master.values, head.values) };
 };
 
 const ids = [...new Set([...measured.head.keys(), ...measured.master.keys()])];
@@ -235,9 +237,9 @@ const value = (entry?: Measured) => (entry ? format(median(entry.values), entry.
 
 const table = args.compare
   ? [
-    '| Row | Kind | Master | Head | Delta | Spread (master; head) | Flag |',
+    `| Row | Kind | Master | Head | Delta | ${CONFIDENCE}% interval | Flag |`,
     '| --- | --- | ---: | ---: | ---: | --- | --- |',
-    ...lines.map((line) => `| ${cell(line.id)} | ${line.kind} | ${value(line.master)} | ${value(line.head)} | ${line.delta} | ${sampled(line.kind) ? [line.master, line.head].map((entry) => (entry ? spread(entry) : 'n/a')).join('; ') : ''} | ${line.flag} |`),
+    ...lines.map((line) => `| ${cell(line.id)} | ${line.kind} | ${value(line.master)} | ${value(line.head)} | ${line.delta} | ${line.interval} | ${line.flag} |`),
   ]
   : [
     '| Row | Kind | Value | Spread |',
@@ -254,7 +256,7 @@ const verdict = [
   ...missing.map(({ id }) => `- **Missing on head:** ${id}.`),
   grew.length ? `- **${grew.length} count${grew.length === 1 ? '' : 's'} grew.**` : '',
   compared && !failed.head.size ? '- The job fails on the comparison unless the PR carries the `bench-accepted` label.' : '',
-  review.length ? `- ${review.length} row${review.length === 1 ? '' : 's'} to review: a size that grew, a time beyond its spread by ${100 * THRESHOLD}% or more, or a heap reading that grew beyond its spread. None of them fails the job.` : '',
+  review.length ? `- ${review.length} row${review.length === 1 ? '' : 's'} to review: a size that grew, a time slower by ${100 * THRESHOLD}% or more, its whole interval above zero, or a heap reading whose whole interval lies above zero. None of them fails the job.` : '',
 ].filter(Boolean);
 
 /** The runtime dependencies a tree was measured with, at the versions its install holds. */
@@ -264,8 +266,13 @@ const dependencies = (dir: string) => Object.keys(manifest(dir).dependencies ?? 
   return `${dependency} ${existsSync(installed) ? manifest(dirname(installed)).version : 'not installed'}`;
 }).join(', ') || 'none';
 
+// How to read the column beside a figure: the interval of a change, or the
+// spread of this tree's samples.
+const noise = `. An interval holds the change at ${CONFIDENCE}% confidence, read off the differences between every sample of one side and every sample of the other; a row whose interval holds zero, or a time whose median moved by less than ${100 * NOTICEABLE}%, is \`within noise\`.`;
+const spreads = '; a spread leaves out the lowest and the highest quarter of them, rounded down.';
+
 const environment = [
-  `Node ${process.version}, ${platform()} ${arch()}; times and heap readings are medians of ${samples} process${samples === 1 ? '' : 'es'}${args.compare ? ' per side' : ''}, a time each the median of its rounds; a spread leaves out the lowest and the highest quarter of them, rounded down. Sizes include the core and the parser, and leave out \`svelte\`, which is the app's.`,
+  `Node ${process.version}, ${platform()} ${arch()}; times and heap readings are medians of ${samples} process${samples === 1 ? '' : 'es'}${args.compare ? ' per side' : ''}, a time each the median of its rounds${args.compare ? noise : spreads} Sizes include the core and the parser, and leave out \`svelte\`, which is the app's.`,
   ...subjects.map((subject) => `${args.compare ? `${subject[0].toUpperCase()}${subject.slice(1)} runs on ` : 'Dependencies: '}${dependencies(trees[subject]!)}.`),
 ].join('\n');
 
@@ -276,7 +283,7 @@ const report = [
   args.compare ? 'This branch against its base.' : 'This tree.',
   environment,
   '',
-  ...(verdict.length ? [...verdict, ''] : args.compare ? ['No count grew, and no size, time or heap reading changed beyond its threshold.', ''] : []),
+  ...(verdict.length ? [...verdict, ''] : args.compare ? [`No count or size grew, no time is slower by ${100 * THRESHOLD}% or more beyond noise, and no heap reading grew beyond noise.`, ''] : []),
   ...table,
   '',
 ].join('\n');
