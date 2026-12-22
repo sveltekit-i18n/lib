@@ -11,17 +11,21 @@
  *   grows one, so a growth is flagged for review.
  * - `time`: varies from run to run, so a difference counts only once the whole
  *   interval of the change lies on one side of zero and the median moved by
- *   `NOTICEABLE` or more.
+ *   `NOTICEABLE` or more. A rise of `THRESHOLD` or more is flagged for review,
+ *   and one past `FAILING`, sure at `FAILING_CONFIDENCE`, fails the job.
  * - `heap`: bytes a process retains, which vary by a few from run to run: read
  *   by its interval alone, in bytes, since a reading can sit at zero, where a
  *   share means nothing.
  */
 export type Kind = 'count' | 'size' | 'time' | 'heap';
 
-export type Flag = '' | 'grew, fails' | 'grew, review' | 'shrank' | 'slower, review' | 'slower' | 'faster' | 'within noise' | 'too few samples';
+export type Flag = '' | 'grew, fails' | 'grew, review' | 'shrank' | 'slower, fails' | 'slower, review' | 'slower' | 'faster' | 'within noise' | 'too few samples';
 
 /** The share of master's median from which a slower time is flagged for review. */
 export const THRESHOLD = 0.05;
+
+/** The share of master's median past which a slower time fails the job. */
+export const FAILING = 0.1;
 
 /**
  * The share of master's median a time has to move by, either way, to read as
@@ -34,6 +38,13 @@ export const NOTICEABLE = 0.03;
  * 95% one in twenty that did not change would read as changed.
  */
 export const CONFIDENCE = 99;
+
+/**
+ * How sure a slower time has to be to fail the job, in percent. At
+ * `CONFIDENCE`, a table of dozens of noisy rows would fail about one run in
+ * ten that changed nothing.
+ */
+export const FAILING_CONFIDENCE = 99.9;
 
 const sorted = (values: number[]) => [...values].sort((a, b) => a - b);
 
@@ -61,12 +72,12 @@ export const change = (from: number, to: number) => (from === 0 ? (to === 0 ? 0 
 
 /**
  * How many of the ordered differences between `n` and `m` samples lie outside
- * the interval at each end, plus one; 0 when there are too few samples for
- * one. It counts the orders the samples can come in, by how many pairs of
- * them have the second side ahead (the Mann-Whitney U), all equally likely
- * when nothing changed.
+ * an interval of `confidence` at each end, plus one; 0 when there are too few
+ * samples for one. It counts the orders the samples can come in, by how many
+ * pairs of them have the second side ahead (the Mann-Whitney U), all equally
+ * likely when nothing changed.
  */
-const rankOf = (n: number, m: number) => {
+const rankOf = (n: number, m: number, confidence: number) => {
   const orders = Array.from({ length: m + 1 }, () => [1, ...Array<number>(n * m).fill(0)]);
 
   for (let i = 1; i <= n; i++) {
@@ -78,21 +89,21 @@ const rankOf = (n: number, m: number) => {
   const total = orders[m].reduce((sum, count) => sum + count, 0);
   let rank = 0;
 
-  for (let tail = orders[m][0]; 2 * tail / total <= 1 - CONFIDENCE / 100; tail += orders[m][rank]) rank++;
+  for (let tail = orders[m][0]; 2 * tail / total <= 1 - confidence / 100; tail += orders[m][rank]) rank++;
 
   return rank;
 };
 
 /**
  * The interval the change of a time, as a share, or of a heap reading, in its
- * unit, lies in at `CONFIDENCE`: the Hodges-Lehmann interval, read off the
+ * unit, lies in at `confidence`: the Hodges-Lehmann interval, read off the
  * differences between every sample of one side and every sample of the other,
  * so it assumes no distribution, and from 9 samples a side one stray sample
  * cannot move it far. `undefined` where even the order that sets the sides
  * furthest apart is too likely by chance, as with 4 samples a side.
  */
-export const intervalOf = (kind: Kind, master: number[], head: number[]): [number, number] | undefined => {
-  const rank = rankOf(master.length, head.length);
+export const intervalOf = (kind: Kind, master: number[], head: number[], confidence = CONFIDENCE): [number, number] | undefined => {
+  const rank = rankOf(master.length, head.length, confidence);
 
   if (!rank) return undefined;
 
@@ -124,7 +135,13 @@ export const flagOf = (kind: Kind, master: number[], head: number[], floor = 0):
 
   const share = change(from, to);
 
-  if (low > 0 && share >= NOTICEABLE) return share >= THRESHOLD ? 'slower, review' : 'slower';
+  if (low > 0 && share >= NOTICEABLE) {
+    const surest = share > FAILING ? intervalOf(kind, master, head, FAILING_CONFIDENCE) : undefined;
+
+    if (surest && surest[0] > 0) return 'slower, fails';
+
+    return share >= THRESHOLD ? 'slower, review' : 'slower';
+  }
 
   return high < 0 && share <= -NOTICEABLE ? 'faster' : 'within noise';
 };
