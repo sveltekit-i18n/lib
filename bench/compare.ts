@@ -1,26 +1,39 @@
-// How `run.ts` reads a row of this tree against the same row of its base,
-// apart from the run so the suite can pin it. Node runs it as it is.
+// How a row of this tree reads against the same row of its base, apart from
+// the run so a suite can pin it. Every repository of the family holds this
+// file byte for byte, and `base` holds the original with its tests: change it
+// there, then copy it. Node runs it as it is, by stripping its types.
 
 /**
  * What a row measures, which decides how a difference is read:
- * - `count`: an algorithmic count — parsers built, checker instantiations.
- *   The same on every machine, and a growth fails the job.
- * - `size`: bytes. The same on every machine, but nearly every change of
- *   runtime code, here or in a pinned dependency, grows one, so a growth is
- *   flagged for review.
- * - `time`: microseconds, which vary from run to run: a difference counts only
- *   beyond the spread of the samples and by at least a share of the median.
- * - `heap`: bytes of heap a process retains, which vary by a few bytes from
- *   process to process: any difference beyond the spread of the samples
- *   counts, and a growth is flagged for review.
+ * - `count`: calls, checker instantiations and the like. The same on every
+ *   run, so any growth fails the job.
+ * - `size`: bytes. The same on every run, but nearly every change of the code
+ *   grows one, so a growth is flagged for review.
+ * - `time`: varies from run to run, so a difference counts only once the whole
+ *   interval of the change lies on one side of zero and the median moved by
+ *   `NOTICEABLE` or more.
+ * - `heap`: bytes a process retains, which vary by a few from run to run: read
+ *   by its interval alone, in bytes, since a reading can sit at zero, where a
+ *   share means nothing.
  */
 export type Kind = 'count' | 'size' | 'time' | 'heap';
 
-export type Flag = '' | 'grew, fails' | 'grew, review' | 'shrank' | 'slower, review' | 'faster';
+export type Flag = '' | 'grew, fails' | 'grew, review' | 'shrank' | 'slower, review' | 'slower' | 'faster' | 'within noise' | 'too few samples';
 
-// A time counts as changed only beyond the spread of both sides and by this
-// share of master's median or more.
+/** The share of master's median from which a slower time is flagged for review. */
 export const THRESHOLD = 0.05;
+
+/**
+ * The share of master's median a time has to move by, either way, to read as
+ * changed at all: below it, a change is too small to act on, however sure.
+ */
+export const NOTICEABLE = 0.03;
+
+/**
+ * How sure an interval is, in percent. A table holds dozens of rows, and at
+ * 95% one in twenty that did not change would read as changed.
+ */
+export const CONFIDENCE = 99;
 
 const sorted = (values: number[]) => [...values].sort((a, b) => a - b);
 
@@ -33,9 +46,8 @@ export const median = (values: number[]) => {
 
 /**
  * The spread of the samples of a time or a heap reading: their range once a
- * quarter of them, rounded down, is dropped at each end. A process that shared
- * the machine with a busy neighbour lands at an end, so it cannot widen the
- * spread and hide a change.
+ * quarter of them, rounded down, is dropped at each end, where a process that
+ * shared the machine with a busy neighbour lands.
  */
 export const spreadOf = (values: number[]): [number, number] => {
   const ordered = sorted(values);
@@ -47,8 +59,53 @@ export const spreadOf = (values: number[]): [number, number] => {
 /** The change from `from` to `to`, as a share of `from`. */
 export const change = (from: number, to: number) => (from === 0 ? (to === 0 ? 0 : Infinity) : (to - from) / Math.abs(from));
 
-/** How a row reads, from the samples of both sides. */
-export const flagOf = (kind: Kind, master: number[], head: number[]): Flag => {
+/**
+ * How many of the ordered differences between `n` and `m` samples lie outside
+ * the interval at each end, plus one; 0 when there are too few samples for
+ * one. It counts the orders the samples can come in, by how many pairs of
+ * them have the second side ahead (the Mann-Whitney U), all equally likely
+ * when nothing changed.
+ */
+const rankOf = (n: number, m: number) => {
+  const orders = Array.from({ length: m + 1 }, () => [1, ...Array<number>(n * m).fill(0)]);
+
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= m; j++) {
+      for (let pairs = i; pairs <= n * m; pairs++) orders[j][pairs] += orders[j - 1][pairs - i];
+    }
+  }
+
+  const total = orders[m].reduce((sum, count) => sum + count, 0);
+  let rank = 0;
+
+  for (let tail = orders[m][0]; 2 * tail / total <= 1 - CONFIDENCE / 100; tail += orders[m][rank]) rank++;
+
+  return rank;
+};
+
+/**
+ * The interval the change of a time, as a share, or of a heap reading, in its
+ * unit, lies in at `CONFIDENCE`: the Hodges-Lehmann interval, read off the
+ * differences between every sample of one side and every sample of the other,
+ * so it assumes no distribution, and from 9 samples a side one stray sample
+ * cannot move it far. `undefined` where even the order that sets the sides
+ * furthest apart is too likely by chance, as with 4 samples a side.
+ */
+export const intervalOf = (kind: Kind, master: number[], head: number[]): [number, number] | undefined => {
+  const rank = rankOf(master.length, head.length);
+
+  if (!rank) return undefined;
+
+  const differences = sorted(master.flatMap((from) => head.map((to) => (kind === 'time' ? change(from, to) : to - from))));
+
+  return [differences[rank - 1], differences[differences.length - rank]];
+};
+
+/**
+ * How a row reads, from the samples of both sides. `floor` is how far beyond
+ * zero, in its unit, the interval of a heap reading has to lie to count.
+ */
+export const flagOf = (kind: Kind, master: number[], head: number[], floor = 0): Flag => {
   const [from, to] = [median(master), median(head)];
 
   if (kind === 'count' || kind === 'size') {
@@ -57,15 +114,36 @@ export const flagOf = (kind: Kind, master: number[], head: number[]): Flag => {
     return to < from ? 'shrank' : '';
   }
 
-  const [[masterLow, masterHigh], [headLow, headHigh]] = [spreadOf(master), spreadOf(head)];
+  const interval = intervalOf(kind, master, head);
 
-  // A heap reading can sit at zero, where a share means nothing, so the spread
-  // alone sets a change apart.
-  if (kind === 'heap') return headLow > masterHigh ? 'grew, review' : headHigh < masterLow ? 'shrank' : '';
+  if (!interval) return 'too few samples';
+
+  const [low, high] = interval;
+
+  if (kind === 'heap') return low > 0 && low >= floor ? 'grew, review' : high < 0 && high <= -floor ? 'shrank' : 'within noise';
 
   const share = change(from, to);
 
-  if (headLow > masterHigh && share >= THRESHOLD) return 'slower, review';
+  if (low > 0 && share >= NOTICEABLE) return share >= THRESHOLD ? 'slower, review' : 'slower';
 
-  return headHigh < masterLow && share <= -THRESHOLD ? 'faster' : '';
+  return high < 0 && share <= -NOTICEABLE ? 'faster' : 'within noise';
+};
+
+/**
+ * An interval as the table shows it: a time's in percent, the heap's in its
+ * unit. An end that would round to zero without being zero shows its first
+ * digit, so the table never shows zero beside a flag.
+ */
+export const formatInterval = (kind: Kind, unit: string, [low, high]: [number, number]) => {
+  const [from, to] = [low, high].map((bound) => {
+    const shown = kind === 'time' ? 100 * bound : bound;
+    const digits: Intl.NumberFormatOptions = shown !== 0 && Math.abs(shown) < 0.05
+      ? { maximumSignificantDigits: 1 }
+      : { minimumFractionDigits: kind === 'time' ? 1 : 0, maximumFractionDigits: 1 };
+    const figure = shown.toLocaleString('en-US', { ...digits, signDisplay: 'exceptZero' });
+
+    return kind === 'time' ? `${figure}%` : `${figure} ${unit}`;
+  });
+
+  return from === to ? from : `${from} to ${to}`;
 };
