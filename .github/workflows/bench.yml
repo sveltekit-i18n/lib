@@ -107,5 +107,5 @@ jobs:
             echo 'The comparison failed, and the `bench-accepted` label accepts it: see the report.'
             exit 0
           fi
-          echo 'The comparison failed (a count grew, a row is missing, or a project of the base failed): see the report. A comparison the change means to fail passes with the `bench-accepted` label.'
+          echo 'The comparison failed (a count grew, a time is slower by more than 10%, a row is missing, or a project of the base failed): see the report. A comparison the change means to fail passes with the `bench-accepted` label.'
           exit 1

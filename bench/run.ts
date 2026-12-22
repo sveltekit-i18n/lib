@@ -15,9 +15,9 @@
 // pins, so a change of a pin is a change measured.
 //
 // It exits with 1 when a project of this tree failed, and with 2 when only the
-// comparison failed: a count grew, a row of the base is missing from this tree,
-// or a project of the base failed. The `bench-accepted` label lets the second
-// pass in CI.
+// comparison failed: a count grew, a time is surely slower by more than 10%, a
+// row of the base is missing from this tree, or a project of the base failed.
+// The `bench-accepted` label lets the second pass in CI.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { arch, platform } from 'node:os';
@@ -25,7 +25,7 @@ import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
 import { bundle, ROOT, type Generate } from './bundle.ts';
-import { change, CONFIDENCE, flagOf, formatInterval, intervalOf, median, NOTICEABLE, spreadOf, THRESHOLD, type Kind } from './compare.ts';
+import { change, CONFIDENCE, FAILING, FAILING_CONFIDENCE, flagOf, formatInterval, intervalOf, median, NOTICEABLE, spreadOf, THRESHOLD, type Kind } from './compare.ts';
 
 type Row = { id: string; kind: Kind; unit: string; value: number };
 type Subject = 'master' | 'head';
@@ -229,6 +229,7 @@ const ids = [...new Set([...measured.head.keys(), ...measured.master.keys()])];
 const lines = KINDS.flatMap((kind) => ids.map(compare).filter((line) => line.kind === kind));
 
 const grew = lines.filter(({ flag }) => flag === 'grew, fails');
+const slowed = lines.filter(({ flag }) => flag === 'slower, fails');
 const missing = lines.filter(({ flag }) => flag === 'missing');
 const review = lines.filter(({ flag }) => flag.endsWith('review'));
 
@@ -247,7 +248,7 @@ const table = args.compare
     ...lines.map((line) => `| ${cell(line.id)} | ${line.kind} | ${value(line.head)} | ${line.head ? spread(line.head) : ''} |`),
   ];
 
-const compared = failed.master.size + missing.length + grew.length;
+const compared = failed.master.size + missing.length + slowed.length + grew.length;
 
 const verdict = [
   ...[...failed.head].map((project) => `- **Failed:** the ${project} project of this branch. The job fails.`),
@@ -255,6 +256,7 @@ const verdict = [
   ...subjects.flatMap((subject) => [...hung[subject]].map(([project, sample]) => `- **Ended by a signal${subject === 'master' ? ' on the base' : ''}:** the ${project} project${where(project, sample)}.`)),
   ...missing.map(({ id }) => `- **Missing on head:** ${id}.`),
   grew.length ? `- **${grew.length} count${grew.length === 1 ? '' : 's'} grew.**` : '',
+  slowed.length ? `- **${slowed.length} time${slowed.length === 1 ? '' : 's'} slower by more than ${100 * FAILING}%**, the whole interval above zero at ${FAILING_CONFIDENCE}% confidence too.` : '',
   compared && !failed.head.size ? '- The job fails on the comparison unless the PR carries the `bench-accepted` label.' : '',
   review.length ? `- ${review.length} row${review.length === 1 ? '' : 's'} to review: a size that grew, a time slower by ${100 * THRESHOLD}% or more, its whole interval above zero, or a heap reading whose whole interval lies above zero. None of them fails the job.` : '',
 ].filter(Boolean);
