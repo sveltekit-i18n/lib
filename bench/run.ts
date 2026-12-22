@@ -258,7 +258,7 @@ const verdict = [
   grew.length ? `- **${grew.length} count${grew.length === 1 ? '' : 's'} grew.**` : '',
   slowed.length ? `- **${slowed.length} time${slowed.length === 1 ? '' : 's'} slower by more than ${100 * FAILING}%**, the whole interval above zero at ${FAILING_CONFIDENCE}% confidence too.` : '',
   compared && !failed.head.size ? '- The job fails on the comparison unless the PR carries the `bench-accepted` label.' : '',
-  review.length ? `- ${review.length} row${review.length === 1 ? '' : 's'} to review: a size that grew, a time slower by ${100 * THRESHOLD}% or more, its whole interval above zero, or a heap reading whose whole interval lies above zero. None of them fails the job.` : '',
+  review.length ? `- ${review.length} row${review.length === 1 ? '' : 's'} to review: a size that grew, any other time slower by ${100 * THRESHOLD}% or more, its whole interval above zero, or a heap reading whose whole interval lies above zero. None of them fails the job.` : '',
 ].filter(Boolean);
 
 /** The runtime dependencies a tree was measured with, at the versions its install holds. */
