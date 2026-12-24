@@ -2,7 +2,7 @@
 
 This guide walks a SvelteKit app from nothing to a working multilingual site:
 translation files, the SvelteKit wiring, server-side rendering, a language
-switcher, route-scoped loading and generated types. Everything here is 3.7.
+switcher, route-scoped loading and generated types. Everything here is 3.8.
 
 ## Table of Contents
 
@@ -198,7 +198,8 @@ That is the whole install. `@sveltekit-i18n/base` (the core) and
 `@sveltekit-i18n/parser-curly` (the message parser) come with it: the core's
 whole API, its SvelteKit wiring (`sveltekit-i18n/kit`), its helpers
 (`sveltekit-i18n/utils`), the parser's types and its build-time
-`extractParamsFactory` and `cst` are re-exported here. **Do not install them
+`extractParamsFactory`, `extractSelectorsFactory` and `cst` are re-exported
+here. **Do not install them
 alongside.** A dependency of your own on the core, at another version than the
 one `sveltekit-i18n` pins exactly, gives the app two copies of the core and two
 reactive graphs; one on `parser-curly` at another version gives a second

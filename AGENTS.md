@@ -44,7 +44,7 @@ issue tracker, docs, and examples for the whole family
   package moves on its own from there, so read a version off npm rather than
   off this file. The pins on `base` and `parser-curly` are exact and stay that
   way.
-- **3.7 is the stable line.** `README.md` and `docs/` describe it. The site
+- **3.8 is the stable line.** `README.md` and `docs/` describe it. The site
   deploys from `master` on every push (`site.yml`). The site and the examples
   run the workspace package, so each change of behaviour the core brings lands
   in them with the bump that carries it. The examples' range, `^3.7.0`,
@@ -118,8 +118,9 @@ issue tracker, docs, and examples for the whole family
   intersection, and `Piped` names it directly, since an alias of a module's
   own that the package does not export makes TypeScript spell the type out
   down to base's. From the parser it carries the types and
-  the two values no render reaches: `extractParamsFactory`, which a schema
-  generator needs beside the instance it types, and `cst`, which an editor
+  the three values no render reaches: `extractParamsFactory`, which a schema
+  generator needs beside the instance it types, `extractSelectorsFactory`,
+  which a catalogue checker reads a message's branches with, and `cst`, which an editor
   describes a message with. The parser factory stays internal: this package
   fills the slot, so there is nothing to construct.
   `tests/specs/exports.spec.ts` diffs the core's entry, `/utils` and `/kit` and
@@ -208,8 +209,8 @@ base's, byte for byte), and
   still narrow.
 - **Sizes:** the browser bundles of `I18n` and `defineI18n`, minified and
   gzipped, `svelte` left out, whole and this package's code alone. The entry
-  re-exports `cst` and `extractParamsFactory`, so its bundle must come out as
-  it does with both stubbed out, but for the names esbuild picks: it names a
+  re-exports `cst`, `extractParamsFactory` and `extractSelectorsFactory`, so
+  its bundle must come out as it does with all three stubbed out, but for the names esbuild picks: it names a
   symbol by every symbol it saw, the ones it then dropped included.
 - **Heap** is read as the difference between two points of one curve, under
   `--expose-gc --max-opt=0 --no-flush-bytecode`: V8 drops the bytecode of code

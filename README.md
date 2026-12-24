@@ -94,7 +94,8 @@ npm install sveltekit-i18n
 
 That is the whole install. `@sveltekit-i18n/base` and
 `@sveltekit-i18n/parser-curly` come with it: the core's whole API, the parser's
-types and its build-time `extractParamsFactory` and `cst` are re-exported here
+types and its build-time `extractParamsFactory`, `extractSelectorsFactory` and
+`cst` are re-exported here
 — **do not install them alongside**. A dependency of your own on the core
 resolves apart from this package's exact pin, so once the two versions differ,
 which an update of either can bring, your app ends up with two copies of
@@ -384,8 +385,13 @@ const config = {
 
 Each loader is recorded on its own, so one namespace may also be split into
 route-scoped loaders: each part loads on its own route and merges into the
-rest. A named capture group in a route `RegExp` is a route param — it reaches
-the loader as `params`, and the loader runs again when it changes:
+rest. A loader that throws is logged and the page renders without its data; one
+that states `required: true` rejects the load instead, which SvelteKit answers
+with a 500, as [`examples/locale-param`](https://github.com/sveltekit-i18n/lib/tree/master/examples/locale-param)
+shows. SvelteKit's `redirect()` and an `error()` below 500 reject the load from
+any loader, as they are. A named capture group in a route `RegExp` is a route
+param — it reaches the loader as `params`, and the loader runs again when it
+changes:
 
 ```javascript
 {
@@ -525,6 +531,52 @@ and the params their routes yield — and two for choosing and writing a locale:
 the configured set) and `textDirection` (`'ltr'` or `'rtl'`). It also
 publishes `loggerFactory`, which builds the logger `config.log` describes, for
 a report channel of your own.
+
+## Upgrading from 3.7
+
+A 3.7 config loads in 3.8 as it is, but for a loader that already carried a
+`required` property. 3.8 runs on `@sveltekit-i18n/base` 3.7. What to check:
+
+- **A loader's `required` takes effect.** 3.7 ignored the property; `true`
+  now makes the loader reject the load it fails, and a value that is not a
+  boolean is reported and ignored.
+- **A navigation to a prerendered page reads that page's tables.** With
+  `defineI18n()` and a server `load`, 3.7 read the locale alone from the page's
+  data file and ran the loaders again. 3.8 takes from the file what a loader
+  whose data never expires would fetch, under the conditions
+  [base — A navigation to a prerendered page](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#a-navigation-to-a-prerendered-page)
+  lists. Such a loader therefore shows the messages of the build where 3.7
+  showed those its source held at the navigation. To run it in the browser
+  again, state a [`cache`](https://github.com/sveltekit-i18n/lib/blob/master/docs/README.md#loaders) on it: a number of milliseconds, or
+  `false`.
+
+New:
+
+- **[`required`](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#required-optional) on a loader**: whatever it throws
+  rejects the load: a `redirect()` or an `error()` below 500 as it is, as from
+  any loader, and anything else as an error naming the loader's locale and
+  namespace and carrying what it threw as its `cause`
+  (`Loader.RequiredError`). A loader that does not state it fails soft as
+  before, and `resolveLoaders()` carries the field over.
+- **[`extractSelectorsFactory`](https://github.com/sveltekit-i18n/lib/blob/master/docs/README.md#extractselectorsfactory)**: reports the selectors a
+  message states and their branches, so a catalogue checker can tell whether
+  a locale's plural lacks a category. It is
+  [`@sveltekit-i18n/parser-curly`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-curly) 3.4's, re-exported here.
+- **Companion releases**: [`parser-icu`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-icu) 3.2.0,
+  [`parser-mf2`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-mf2) 3.2.0 and
+  [`parser-fluent`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-fluent) 3.1.0 each export an
+  `extractSelectorsFactory` of their own. They need
+  `@sveltekit-i18n/base` 3.7, so an app that installs one beside this package
+  moves both together.
+  [`@sveltekit-i18n/typegen`](https://github.com/sveltekit-i18n/typegen) 3.3
+  checks through such an extractor that every locale states the plural branches
+  it needs, grades each diagnostic in its `diagnostics` option, and generates or
+  checks the types from the command line.
+  [`@sveltekit-i18n/sv`](https://github.com/sveltekit-i18n/sv) 1.4 adds a script
+  that checks the translations to a project it sets up with typegen.
+
+The core's notes:
+[base — Upgrading from 3.6](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-36).
 
 ## Upgrading from 3.6
 

@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import ts from 'typescript';
-import { cst, extractParamsFactory } from '../../src';
+import { cst, extractParamsFactory, extractSelectorsFactory } from '../../src';
 import { matchLoaders, matchLocale, resolveLoaders, sanitizeLocales, textDirection, toDotNotation } from '../../src/utils';
 
 const require = createRequire(import.meta.url);
@@ -116,7 +116,19 @@ describe('re-export surface', { timeout: 30_000 }, () => {
       .toEqual([{ name: 'word', kind: 'unknown', optional: true }]);
   });
 
-  // The parser's other build-time half, for an editor describing a message.
+  // The parser's selectors, for a checker of the catalogue's plural branches.
+  it('serves the selector extractor the parser contributes', () => {
+    const extractSelectors = extractSelectorsFactory();
+
+    expect(extractSelectors.kinds).toEqual(['plural', 'ordinal', 'select']);
+    expect(extractSelectors('{{count:plural; one:message; other:messages; default:messages;}}'))
+      .toEqual([{ param: 'count', kind: 'plural', branches: ['one', 'other'] }]);
+
+    expect(extractSelectorsFactory({ customModifiers: { plural: ({ value }) => value } })('{{count:plural; one:message; other:messages;}}'))
+      .toEqual([]);
+  });
+
+  // The parser's syntax tree, for an editor describing a message.
   it('serves the describer the parser contributes', () => {
     const { type, start, end, nodes } = cst('Hi {{name}}!');
 

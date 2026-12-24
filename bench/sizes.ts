@@ -20,7 +20,7 @@ const sizes = (id: string, text: string) => {
 const parser = (shaken: boolean) => (real: string) => [
   `export * from ${JSON.stringify(real)};`,
   `export { default } from ${JSON.stringify(real)};`,
-  ...(shaken ? ['export const cst = undefined;', 'export const extractParamsFactory = undefined;'] : []),
+  ...(shaken ? ['export const cst = undefined;', 'export const extractParamsFactory = undefined;', 'export const extractSelectorsFactory = undefined;'] : []),
 ].join('\n');
 
 /**
@@ -35,13 +35,13 @@ const structure = (text: string) => text.replace(/[A-Za-z_$][\w$]*/g, '$').repla
 for (const [name, contents] of ENTRIES) {
   sizes(`browser bundle of ${name}`, await bundle({ tree: TREE, contents, generate: 'client', shipped: true }));
 
-  // The package re-exports the parser's `cst` and `extractParamsFactory`,
-  // which no render reaches, so a bundle of what an app renders with must ship
-  // nothing of them: it comes out as it does with both left out, but for the
-  // names the bundler picks.
+  // The package re-exports the parser's `cst`, `extractParamsFactory`
+  // and `extractSelectorsFactory`, which no render reaches, so a bundle of what
+  // an app renders with must ship nothing of them: it comes out as it does with
+  // all three left out, but for the names the bundler picks.
   const [kept, shaken] = await Promise.all([false, true].map(async (leftOut) => structure(await bundle({ tree: TREE, contents, generate: 'client', shipped: true, parser: parser(leftOut) }))));
 
-  if (kept !== shaken) throw new Error(`A bundle of ${name} ships part of cst or extractParamsFactory.`);
+  if (kept !== shaken) throw new Error(`A bundle of ${name} ships part of cst, extractParamsFactory or extractSelectorsFactory.`);
 }
 
 // Everything but the tree's own `dist/` left out, as a bare import.

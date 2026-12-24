@@ -77,7 +77,8 @@ localization system).
 It fills the core's parser slot with `parser-curly`, states the parser's report
 channel so an application need not, retypes `loadConfig` to accept the
 parser-less config, and re-exports the core's whole surface along with the
-parser's build-time half — its types, `extractParamsFactory` and `cst`. Its
+parser's build-time half — its types, `extractParamsFactory`,
+`extractSelectorsFactory` and `cst`. Its
 `/kit` hands the core's `defineI18n` a config carrying the parser, so every
 instance the wiring builds interpolates; its `/utils` re-exports the core's
 helpers. That is all it is — roughly a hundred lines of source. Every member
@@ -345,7 +346,7 @@ export const load = async ({ url }) => {
    ↓    in flight for the same params
 6. run the rest in parallel; a loader that throws is logged on its own and
    ↓  does not fail the batch — SvelteKit's redirect() and error() below 500
-   ↓  reject the load once the others settled
+   ↓  and a `required` loader's throw reject the load once the others settled
 7. apply to `rawTranslations` (a loader that delivered before replaces its
    ↓  earlier part), preprocess into `translations`, record each loader with
    ↓  its params, stamp the locale's freshness
@@ -354,7 +355,8 @@ export const load = async ({ url }) => {
 
 The returned promise is the promise of the **matching** load, so awaiting it
 means "the translations I asked for are in place". A load that fails rejects it
-— and a call rejected by a loader's control flow is undone, so the locale does
+— and a call rejected by a loader's control flow, or by the failure of a
+`required` loader, is undone, so the locale does
 not advance; a result you discard is reported through the logger instead and
 never becomes an unhandled rejection.
 
@@ -467,7 +469,8 @@ record is per loader, not per namespace, so one namespace may be split into
 several route-scoped loaders: each part loads on its own route and merges into
 the rest.
 
-A loader that throws records nothing and runs again on the next trigger.
+A loader that throws, a `required` one included, records nothing and runs again
+on the next trigger.
 Seeds — `config.translations` and `addTranslations()` — record nothing either:
 the loaders of their namespaces still run and merge over them. Only a hand-off
 from a server, through `hydrate()`, marks loaders as loaded without running

@@ -359,7 +359,7 @@ Naming both is a type error, and `key` takes a single namespace only. A library 
 
 **Cause:**
 
-In 3.0 every throw from a loader failed soft. In 3.1, SvelteKit's `redirect()` and an `error()` below 500 — told by the shape of what SvelteKit throws — **reject the load** once the other loaders have settled. The locale does not advance, the call is undone, and awaited in a `load`, SvelteKit follows it. Any other throw, an `error()` of 500 or more included, still fails soft. A remote `query` that fails on the client throws an `HttpError` of the response's status, so a 4xx from one rejects the load too.
+In 3.0 every throw from a loader failed soft. In 3.1, SvelteKit's `redirect()` and an `error()` below 500 — told by the shape of what SvelteKit throws — **reject the load** once the other loaders have settled. The locale does not advance, the call is undone, and awaited in a `load`, SvelteKit follows it. Any other throw, an `error()` of 500 or more included, still fails soft, unless the loader states [`required: true`](./README.md#loaders) (3.8): the load then rejects with a `RequiredLoaderError` that names the loader's locale and namespace and carries what it threw as its `cause`, which SvelteKit treats as an unexpected error, a 500. A remote `query` that fails on the client throws an `HttpError` of the response's status, so a 4xx from one rejects the load too.
 
 **Solution:**
 
@@ -482,7 +482,7 @@ Where the second copy is a peer of another package of the family (`npm ls` shows
 }
 ```
 
-Every name the core publishes is re-exported here, and with it the parser's build-time half — its types, `extractParamsFactory` and `cst` — so there is never a reason to add them. Base's `Config` and `Parser` namespaces and its instance type arrive under the names [`BaseConfig`, `BaseParser` and `BaseI18n`](./README.md#exported-types), because `Config`, `Parser` and `I18n` already name this package's own types.
+Every name the core publishes is re-exported here, and with it the parser's build-time half — its types, `extractParamsFactory`, `extractSelectorsFactory` and `cst` — so there is never a reason to add them. Base's `Config` and `Parser` namespaces and its instance type arrive under the names [`BaseConfig`, `BaseParser` and `BaseI18n`](./README.md#exported-types), because `Config`, `Parser` and `I18n` already name this package's own types.
 
 ---
 
@@ -654,7 +654,7 @@ loader: async () => (await import('./translations/en.json')).default
 
 #### 5. A loader threw, and nobody noticed
 
-A loader that throws is caught and reported **individually**, so one broken loader does not fail the batch — and the failure is only visible in the log. It records nothing, so the next trigger runs it again. Raise the level to see it:
+A loader that throws is caught and reported **individually**, so one broken loader does not fail the batch — and the failure is only visible in the log. It records nothing, so the next trigger runs it again. A loader the app cannot render without states [`required: true`](./README.md#loaders), and its failure rejects the load instead. Raise the level to see the others:
 
 ```javascript
 const config = {
@@ -1043,7 +1043,7 @@ An instance configured with a custom [`config.sanitizeLocales`](./README.md#sani
 
 #### 6. A loader rejected the switch
 
-A loader's `redirect()` or `error()` below 500 rejects the load, and the locale does not advance — see [A loader's `redirect()` or `error()` rejects the load](#a-loaders-redirect-or-error-rejects-the-load). Await `setLocale()` to see the rejection; assigning `locale` only logs it.
+A loader's `redirect()` or `error()` below 500, or whatever a loader with `required: true` throws, rejects the load, and the locale does not advance — see [A loader's `redirect()` or `error()` rejects the load](#a-loaders-redirect-or-error-rejects-the-load). Await `setLocale()` to see the rejection; assigning `locale` only logs it.
 
 #### 7. The locale is in the URL
 
