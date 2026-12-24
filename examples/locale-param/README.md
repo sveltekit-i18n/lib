@@ -18,6 +18,20 @@ the browser tab, with nothing installed locally.
 | [`src/routes/+layout.server.ts`](./src/routes/+layout.server.ts) and [`+layout.ts`](./src/routes/+layout.ts) | the same `export { load }`: one instance per request, handed to the browser as `snapshot({ records: true })` and applied with `hydrate()` |
 | [`src/routes/+layout.svelte`](./src/routes/+layout.svelte) | `use(() => data)`; internal links carry the current locale, and the default locale keeps the bare URL |
 
+## When a namespace fails to load
+
+Both loaders state `required: true`: a page here is little but its namespace,
+and the config has no `fallbackLocale` whose text could stand in, so a loader
+that throws rejects the load. On a page render SvelteKit answers with a 500
+and hands the error to `handleError`; without `required` the page would render
+its bare keys with a 200. The load is the root layout's, so the page is
+SvelteKit's static fallback, which an `src/error.html` replaces, not
+[`+error.svelte`](./src/routes/+error.svelte).
+
+With a `fallbackLocale`, weigh it: the fallback's text covers a loader that
+fails soft, while a `required` loader of the fallback locale fails the page in
+every locale.
+
 ## When not to use this
 
 A query parameter is not part of the address as far as a search engine is
