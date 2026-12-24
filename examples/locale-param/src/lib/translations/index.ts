@@ -23,6 +23,8 @@ export const config = {
     locale: LOCALES,
     namespace,
     routes,
+    // The page is its namespace: a failed load is a 500, never a page of bare keys.
+    required: true,
     loader: async ({ locale, namespace }) => (await import(`./${namespace}/${locale}.json`)).default,
   })),
 } as const satisfies Config;

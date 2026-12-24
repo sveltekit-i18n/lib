@@ -45,6 +45,8 @@ nothing is deployed that could drift from what is in this repository.
 - `/about?lang=cs`: `preferredLocale` reads the query, on the server before
   rendering
 - internal links carry the locale; the default locale keeps the bare URL
+- `required: true` on its loaders: a namespace that fails to load is a 500, not
+  a page of bare keys
 - not the SEO option — a query parameter is the same page to a crawler
 - `@sveltejs/adapter-node`
 
