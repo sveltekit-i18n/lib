@@ -27,6 +27,7 @@ when a `.ts` file is imported from a `.js` module or a plain `<script>`.
 - [Server-Side Rendering](#server-side-rendering)
 - [Testing components that translate](#testing-components-that-translate)
 - [Migrating from v2](#migrating-from-v2)
+- [Upgrading from 3.7](#upgrading-from-37)
 - [Upgrading from 3.6](#upgrading-from-36)
 - [Upgrading from 3.5](#upgrading-from-35)
 - [Upgrading from 3.4](#upgrading-from-34)
@@ -115,8 +116,8 @@ components reading the other. Every name the core publishes is reachable from
 here — [`tests/specs/exports.spec.ts`](../tests/specs/exports.spec.ts) fails if
 one stops being — so nothing this package builds on has to be installed beside
 it. Of the parser this package re-exports its types (`Parser`, `Modifier`,
-`Report`, `Cst`, `FormatParser`) and its build-time [`extractParamsFactory`](#extractparamsfactory)
-and [`cst`](#cst); the parser factory itself is wired internally, so there is
+`Report`, `Cst`, `FormatParser`) and its build-time [`extractParamsFactory`](#extractparamsfactory),
+[`extractSelectorsFactory`](#extractselectorsfactory) and [`cst`](#cst); the parser factory itself is wired internally, so there is
 nothing to construct.
 
 | Aspect | Requirement |
@@ -248,13 +249,26 @@ descriptor; it is removed in the next major. Naming both is a type error.
 - **A loader that throws** is logged and runs again on the next trigger; the
   rest of the load lands without it. One that returns nothing has answered and
   counts as loaded.
+- **`required: true`** marks a loader the app cannot render without. Whatever
+  it throws rejects the load, once the other loaders have settled: the locale
+  does not advance, the call is undone, and every call that shares the load
+  rejects, a warm one and a [`preload()`](#preloadlocale-route) included. A
+  fallback locale's `required` loader counts too. The load rejects with an
+  `Error` whose `name` is `'RequiredLoaderError'`, with the `locale` and the
+  `namespace` of the loader and what it threw as `cause`
+  (`Loader.RequiredError`); a `redirect()` or an `error()` below 500 rejects
+  as it is. Awaited in a SvelteKit `load`, the wiring's included, it is an
+  [unknown error](https://svelte.dev/docs/kit/errors#Unknown-errors)
+  (SvelteKit 2 calls it unexpected): a 500 that reaches `handleError`, as
+  [`examples/locale-param`](../examples/locale-param) shows. Only a boolean is
+  accepted.
 - **SvelteKit's `redirect()` and `error()` below 500** are the exception: they
   reject the load, the locale does not advance, and the call is undone. Awaited
   in a `load`, they reach SvelteKit, which follows them. A loader that
   redirects must not run on the page it redirects to.
 
-**📖 Full detail** (sharing a namespace, route params, `cache: false`, control
-flow and where SvelteKit follows it):
+**📖 Full detail** (sharing a namespace, route params, `cache: false`,
+`required`, control flow and where SvelteKit follows it):
 [base — `loaders`](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#loaders).
 
 **Loading at build time.** A static import into [`translations`](#translations)
@@ -901,8 +915,9 @@ names a locale to load for. [`preload`](#preloadlocale-route) resolves to a
 token instead, which the call that commits the navigation takes.
 
 A loader that throws is caught and logged individually; the load fails only
-for SvelteKit's `redirect()` or an `error()` below 500, which rejects every
-call that shares it (see [`loaders`](#loaders)).
+for SvelteKit's `redirect()` or an `error()` below 500, or for a loader that
+states `required: true`, which rejects every call that shares it (see
+[`loaders`](#loaders)).
 
 #### `loadTranslations(locale, route?, options?)`
 
@@ -996,9 +1011,10 @@ in flight predates the request, so that call shows it, then fetches the loader
 again behind it while it still shows and the route still wants it, which the
 call does not wait for. It resolves to `undefined` when the instance was
 destroyed or nothing serves the locale. A loader's `redirect()` or `error()`
-below 500 rejects it, as it would the navigation — unless it shares its load
-with an activating call, whose outcome it then gets; a result nobody awaits
-never becomes an unhandled rejection.
+below 500, or the failure of a [`required`](#loaders) loader, rejects it, as it
+would the navigation — unless it shares its load with an activating call, whose
+outcome it then gets; a result nobody awaits never becomes an unhandled
+rejection.
 
 ```javascript
 // As the navigation is requested — a hover, say:
@@ -1045,9 +1061,10 @@ Requests a locale. If a route is already set the load starts immediately;
 otherwise it fires when the route arrives. A locale nothing serves — no loader,
 no `translations` entry, no [`defaultLocale`](#defaultlocale) match, or without
 one no `fallbackLocale` match — resolves without changing anything. A loader's
-`redirect()` or `error()` below 500 rejects the call and undoes it: the
-requested locale and the route go back to what it replaced, unless a later call
-that has not failed came in the meantime.
+`redirect()` or `error()` below 500, or the failure of a
+[`required`](#loaders) loader, rejects the call and undoes it: the requested
+locale and the route go back to what it replaced, unless a later call that has
+not failed came in the meantime.
 
 #### `setRoute(route, options?)`
 
@@ -1055,7 +1072,8 @@ that has not failed came in the meantime.
 
 Updates the current route, without [`basePath`](#basepath), and loads
 route-scoped translations for the requested locale, if one is known. Control
-flow a loader throws rejects and undoes it as it does `setLocale()`.
+flow a loader throws and the failure of a `required` loader reject and undo it
+as they do `setLocale()`.
 `{ preloaded }` takes the token of a [`preload()`](#preloadlocale-route) of the
 requested locale and this route, as
 [`loadTranslations()`](#loadtranslationslocale-route-options) does.
@@ -1274,9 +1292,9 @@ import type { DotNotation } from 'sveltekit-i18n/utils';
 | `FormatParser` | parser-curly | the Curly Message Format's own `Parser` namespace, which the payload types above are spelled through; a declaration TypeScript emits for an instance names it through this package |
 | `BaseConfig` | core, renamed | the core's `Config` namespace: `Config.T`, `Config.LocaleInput`, `Config.LocalesFromConfig`, … |
 | `BaseI18n<ParserParams, ParserOutput, TranslationSchema, LocaleUnion>` | core, renamed | the core's instance type, whose `loadConfig` takes the core's config |
-| `BaseParser` | core, renamed | the core's `Parser` namespace — the parser **contract**: `Parser.T`, `Parser.Parse`, `Parser.ExtractParams`, `Parser.ParamSpec`, … |
+| `BaseParser` | core, renamed | the core's `Parser` namespace — the parser **contract**: `Parser.T`, `Parser.Parse`, `Parser.ExtractParams`, `Parser.ParamSpec`, `Parser.ExtractSelectors`, `Parser.Selector`, … |
 | `Extension` | core | `Extension.T`, `Extension.Operator`, `Extension.Generic`, `Extension.Piped`, and `Extension.Documents`, `Extension.DocumentsFactory`, `Extension.DocumentsContext`: the [detector](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#document-detection) a rich-text extension ships for a schema generator |
-| `Loader` | core | `Loader.LoaderModule`, `Loader.Route`, `Loader.Props`, `Loader.Params`, `Loader.Resolved`, `Loader.Match` (what [`matchLoaders()`](#matchloadersconfig-locale-route) returns), `Loader.Preloaded` (what [`preload()`](#preloadlocale-route) resolves to), … |
+| `Loader` | core | `Loader.LoaderModule`, `Loader.Route`, `Loader.Props`, `Loader.Params`, `Loader.Resolved`, `Loader.Match` (what [`matchLoaders()`](#matchloadersconfig-locale-route) returns), `Loader.Preloaded` (what [`preload()`](#preloadlocale-route) resolves to), `Loader.RequiredError` (what a [`required`](#loaders) loader's failure rejects with), … |
 | `Matcher` | core | a value that decides by a string, a `RegExp` or a predicate: `Matcher<[route: string]>` is a loader route |
 | `Logger` | core | `Logger.T`, `Logger.Level`, `Logger.FactoryProps` (what [`loggerFactory()`](#loggerfactoryoptions) takes), … |
 | `Schema` | core | `Schema.Registered`, `Schema.FromConfig`, `Schema.FromInstance`, `Schema.Key`, `Schema.Params`, `Schema.Payload` |
@@ -1293,7 +1311,7 @@ exports keeps its name. The renames are the only difference between the core's
 entry and this one — a consumer never needs to install the core to reach a type.
 
 The parser factory is **not** re-exported: it is wired internally and there is
-nothing to construct. The two parser values below are — neither runs while a
+nothing to construct. The three parser values below are — none runs while a
 message renders.
 
 ### `extractParamsFactory`
@@ -1325,6 +1343,33 @@ catalogue differently from the parser that renders it. `onReport`,
 It is a separate export rather than a member of the parser object on purpose: a
 message scanner is of no use while rendering, and a bundle that never reaches it
 drops it.
+
+### `extractSelectorsFactory`
+
+**Type:** `(options?: Parser.ExtractOptions) => BaseParser.ExtractSelectors`
+
+The parser's half of a catalogue check: it builds a function reporting the
+selectors a message states and the branches of each, so a checker can compare
+them with the plural categories a locale has.
+
+```javascript
+import { extractSelectorsFactory } from 'sveltekit-i18n';
+
+const extractSelectors = extractSelectorsFactory();
+
+extractSelectors.kinds; // ['plural', 'ordinal', 'select']
+
+extractSelectors('{{count:plural; one:message; other:messages; default:messages;}}');
+// → [{ param: 'count', kind: 'plural', branches: ['one', 'other'] }]
+```
+
+A Czech message with these branches renders a `few` count through its
+`default`, which is what a checker reports. `default` is not listed: it names
+no category and also answers an absent value. Like `extractParamsFactory`, it
+takes the instance's `parserOptions`, since a custom modifier replaces the
+selection of its name, and is a separate export a bundle that never reaches it
+drops. What each field says:
+[base — Message selector extraction](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#message-selector-extraction).
 
 ### `cst`
 
@@ -1546,6 +1591,7 @@ The package is written in TypeScript and ships its declarations. What you get:
 - ✅ Typed keys and payloads, from a [`schema`](#typing-keys-and-payloads-with-schema) registered once for the app, or stated per instance
 - ✅ Locale completion, from the locales the config spells
 - ✅ [`extractParamsFactory`](#extractparamsfactory), which reports what a message expects of its payload
+- ✅ [`extractSelectorsFactory`](#extractselectorsfactory), which reports the branches a message's selectors state
 
 This package ships the slot and the registry, not the generator. The schema is
 hand-written for a small project, or generated from your translations by
@@ -2401,6 +2447,12 @@ page render a second instance.
   `preferredLocale` that falls back to the URL follows the URL there. A query
   string (`?lang=`) does not reach a prerendered page and the build's hostname
   is not the visitor's, so a locale read from either is not supported on one.
+- **A navigation to a prerendered page shows the build's messages.** With a
+  server `load`, the page's data file carries its tables, and a loader whose
+  data never expires, the default, is read from there instead of run. State a
+  [`cache`](#loaders) on a loader that has to show newer data. When a loader runs
+  all the same:
+  [base — A navigation to a prerendered page](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#a-navigation-to-a-prerendered-page).
 - **A negotiated response varies by visitor**, and `/kit` sets no `Vary`
   header. Before caching such a response in a shared cache, add `Vary` for what
   it depends on (`Accept-Language`, `Cookie`), or cache only pages whose locale
@@ -2415,9 +2467,10 @@ page render a second instance.
   [invalidation](#invalidatelocale-namespace) covered in between, and a
   `cache: false` loader whose fetch the preload only shared, which the commit
   shows and then refreshes. A `redirect()` or an `error()` thrown there is not
-  followed, since SvelteKit follows control flow thrown in `load` only: the tab
-  stays on its locale, and the next navigation with the same answer switches
-  again.
+  followed, since SvelteKit follows control flow thrown in `load` only, and
+  the failure of a [`required`](#loaders) loader renders no error page: the
+  tab stays on its locale, and the next navigation with the same answer
+  switches again.
 - **Under a base path**, set [`basePath`](#basepath).
 - **The hash router is not supported**: loaders match the URL's pathname, and
   the route lives in `url.hash`.
@@ -2575,7 +2628,8 @@ the page then renders with it. The pass that built the instance returns no
 `commit`: it activated already. What the call still fetches — a loader that
 failed soft during the preload, say — cannot redirect: SvelteKit follows a
 `redirect()` or an `error()` thrown in `load` only, so one a loader throws
-during the call rejects it, and the call is [undone](#loaders) and logged.
+during the call, or the failure of a [`required`](#loaders) loader, rejects it,
+and the call is [undone](#loaders) and logged.
 
 The server's locale wins on every navigation and whenever the layout's `load`
 runs again — `invalidateAll()`, `refreshAll()` (SvelteKit 2.27 and later) and
@@ -2608,7 +2662,8 @@ safe when the server renders nothing visitor-specific — the application is
 client-only (`export const ssr = false`), or every request renders the same
 locale, no loader's `routes` capture params (concurrent requests would compete
 for whose params are shown), and no loader throws a `redirect()` or an
-`error()` that depends on the visitor. Then
+`error()` that depends on the visitor, nor does a `required` one fail for some
+visitors only. Then
 `export const i18n = new I18n(config)`, imported wherever it is needed, is all
 you need. In the browser, load it as steps 3 and 4 do: the first pass calls
 `loadTranslations()`, and every later one [`preload()`](#preloadlocale-route)
@@ -2717,6 +2772,54 @@ Also worth knowing:
   modules are compiled by your bundler.
 - **Parser reports go to the logger `log` configures**, at `warn`, unless
   `parserOptions.onReport` names another channel or `null`.
+
+## Upgrading from 3.7
+
+A 3.7 config loads in 3.8 as it is, but for a loader that already carried a
+`required` property. 3.8 runs on `@sveltekit-i18n/base` 3.7. What to check:
+
+- **A loader's `required` takes effect.** 3.7 ignored the property; `true`
+  now makes the loader reject the load it fails, and a value that is not a
+  boolean is reported and ignored.
+- **A navigation to a prerendered page reads that page's tables.** With
+  `defineI18n()` and a server `load`, 3.7 read the locale alone from the page's
+  data file and ran the loaders again. 3.8 takes from the file what a loader
+  whose data never expires would fetch, under the conditions
+  [base — A navigation to a prerendered page](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#a-navigation-to-a-prerendered-page)
+  lists. Such a loader therefore shows the messages of the build where 3.7
+  showed those its source held at the navigation. To run it in the browser
+  again, state a [`cache`](#loaders) on it: a number of milliseconds, or
+  `false`.
+
+New:
+
+- **[`required`](#loaders) on a loader**: whatever it throws
+  rejects the load: a `redirect()` or an `error()` below 500 as it is, as from
+  any loader, and anything else as an error naming the loader's locale and
+  namespace and carrying what it threw as its `cause`
+  (`Loader.RequiredError`). A loader that does not state it fails soft as
+  before, and `resolveLoaders()` carries the field over.
+- **[`extractSelectorsFactory`](#extractselectorsfactory)**: reports the selectors a
+  message states and their branches, so a catalogue checker can tell whether
+  a locale's plural lacks a category. It is
+  [`@sveltekit-i18n/parser-curly`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-curly) 3.4's, re-exported here.
+- **Companion releases**: [`parser-icu`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-icu) 3.2.0,
+  [`parser-mf2`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-mf2) 3.2.0 and
+  [`parser-fluent`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-fluent) 3.1.0 each export an
+  `extractSelectorsFactory` of their own. They need
+  `@sveltekit-i18n/base` 3.7, so an app that installs one beside this package
+  moves both together.
+  [`@sveltekit-i18n/typegen`](https://github.com/sveltekit-i18n/typegen) 3.3
+  checks through such an extractor that every locale states the plural branches
+  it needs, grades each diagnostic in its `diagnostics` option, and generates or
+  checks the types from the command line.
+  [`@sveltekit-i18n/sv`](https://github.com/sveltekit-i18n/sv) 1.4 adds a script
+  that checks the translations to a project it sets up with typegen.
+
+The core's notes:
+[base — Upgrading from 3.6](https://github.com/sveltekit-i18n/base/blob/master/docs/README.md#upgrading-from-36).
+
+---
 
 ## Upgrading from 3.6
 

@@ -3,7 +3,7 @@ import i18n from '../../src';
 import { defineI18n, localeDomains, translatePathnames } from '../../src/kit';
 
 import type { I18n as CoreI18n } from '@sveltekit-i18n/base';
-import type { BaseI18n, Config, Extension, I18n, Modifier, Parser, Schema } from '../../src';
+import type { BaseI18n, Config, Extension, I18n, Loader, Modifier, Parser, Schema } from '../../src';
 import type { Kit } from '../../src/kit';
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
@@ -46,6 +46,23 @@ describe('config typing', () => {
       const typed: [Equal<Parameters<typeof localizePath>[1], Locale | null | undefined>, Equal<Parameters<typeof localizeHref>[1], Locale | null | undefined>] = [true, true];
 
       return [erased, locale, typed, localizePath, localizeHref];
+    });
+  });
+
+  it('takes a `required` loader, a boolean alone, and types the error it rejects with', () => {
+    const loader = () => Promise.resolve({ greeting: 'Hi!' });
+
+    compiles(() => new i18n({ loaders: [{ locale: 'en', namespace: 'common', required: true, loader }] }));
+    // @ts-expect-error `required` is a boolean.
+    compiles(() => new i18n({ loaders: [{ locale: 'en', namespace: 'common', required: 'yes', loader }] }));
+    compiles((): unknown => {
+      const error = {} as Loader.RequiredError;
+
+      return [
+        error.name satisfies 'RequiredLoaderError',
+        error.locale satisfies string,
+        error.namespace satisfies string,
+      ];
     });
   });
 

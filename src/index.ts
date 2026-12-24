@@ -12,10 +12,12 @@ export type { Config, Cst, Modifier, Parser, Report };
 
 // The parser contract's build-time halves, which no render reaches:
 // `extractParamsFactory` reports the parameters a message names, for a schema
-// generator reading a catalogue; `cst` describes a message's syntax, for an
-// editor drawing or checking one. Named exports rather than members of the
-// parser object, so a bundle that reaches neither drops both.
-export { cst, extractParamsFactory } from '@sveltekit-i18n/parser-curly';
+// generator reading a catalogue; `extractSelectorsFactory` the selectors it
+// states and their branches, for a checker comparing them with the plural
+// categories of a locale; `cst` describes a message's syntax, for an editor
+// drawing or checking one. Named exports rather than members of the parser
+// object, so a bundle that reaches none of them drops them all.
+export { cst, extractParamsFactory, extractSelectorsFactory } from '@sveltekit-i18n/parser-curly';
 
 // The format's own `Parser` namespace, through which a declaration TypeScript
 // emits for an instance names the payload types the parser spells as its own.

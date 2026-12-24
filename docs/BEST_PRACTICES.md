@@ -198,7 +198,10 @@ broken loader never fails the batch. The exception is SvelteKit's `redirect()`
 and `error()` below 500: thrown from a loader, they reject the load once the
 others settled, the locale does not advance, and the call is undone — awaited
 in a `load`, SvelteKit follows them; in an event handler, your code does
-(`isRedirect()`, `isHttpError()`). Anything that throws after the loaders — a
+(`isRedirect()`, `isHttpError()`). A loader whose data the app cannot render
+without states `required: true`: every throw of it then rejects the load, any
+but those two as a `RequiredLoaderError` naming its locale and namespace, with
+what it threw as `cause`. Anything that throws after the loaders — a
 custom `preprocess`, a malformed payload — rejects the returned promise, which
 in a SvelteKit `load` goes to the error page. A promise you discard is safe (the
 failure is reported through the configured logger and never becomes an
@@ -1810,7 +1813,9 @@ log aggregator.
 ### Loader failures
 
 A loader that throws is caught and logged on its own, so the rest of the batch
-still lands. Where a namespace is critical, degrade explicitly instead:
+still lands. Where a namespace is critical, state `required: true` on its loader,
+so its failure rejects the load instead of rendering bare keys, or degrade
+explicitly:
 
 ```javascript
 {
