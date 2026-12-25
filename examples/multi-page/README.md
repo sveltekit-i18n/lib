@@ -116,10 +116,11 @@ you restart its Svelte and TypeScript language servers.
 ## Checks
 
 The same plugin compares every catalogue with the English one. In
-[`vite.config.ts`](./vite.config.ts), `diagnostics.checks` makes three of its
+[`vite.config.ts`](./vite.config.ts), `diagnostics.checks` makes four of its
 checks an `error`, so `vite build` fails, while `vite dev` only logs it, on:
 
 - `key-missing`: a key the locale lacks,
+- `locale-unchecked`: a locale whose loader failed, so it was not compared,
 - `param-mismatch`: a message whose payload differs from the English one,
 - `plural-missing`: a plural without a branch for a category its language has.
   It reads the selectors through `extractSelectors`, which `sveltekit-i18n`
