@@ -1,9 +1,9 @@
 # Benchmark
 
-What `pnpm run bench` measured on `sveltekit-i18n` 3.7.0, written by the release that published it. A pull request compares its branch with its base in a comment; this file keeps the figures of each release beside its code.
+What `pnpm run bench` measured on `sveltekit-i18n` 3.8.0, written by the release that published it. A pull request compares its branch with its base in a comment; this file keeps the figures of each release beside its code.
 
 Node v24.24.0, linux x64; times and heap readings are medians of 11 processes, a time each the median of its rounds; a spread leaves out the lowest and the highest quarter of them, rounded down. Sizes include the core and the parser, and leave out `svelte`, which is the app's.
-Dependencies: @sveltekit-i18n/base 3.6.0, @sveltekit-i18n/parser-curly 3.3.3.
+Dependencies: @sveltekit-i18n/base 3.7.0, @sveltekit-i18n/parser-curly 3.4.0.
 
 ## Counts
 
@@ -33,12 +33,12 @@ Bytes of a browser bundle: the same on every machine.
 
 | Row | Value |
 | --- | ---: |
-| browser bundle of I18n from the entry, minified | 66,810 B |
-| browser bundle of I18n from the entry, minified and gzipped | 24,159 B |
-| browser bundle of defineI18n from /kit, minified | 77,074 B |
-| browser bundle of defineI18n from /kit, minified and gzipped | 28,383 B |
-| browser bundle of I18n from the entry, this package's code alone, minified | 784 B |
-| browser bundle of I18n from the entry, this package's code alone, minified and gzipped | 486 B |
+| browser bundle of I18n from the entry, minified | 68,314 B |
+| browser bundle of I18n from the entry, minified and gzipped | 24,670 B |
+| browser bundle of defineI18n from /kit, minified | 78,677 B |
+| browser bundle of defineI18n from /kit, minified and gzipped | 28,950 B |
+| browser bundle of I18n from the entry, this package's code alone, minified | 813 B |
+| browser bundle of I18n from the entry, this package's code alone, minified and gzipped | 495 B |
 | browser bundle of defineI18n from /kit, this package's code alone, minified | 773 B |
 | browser bundle of defineI18n from /kit, this package's code alone, minified and gzipped | 481 B |
 
@@ -48,11 +48,11 @@ Microseconds, of one machine at one time: compare them only with figures measure
 
 | Row | Median | Spread |
 | --- | ---: | --- |
-| t, a hit (10,000 keys) | 0.548 µs | 0.523 µs to 0.562 µs |
-| t, a hit with a placeholder (10,000 keys) | 0.688 µs | 0.47 µs to 0.743 µs |
-| new I18n, a config of 10 loaders | 24.7 µs | 24.5 µs to 24.9 µs |
-| loadConfig, a config of 10 loaders | 12.5 µs | 12.4 µs to 12.8 µs |
-| defineI18n, a config of 10 loaders | 1.06 µs | 0.858 µs to 1.24 µs |
+| t, a hit (10,000 keys) | 0.333 µs | 0.307 µs to 0.35 µs |
+| t, a hit with a placeholder (10,000 keys) | 0.457 µs | 0.361 µs to 0.512 µs |
+| new I18n, a config of 10 loaders | 19.4 µs | 18.1 µs to 20.4 µs |
+| loadConfig, a config of 10 loaders | 7.97 µs | 7.9 µs to 8.15 µs |
+| defineI18n, a config of 10 loaders | 0.414 µs | 0.401 µs to 0.697 µs |
 
 ## Heap
 
