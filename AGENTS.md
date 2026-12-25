@@ -151,6 +151,9 @@ issue tracker, docs, and examples for the whole family
   `sveltekit-i18n` to the build by the package's own name;
   `tests/specs/registry.spec.ts` compiles it with `tsc` at
   `skipLibCheck: false`.
+- `tests/types/exact/` is a program of its own as well, excluded the same way:
+  this package's types under `exactOptionalPropertyTypes`, which
+  `tests/specs/exact.spec.ts` compiles against the build.
 - `tests/types/declarations/` is an app exporting an instance,
   `tests/types/declarations-kit/` one exporting the `/kit` wiring and
   `tests/types/declarations-utils/` one exporting a `/utils` helper;
