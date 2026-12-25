@@ -39,6 +39,8 @@ nothing is deployed that could drift from what is in this repository.
 - Welsh, with all six plural categories: the counter reads in each, with an
   exact number over its category and a plural nested in it, and the rest in
   English
+- typegen's [checks](./multi-page#checks): a missing key, a differing payload
+  or a missing plural branch fails the build
 - `@sveltejs/adapter-node`
 
 [`locale-param`](./locale-param) — the locale in the query string · [run it](https://stackblitz.com/github/sveltekit-i18n/lib/tree/master/examples/locale-param?startScript=dev&file=src/lib/translations/index.ts)

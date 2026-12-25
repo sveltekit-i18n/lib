@@ -1047,7 +1047,7 @@ names what replaces each v2 member.
 Each example is a standalone SvelteKit application covering a decision that is
 application-shaped — an adapter, a `vite.config.ts`, a route tree:
 
-- [Multi-page app](https://github.com/sveltekit-i18n/lib/tree/master/examples/multi-page) – the common setup: cookie and `Accept-Language`, route-scoped loading
+- [Multi-page app](https://github.com/sveltekit-i18n/lib/tree/master/examples/multi-page) – the common setup: cookie and `Accept-Language`, route-scoped loading, typegen's checks of the catalogues
 - [Locale-based routing](https://github.com/sveltekit-i18n/lib/tree/master/examples/locale-router) – SEO-friendly URLs (e.g. `/en/about`), prerendered
 - [Default locale without a prefix](https://github.com/sveltekit-i18n/lib/tree/master/examples/locale-router-advanced) – `/about` and `/cs/about`, static, translated 404
 - [Translated paths](https://github.com/sveltekit-i18n/lib/tree/master/examples/translated-paths) – `/about`, `/cs/o-nas` and `/de/ueber-uns` from one route tree
