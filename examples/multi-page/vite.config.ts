@@ -16,7 +16,12 @@ export default defineConfig({
       extractSelectors: { from: 'sveltekit-i18n' },
       diagnostics: {
         // An `error` fails `vite build` and `check:i18n`; `vite dev` only logs it.
-        checks: { 'key-missing': 'error', 'param-mismatch': 'error', 'plural-missing': 'error' },
+        checks: {
+          'key-missing': 'error',
+          'locale-unchecked': 'error',
+          'param-mismatch': 'error',
+          'plural-missing': 'error',
+        },
         // Slovak leaves this key to its fallback on purpose, and Welsh all but its counter.
         ignore: ['sk:about.lead', 'cy:*'],
       },
