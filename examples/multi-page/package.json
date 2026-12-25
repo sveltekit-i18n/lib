@@ -8,10 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
+    "check:i18n": "sveltekit-i18n-typegen generate --strict",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "sveltekit-i18n": "^3.7.0"
+    "sveltekit-i18n": "^3.8.0"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^6.0.7",

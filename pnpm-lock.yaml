@@ -488,7 +488,7 @@ importers:
   examples/multi-page:
     dependencies:
       sveltekit-i18n:
-        specifier: ^3.7.0
+        specifier: ^3.8.0
         version: link:../..
     devDependencies:
       '@sveltejs/adapter-node':

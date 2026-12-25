@@ -9,7 +9,17 @@ export default defineConfig({
     // so this example needs a server at runtime.
     sveltekit({ adapter: adapter() }),
     // Writes `src/i18n-schema.d.ts` from the config's own loaders, on
-    // `vite build` and while `vite dev` runs.
-    typegen({ config: 'src/lib/translations/index.ts', extractParams: { from: 'sveltekit-i18n' } }),
+    // `vite build` and while `vite dev` runs, and checks the catalogues.
+    typegen({
+      config: 'src/lib/translations/index.ts',
+      extractParams: { from: 'sveltekit-i18n' },
+      extractSelectors: { from: 'sveltekit-i18n' },
+      diagnostics: {
+        // An `error` fails `vite build` and `check:i18n`; `vite dev` only logs it.
+        checks: { 'key-missing': 'error', 'param-mismatch': 'error', 'plural-missing': 'error' },
+        // Slovak leaves this key to its fallback on purpose, and Welsh all but its counter.
+        ignore: ['sk:about.lead', 'cy:*'],
+      },
+    }),
   ],
 });

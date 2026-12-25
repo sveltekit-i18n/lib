@@ -19,7 +19,7 @@ the browser tab, with nothing installed locally.
 | [`src/routes/+layout.svelte`](./src/routes/+layout.svelte) | `use(() => data)`, and a switcher that writes the cookie and calls `setLocale()` |
 | [`src/routes/+error.svelte`](./src/routes/+error.svelte) | `get()` — the error page has no `load` of its own |
 | [`src/routes/about/+page.svelte`](./src/routes/about/+page.svelte) | `fallbackLocales()` and `matchLoaders()` from `sveltekit-i18n/utils`, read out in the page's panel |
-| [`vite.config.ts`](./vite.config.ts) | `@sveltekit-i18n/typegen`, which writes `src/i18n-schema.d.ts` on `vite dev` and `vite build` |
+| [`vite.config.ts`](./vite.config.ts) | `@sveltekit-i18n/typegen`, which writes `src/i18n-schema.d.ts` on `vite dev` and `vite build`, and its [checks](#checks) of the catalogues |
 
 ## Route-scoped loading
 
@@ -50,7 +50,7 @@ English lead is there on the first render. The `/about` panel shows the list
 `i18n.fallbackLocales()` returns for the active locale: `en` for every locale
 but English, which is no fallback of itself. `defaultLocale` still decides
 which locale a visitor gets; `fallbackLocale` only supplies missing keys. The
-typegen plugin reports the missing key as a warning.
+key is missing on purpose, so the [checks](#checks) leave it out.
 
 ## Right to left
 
@@ -107,11 +107,33 @@ take, is a type error in every component. The config is
 `as const satisfies Config`: `satisfies` checks it, and `as const` keeps its
 locales literal, so `setLocale()` and `locale` complete `en`, `cs`, `de`, `ar`,
 `sk` and `cy`.
-The generated file is reproducible, so it is in `.gitignore`; run `vite dev` or
-`vite build` once before `npm run check`, which otherwise sees plain string
-keys and misses those errors. An editor already open when the file first
-appears may keep showing plain strings until you restart its Svelte and
-TypeScript language servers.
+The generated file is reproducible, so it is in `.gitignore`; run
+`npm run check:i18n`, `vite dev` or `vite build` once before `npm run check`,
+which otherwise sees plain string keys and misses those errors. An editor
+already open when the file first appears may keep showing plain strings until
+you restart its Svelte and TypeScript language servers.
+
+## Checks
+
+The same plugin compares every catalogue with the English one. In
+[`vite.config.ts`](./vite.config.ts), `diagnostics.checks` makes three of its
+checks an `error`, so `vite build` fails, while `vite dev` only logs it, on:
+
+- `key-missing`: a key the locale lacks,
+- `param-mismatch`: a message whose payload differs from the English one,
+- `plural-missing`: a plural without a branch for a category its language has.
+  It reads the selectors through `extractSelectors`, which `sveltekit-i18n`
+  exports from 3.8. Czech and Slovak state `many` for it, the category of
+  fractions.
+
+Every other check stays a warning. `diagnostics.ignore` leaves out what is
+missing on purpose: `sk:about.lead`, and all of Welsh (`cy:*`), whose plurals
+no check then reads either. Delete a key of `home/cs.json`, or its `few`
+branch, and the build names it.
+
+`npm run check:i18n` runs `sveltekit-i18n-typegen generate --strict`: it writes
+the types and runs the checks without a build, with every warning read as an
+error. In CI, run it before `npm run check`.
 
 ## Run it
 

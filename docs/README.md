@@ -1752,7 +1752,10 @@ const i18n = new I18n({ ...config, schema: {} as TranslationSchema });
 
 It is reproducible from your translations, so leave it out of Git. The
 plugin's options, diagnostics and limits are in
-[its README](https://github.com/sveltekit-i18n/typegen#readme).
+[its README](https://github.com/sveltekit-i18n/typegen#readme); the
+[multi-page example](https://github.com/sveltekit-i18n/lib/tree/master/examples/multi-page#checks)
+fails its build on a missing key, a differing payload or a missing plural
+branch.
 
 From typegen 3.1 the file also registers the keys nested by segment
 ([`tree`](https://github.com/sveltekit-i18n/typegen#what-it-writes)), which the
