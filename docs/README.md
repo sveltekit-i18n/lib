@@ -671,9 +671,9 @@ i18n.t('score', { value: -10 })
 
 ### `parserOptions.onReport`
 
-**Type:** `((report: Report) => void) | null`
+**Type:** `((report: Report) => void) | null | undefined`
 
-**Default:** the logger [`log`](#log) configures, at `warn`
+**Default:** the logger [`log`](#log) configures, at `warn`; `undefined` keeps it
 
 Where parser diagnostics go. The format prescribes no diagnostics channel and
 neither does the parser package, which requires the key to be stated — `null`

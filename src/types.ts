@@ -6,8 +6,8 @@ import type { Modifier, Parser } from '@sveltekit-i18n/parser-curly';
  * `onReport` is relaxed to optional here: the parser package requires the key
  * to be stated, and this package states it, sending each report to the logger
  * `log` configures, at `warn`. A consumer states it to send reports elsewhere,
- * or as `null` to discard them.
+ * or as `null` to discard them; `undefined` is the same as leaving it out.
  */
 export type Config<P = Parser.PayloadDefault, M = Modifier.DefaultProps> =
   Omit<BaseConfig.T<Parser.Params<P, M>, string>, 'parser'>
-  & { parserOptions?: Omit<Parser.Options<string, M>, 'onReport'> & { onReport?: Parser.OnReport | null } };
+  & { parserOptions?: Partial<Parser.Options<string, M>> };

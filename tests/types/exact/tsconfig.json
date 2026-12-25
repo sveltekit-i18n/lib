@@ -1,0 +1,16 @@
+{
+  // The shipped declarations under `exactOptionalPropertyTypes`, which an app
+  // may add to `strict`. `sveltekit-i18n` resolves to this package's build by
+  // its own name, through the `exports` map, as it does in an app.
+  "compilerOptions": {
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "skipLibCheck": false,
+    "noEmit": true,
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": []
+  },
+  "include": ["."]
+}
