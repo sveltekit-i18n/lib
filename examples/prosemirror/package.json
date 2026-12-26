@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@sveltekit-i18n/extension-prosemirror": "^3.0.1",
-    "sveltekit-i18n": "^3.7.0"
+    "sveltekit-i18n": "^3.8.1"
   },
   "devDependencies": {
     "@sveltejs/adapter-node": "^6.0.7",
