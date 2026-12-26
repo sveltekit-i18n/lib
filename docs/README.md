@@ -729,7 +729,7 @@ as configuration by accident.
 
 ### `parserOptions.onSuspectValue`
 
-**Type:** `((suspect: Parser.Suspect) => void) | null`
+**Type:** `((suspect: Parser.Suspect) => void) | null | undefined`
 
 **Default:** `null`
 
@@ -2806,6 +2806,17 @@ New:
   message states and their branches, so a catalogue checker can tell whether
   a locale's plural lacks a category. It is
   [`@sveltekit-i18n/parser-curly`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-curly) 3.4's, re-exported here.
+- **Under `exactOptionalPropertyTypes`, `parserOptions` takes an `onReport`
+  that may be `undefined`** (3.8.1), as a channel stated for development only
+  is, and with it a whole `Parser.Options`. The extractors take the same
+  options (`@sveltekit-i18n/parser-curly` 3.4.1). In 3.8.0 `parserOptions`
+  rejected both, and so did the extractors on `@curly-message/parser` 4.2.1.
+  A type of your own that `Config['parserOptions']` is assigned to under that
+  compiler option has to admit `undefined` for `onReport` too.
+- **The core is `@sveltekit-i18n/base` 3.7.1** (3.8.1). An npm install of
+  3.8.0 beside an extension can hold two copies of the core, 3.7.0 and 3.7.1,
+  and an extended instance then loses its types, `T` among them. 3.8.1 pins
+  3.7.1, so one copy serves both.
 - **Companion releases**: [`parser-icu`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-icu) 3.2.0,
   [`parser-mf2`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-mf2) 3.2.0 and
   [`parser-fluent`](https://github.com/sveltekit-i18n/parsers/tree/master/parser-fluent) 3.1.0 each export an
