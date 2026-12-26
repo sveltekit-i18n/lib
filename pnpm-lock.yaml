@@ -15,8 +15,8 @@ importers:
         specifier: 3.7.0
         version: 3.7.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       '@sveltekit-i18n/parser-curly':
-        specifier: 3.4.0
-        version: 3.4.0(@sveltekit-i18n/base@3.7.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))
+        specifier: 3.4.2
+        version: 3.4.2(@sveltekit-i18n/base@3.7.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -793,8 +793,8 @@ packages:
   '@cacheable/utils@2.5.2':
     resolution: {integrity: sha512-tg+/fHidqcD3cDa1n3CzrGjCVL9UzxP4UORvMgNtR1qSa3k95v8qkD3JfigHJwkoyec3ewI4pDlSIvWbs709pQ==}
 
-  '@curly-message/parser@4.2.1':
-    resolution: {integrity: sha512-0GwtcZLhLT3/8fPKmtTvBsoADywWpvkzdRgodjD+L3xHwQByeIMtW8HmcMTKdaCvtixsx2lti/VrEEhJE4W5og==}
+  '@curly-message/parser@4.2.3':
+    resolution: {integrity: sha512-sPeKMu6ReilK/hvdM0iO2YX3dxHOoAZpwOUhZeBhjVFAQZsEzax6OaUDzAN7H3qB8kMhLl7t52/wwgYF+6EPPQ==}
     engines: {node: '>=22'}
 
   '@esbuild/aix-ppc64@0.28.2':
@@ -1453,8 +1453,8 @@ packages:
       '@sveltekit-i18n/base': ^3.1.0-next.0
       svelte: '>=5'
 
-  '@sveltekit-i18n/parser-curly@3.4.0':
-    resolution: {integrity: sha512-2lRjDQusGNqO6xnTeHUe7tWUJyz7HNUa15wHNpwW7oP+aF6ZZ+46869CnHOwoG0H/cp9kKI/JVSwnxTkZOCJ/w==}
+  '@sveltekit-i18n/parser-curly@3.4.2':
+    resolution: {integrity: sha512-PFqmFKJk9x7E6nb4kF+kTfAjw3o699lTloT+Relp6rDCOydCQQcbX9Xg9cGT6dq0V+dk1LbhIC4FMkvLJl58rA==}
     engines: {bun: '>=1.2', deno: '>=2', node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.7.0
@@ -3265,7 +3265,7 @@ snapshots:
       hashery: 3.0.6
       keyv: 5.6.0
 
-  '@curly-message/parser@4.2.1': {}
+  '@curly-message/parser@4.2.3': {}
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -3719,9 +3719,9 @@ snapshots:
       '@sveltekit-i18n/base': 3.7.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
 
-  '@sveltekit-i18n/parser-curly@3.4.0(@sveltekit-i18n/base@3.7.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))':
+  '@sveltekit-i18n/parser-curly@3.4.2(@sveltekit-i18n/base@3.7.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))':
     dependencies:
-      '@curly-message/parser': 4.2.1
+      '@curly-message/parser': 4.2.3
       '@sveltekit-i18n/base': 3.7.0(svelte@5.62.0(@typescript-eslint/types@8.76.0))
 
   '@sveltekit-i18n/parser-fluent@3.1.0(@sveltekit-i18n/base@3.7.0(svelte@5.62.0(@typescript-eslint/types@8.76.0)))':
