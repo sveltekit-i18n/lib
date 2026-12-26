@@ -84,7 +84,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@sveltekit-i18n/base": "3.7.0",
+    "@sveltekit-i18n/base": "3.7.1",
     "@sveltekit-i18n/parser-curly": "3.4.2"
   },
   "svelte": "./dist/index.js",
