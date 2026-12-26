@@ -621,8 +621,8 @@ importers:
   examples/stores:
     dependencies:
       '@sveltekit-i18n/extension-stores':
-        specifier: ^3.3.0
-        version: 3.3.0(@sveltekit-i18n/base@3.7.1(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
+        specifier: ^3.3.1
+        version: 3.3.1(@sveltekit-i18n/base@3.7.1(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       sveltekit-i18n:
         specifier: ^3.7.0
         version: link:../..
@@ -1439,8 +1439,8 @@ packages:
       '@sveltekit-i18n/base': ^3.5.0
       svelte: '>=5'
 
-  '@sveltekit-i18n/extension-stores@3.3.0':
-    resolution: {integrity: sha512-Jmzrqpj2y4vB6jw5i2wnIrhwWRDOJXD901wR5yfe6fFfwj7hjId26wfofYmVrgk/6Ox344Ci4JpelRKVi5Drjg==}
+  '@sveltekit-i18n/extension-stores@3.3.1':
+    resolution: {integrity: sha512-EaIm0wCzMKF+I2/KGtCCchxbEpeEzZmm1FGlvQ1OE7Ust1TRGxaMCFF3jGMccUwqjg6CRtqygA7JxF2kiUTS2A==}
     engines: {node: '>=22'}
     peerDependencies:
       '@sveltekit-i18n/base': ^3.1.0-next.0
@@ -3709,7 +3709,7 @@ snapshots:
       '@sveltekit-i18n/base': 3.7.1(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
 
-  '@sveltekit-i18n/extension-stores@3.3.0(@sveltekit-i18n/base@3.7.1(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
+  '@sveltekit-i18n/extension-stores@3.3.1(@sveltekit-i18n/base@3.7.1(svelte@5.62.0(@typescript-eslint/types@8.76.0)))(svelte@5.62.0(@typescript-eslint/types@8.76.0))':
     dependencies:
       '@sveltekit-i18n/base': 3.7.1(svelte@5.62.0(@typescript-eslint/types@8.76.0))
       svelte: 5.62.0(@typescript-eslint/types@8.76.0)
