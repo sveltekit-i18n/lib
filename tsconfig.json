@@ -23,8 +23,9 @@
     "./*.js",
     "./*.ts"
   ],
-  // Programs of their own, which `tests/specs/registry.spec.ts` and
-  // `tests/specs/declarations.spec.ts` compile: the registration of the
-  // first would type every instance of this one, and the second emits.
+  // Programs of their own, which `registry.spec.ts`, `declarations.spec.ts` and
+  // `exact.spec.ts` of `tests/specs/` compile: the registration of the first
+  // would type every instance of this one, the second emits, and the third sets
+  // `exactOptionalPropertyTypes`.
   "exclude": ["./tests/types"]
 }
